@@ -13,6 +13,20 @@ This folder is the part of the workbook you **work in**. The HTML pages one leve
 | `templates/` | The files `setup.mjs` copies in. Don't edit these. |
 | `examples/` | Small demos from the lecture, with the prompts to copy and the data. See [examples/README.md](examples/README.md). |
 
+## The exercises
+
+Exercise *n* fills playbook §*n*. Single-step reflections carry their prompt in the playbook; multi-step exercises have an `exercise.md`.
+
+| Ex | Exercise | Where the steps live | Playbook |
+|---|---|---|---|
+| 01 | Measure your AI fluency | [playbook.md](playbook.md), §1 | §1 |
+| 02 | Instant onboarding: build context into your vault | [exercises/02-instant-onboarding/exercise.md](exercises/02-instant-onboarding/exercise.md) | §2 |
+| 03 | Two fundamentals, one shift | [playbook.md](playbook.md), §3 | §3 |
+| 04 | Build your own skills | `exercises/04-skills/exercise.md` | §4 |
+| 05 | Audit, then sketch a pipeline | [exercises/05-shared-foundations/exercise.md](exercises/05-shared-foundations/exercise.md) | §5 |
+| 06 | Write your org's AI principles | [exercises/06-org-principles/exercise.md](exercises/06-org-principles/exercise.md) | §6 |
+| 07 | 30/60/90 | [playbook.md](playbook.md), §7 | §7 |
+
 ## Set it up
 
 Exercise 2 walks through it: [exercises/02-instant-onboarding/exercise.md](exercises/02-instant-onboarding/exercise.md). The short version: open `setup.html` (next to `index.html`), answer the questions, download your answers, then from the workbook folder run:
