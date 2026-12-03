@@ -26,30 +26,38 @@
 <main>
   <p>This page covers the Teams part of the day: the premise, Shared foundations, Leading change and Growing talent. It has the key ideas and the brief for Exercise 05. The steps live in the kit.</p>
 
-  <h2 id="premise">The premise</h2>
+  <h2 id="premise">The premise: standardize to scale</h2>
   <ul>
-    <li><strong>Make yourself effective, and learn in public.</strong> It's the single most important thing you can do to increase your team's effectiveness with AI.</li>
-    <li><strong>One canonical pattern per common task.</strong> It increases determinism and reduces "codebase entropy". An agent succeeds when there's only one right way to do things. That's Stage 2 of the staircase.</li>
-    <li><strong>Bespoke workflows</strong> are the team's own variants on top of platform defaults, canonical within the team.</li>
-    <li><strong>Three layers: Platform, Team, Individual.</strong> Exercise 04 was the individual layer. This page is the team layer. Effective Organizations is the platform layer.</li>
+    <li><strong>A process is a structured workflow for a common task.</strong> Your job is to bring AI into those workflows, so the team's time goes to the interesting work.</li>
+    <li><strong>An organized codebase has well-defined patterns.</strong> Your job is to turn those patterns into something an agent can understand. That's context-first architecture.</li>
   </ul>
 
   <h2 id="shared-foundations">Shared foundations</h2>
   <ul>
-    <li><strong>Context files in every repo.</strong> Exercise 02's <code>AGENTS.md</code>, scaled to the team's codebases.</li>
-    <li><strong>Team skills.</strong> Shared know-how, with an owner.</li>
-    <li><strong>Pipelines.</strong> A process written down as a versioned file. Each stage hands a checked artifact to the next, and work waits at gates until a check or a person says yes.</li>
-    <li><strong>Review pipelines and the bottleneck.</strong> A common pattern: throughput goes up and stability goes down. When the stages speed up, the bottleneck moves to review, and then somewhere else.</li>
-    <li><strong>Measure minimally:</strong> adoption, review time and change failure rate, plus what it costs.</li>
+    <li><strong>Centralize context.</strong> One place to look: <code>AGENTS.md</code>, decision records and docs, written down and kept current.</li>
+    <li><strong>Reduce entropy.</strong> One canonical pattern per common task. Fewer variants mean fewer wrong guesses.</li>
+    <li><strong>ADRs hold the "why".</strong> An architecture decision record keeps what an agent can't guess: the context, the decision and its consequences.</li>
+    <li><strong>A pipeline is a workflow, written down:</strong> a trigger, then stages that each hand an artifact to the next, with a gate between them.</li>
   </ul>
 
   <table>
-    <tr><th>Part</th><th>What it is</th><th>A generic ticket &rarr; PR example</th></tr>
-    <tr><td>Trigger</td><td>What starts the pipeline</td><td>A ticket is marked ready</td></tr>
-    <tr><td>Stage</td><td>One step of the work, done by an agent, a script or a person</td><td>Plan, implement, test, review</td></tr>
-    <tr><td>Artifact</td><td>What a stage hands to the next one</td><td>A written plan, a branch, a test report, a PR</td></tr>
-    <tr><td>Gate</td><td>Who or what says yes before work moves on</td><td>Tests pass; a person approves the plan and the PR</td></tr>
+    <tr><th>Stage</th><th>Who does it</th><th>Gate</th></tr>
+    <tr><td>Bug report</td><td>Trigger</td><td></td></tr>
+    <tr><td>Triage</td><td>Agent</td><td>A person confirms severity and owner</td></tr>
+    <tr><td>Reproduce</td><td>Agent</td><td>A failing test, for the reported reason</td></tr>
+    <tr><td>Fix and tests</td><td>Agent</td><td>The test passes, and so does the suite</td></tr>
+    <tr><td>Review</td><td>Person</td><td>A person approves the PR</td></tr>
+    <tr><td>Ship</td><td>Pipeline</td><td>The owner decides to release</td></tr>
   </table>
+  <p>Agents do the stages; people hold the gates. Workflows, not demos. The full version is the worked example in Exercise 05.</p>
+
+  <h2 id="reality">The reality</h2>
+  <ul>
+    <li><strong>Throughput goes up:</strong> more PRs, more code, more change, faster. <strong>Stability goes down:</strong> more incidents per change, more bugs reaching production, and approvals of code nobody fully understands.</li>
+    <li><strong>The bottleneck moves to review.</strong> Agents make building fast, so work waits on deciding and reviewing.</li>
+    <li><strong>Output isn't outcomes.</strong> PRs, lines of code, token leaderboards and demos are output. Customer problems solved, fewer incidents, and faster, better decisions are outcomes.</li>
+    <li><strong>Measure minimally:</strong> adoption (is the team using it for real work?), review time (is the queue moving?) and change failure rate (is quality holding?). Skip token counts, lines of code and usage leaderboards; they get gamed. And watch the cost: match the model to the task.</li>
+  </ul>
 
   <section class="exercise" id="ex-05">
     <svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12l12 12-27 27-14 3 3-14z"/><path d="M35 17l12 12"/><path d="M30 56h22"/></g></svg>
@@ -63,20 +71,23 @@
     <p class="where">You'll fill in <span class="chip">&sect;5</span> <strong>Shared foundations</strong> in <code>playbook.md</code>.</p>
   </section>
 
-  <h2 id="leading-change">Leading change</h2>
-  <p>What's stopping your team? Three common challenges, and the manager's response to each:</p>
+  <h2 id="leading-change">Leading change: bringing your team with you</h2>
+  <p>What's stopping your team?</p>
   <table>
-    <tr><th>Challenge</th><th>The manager's response</th></tr>
-    <tr><td>Fear of replacement</td><td>Explain the why, share your own mistakes, and point to growth paths.</td></tr>
-    <tr><td>Hidden and hoarded AI use</td><td>Tricks feel like an edge, and AI use can feel like cheating. Count shared skills as contributions, share first, and hold an "AI aha" meeting.</td></tr>
-    <tr><td>Mandate theater</td><td>Demos, leaderboards and token counts stand in for a plan. Tie the plan to core metrics instead.</td></tr>
+    <tr><th>What you'll see</th><th>What you do</th></tr>
+    <tr><td><strong>Fear of replacement.</strong> "Is AI going to replace me?" "Is AI degrading my skills?" "How much AI use is expected?"</td><td>Explain the why until it's boring. Share your own mistakes first. Point to growth paths. Every one of those questions is reasonable: answer them before you ask for anything.</td></tr>
+    <tr><td><strong>Hidden and hoarded AI use.</strong> Individual output gets rewarded, so a good trick is an edge. And AI use can feel like cheating, so people hide it.</td><td>Count a shared skill or pipeline as a contribution. Share yours first, and run an "AI aha" meeting.</td></tr>
+    <tr><td><strong>Mandate theater.</strong> Cool demos, usage leaderboards and token counts.</td><td>Strategy instead: a core metric to move, the work that moves it, and time to learn.</td></tr>
   </table>
-  <p>The same applies when you receive a mandate, manage up, or issue one yourself. And the takeaway repeats the premise: make yourself effective, and learn in public.</p>
+  <p><strong>When the mandate arrives:</strong> if you receive one, translate it into a plan tied to a core metric. If you're asked "are we using AI?", answer with the plan and its metric, not demos. If you issue one, include the why, the core metric, time to learn, permission to share failures, and what won't be measured.</p>
+  <p><strong>The takeaway:</strong> make yourself effective, and learn in public. Your team copies what you do, not what you say.</p>
 
-  <h2 id="growing-talent">Growing talent</h2>
+  <h2 id="growing-talent">Growing talent: who learns, and how</h2>
   <ul>
-    <li><strong>When the bottom rungs disappear,</strong> the tasks juniors used to learn on are the first to go to AI. Apprenticeship patterns fill the gap.</li>
-    <li><strong>Skill atrophy, and the paradox of supervision:</strong> supervising AI well takes the skills that AI use can wear away.</li>
+    <li><strong>The bottom rungs are disappearing.</strong> Entry-level work is the work AI does first: small tickets, boilerplate, simple bugs. Fewer junior roles today means fewer seniors later. Where does your next senior come from?</li>
+    <li><strong>Apprenticeship patterns.</strong> Learning used to happen by accident; now you design it. Some deliberate no-AI practice, so the fundamentals stick. "Explain this PR" before merge. Juniors reviewing agent output alongside a senior.</li>
+    <li><strong>Skill atrophy, the paradox of supervision.</strong> Supervising AI well needs deep skill, but when AI does the work you practice less, and the skill you need to supervise fades. That applies to seniors and managers too.</li>
+    <li><strong>What should you stop doing?</strong></li>
   </ul>
 
   <nav class="pager">

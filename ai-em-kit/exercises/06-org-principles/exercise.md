@@ -33,13 +33,13 @@ Write it in the last column of the table in §6.
 
 ## Example
 
-A filled-in table, for an imaginary org:
+A filled-in table for an imaginary org. Row 1 adapts reference principle 2, row 2 adapts principle 6, and row 3 adapts principle 1.
 
 | # | Principle, in my org's words | One example from my org | How I'll know it's being followed |
 |---|---|---|---|
 | 1 | Whoever opens the PR owns every line in it, whoever wrote it | A large AI-written change merged because it "looked right", then broke an edge case in production | Postmortems never list "the AI" as a cause. Authors can explain any line when a reviewer asks |
-| 2 | Big work starts with a written plan | A multi-day ticket where the agent built the wrong thing because the scope lived in one person's head | Every ticket over a few days links to a plan before its first PR |
-| 3 | Don't flood reviewers | A reviewer gets several thousand-line PRs in one day and approves them unread | PR size stays small. Review time doesn't climb as AI use grows |
+| 2 | Big work starts with a written plan | A multi-day ticket where the agent built the wrong thing because the scope lived in one person's head | Every multi-day ticket links to a plan before its first PR |
+| 3 | Don't flood reviewers | A reviewer gets a stack of very large AI-written PRs in one day and approves them unread | PR size stays small. Review time doesn't climb as AI use grows |
 
 ## Optional: ask your AI tool to test your signals
 
