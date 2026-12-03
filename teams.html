@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Effective Teams | AI for Engineering Managers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- Arc classes: arc-ind (You: management.html), arc-team (Your team: teams.html), arc-org (Your org: organizations.html), arc-wrap (wrap-up.html, index.html). -->
+<body class="arc-team">
+
+<header class="bar">
+  <div class="bar-inner">
+    <a href="index.html">&larr; Agenda</a>
+    <a href="organizations.html">Effective Organizations &rarr;</a>
+  </div>
+  <div class="masthead">
+    <p class="kicker"><span class="chip">05</span> <span>Your team</span></p>
+    <!-- Module icon slot: stand-in drawn here until the Noun Project set is picked. -->
+    <svg class="mod-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="24" r="7"/><circle cx="42" cy="24" r="7"/><path d="M10 50c0-8 5-13 12-13s12 5 12 13"/><path d="M30 50c0-8 5-13 12-13s12 5 12 13"/></g></svg>
+    <h1>Effective Teams</h1>
+    <p class="lede">One right way to do each common task: shared foundations, leading the change, and growing the people who'll do the work next.</p>
+  </div>
+</header>
+
+<main>
+  <p>This page covers the Teams part of the day: the premise, Shared foundations, Leading change and Growing talent. It has the key ideas and the brief for Exercise 05. The steps live in the kit.</p>
+
+  <h2 id="premise">The premise</h2>
+  <ul>
+    <li><strong>Make yourself effective, and learn in public.</strong> It's the single most important thing you can do to increase your team's effectiveness with AI.</li>
+    <li><strong>One canonical pattern per common task.</strong> It increases determinism and reduces "codebase entropy". An agent succeeds when there's only one right way to do things. That's Stage 2 of the staircase.</li>
+    <li><strong>Bespoke workflows</strong> are the team's own variants on top of platform defaults, canonical within the team.</li>
+    <li><strong>Three layers: Platform, Team, Individual.</strong> Exercise 04 was the individual layer. This page is the team layer. Effective Organizations is the platform layer.</li>
+  </ul>
+
+  <h2 id="shared-foundations">Shared foundations</h2>
+  <ul>
+    <li><strong>Context files in every repo.</strong> Exercise 02's <code>AGENTS.md</code>, scaled to the team's codebases.</li>
+    <li><strong>Team skills.</strong> Shared know-how, with an owner.</li>
+    <li><strong>Pipelines.</strong> A process written down as a versioned file. Each stage hands a checked artifact to the next, and work waits at gates until a check or a person says yes.</li>
+    <li><strong>Review pipelines and the bottleneck.</strong> Throughput up, stability down is the whiplash. When the stages speed up, the bottleneck moves to review, and then somewhere else.</li>
+    <li><strong>Measure minimally:</strong> adoption, review time and change failure rate, plus what it costs.</li>
+  </ul>
+
+  <table>
+    <tr><th>Part</th><th>What it is</th><th>A generic ticket &rarr; PR example</th></tr>
+    <tr><td>Trigger</td><td>What starts the pipeline</td><td>A ticket is marked ready</td></tr>
+    <tr><td>Stage</td><td>One step of the work, done by an agent, a script or a person</td><td>Plan, implement, test, review</td></tr>
+    <tr><td>Artifact</td><td>What a stage hands to the next one</td><td>A written plan, a branch, a test report, a PR</td></tr>
+    <tr><td>Gate</td><td>Who or what says yes before work moves on</td><td>Tests pass; a person approves the plan and the PR</td></tr>
+  </table>
+
+  <section class="exercise" id="ex-05">
+    <svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12l12 12-27 27-14 3 3-14z"/><path d="M35 17l12 12"/><path d="M30 56h22"/></g></svg>
+    <h2>Exercise 05: audit, then sketch a pipeline</h2>
+    <p>List your team's common tasks, then sketch two or three of them as pipelines: the trigger, the stages, the artifact each stage hands on, and the gates. Mark the gates that stay human, and where the bottleneck moves next.</p>
+    <p class="open">
+      <a class="button" href="obsidian://open?vault=ai-em-kit&amp;file=exercises%2F05-shared-foundations%2Fexercise">Open in Obsidian</a>
+      <span>or open <code>ai-em-kit/exercises/05-shared-foundations/exercise.md</code></span>
+    </p>
+    <p>No terminal needed. The full steps are in that file.</p>
+    <p class="where">You'll fill in <span class="chip">&sect;5</span> <strong>Shared foundations</strong> in <code>playbook.md</code>.</p>
+  </section>
+
+  <h2 id="leading-change">Leading change</h2>
+  <p>What's stopping your team? Three common challenges, and the manager's response to each:</p>
+  <table>
+    <tr><th>Challenge</th><th>The manager's response</th></tr>
+    <tr><td>Fear of replacement</td><td>Explain the why, share your own mistakes, and point to growth paths.</td></tr>
+    <tr><td>Hidden and hoarded AI use</td><td>Tricks feel like an edge, and AI use can feel like cheating. Count shared skills as contributions, share first, and hold an "AI aha" meeting.</td></tr>
+    <tr><td>Mandate theater</td><td>Demos, leaderboards and token counts stand in for a plan. Tie the plan to core metrics instead.</td></tr>
+  </table>
+  <p>The same applies when you receive a mandate, manage up, or issue one yourself. And the takeaway repeats the premise: make yourself effective, and learn in public.</p>
+
+  <h2 id="growing-talent">Growing talent</h2>
+  <ul>
+    <li><strong>When the bottom rungs disappear,</strong> the tasks juniors used to learn on are the first to go to AI. Apprenticeship patterns fill the gap.</li>
+    <li><strong>Skill atrophy, and the paradox of supervision:</strong> supervising AI well takes the skills that AI use can wear away.</li>
+  </ul>
+
+  <nav class="pager">
+    <a href="management.html">&larr; Effective Management</a>
+    <a href="organizations.html">Effective Organizations &rarr;</a>
+  </nav>
+</main>
+
+<footer>
+  <p>Workbook for the Frontend Masters workshop AI for Engineering Managers.</p>
+</footer>
+
+</body>
+</html>

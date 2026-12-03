@@ -42,10 +42,10 @@
 }
 
 /* Arc classes. Each page sets one on <body>. Agenda rows set their own. */
-.arc-ind  { --arc: #F5AB51; --arc-ink: #8A5A00; --arc-tint: #FDF3E4; } /* Individual, modules 1-4 */
-.arc-team { --arc: #5EE3DB; --arc-ink: #00756E; --arc-tint: #E3F8F6; } /* Team, modules 5-6 */
-.arc-org  { --arc: #9A7CF0; --arc-ink: #5E44C9; --arc-tint: #EFEBFD; } /* Organization, module 7 */
-/* Wrap up (module 8) and the opening pages (index.html) have no arc color.
+.arc-ind  { --arc: #F5AB51; --arc-ink: #8A5A00; --arc-tint: #FDF3E4; } /* You: management.html, Exercises 01-04 */
+.arc-team { --arc: #5EE3DB; --arc-ink: #00756E; --arc-tint: #E3F8F6; } /* Your team: teams.html, Exercise 05 */
+.arc-org  { --arc: #9A7CF0; --arc-ink: #5E44C9; --arc-tint: #EFEBFD; } /* Your org: organizations.html, Exercise 06 */
+/* Wrap up (wrap-up.html, Exercise 07) and the opening pages (index.html) have no arc color.
    Same as the deck's Neutral master: Accent 1 = Soft, Accent 2 = Muted. */
 .arc-wrap { --arc: var(--soft); --arc-ink: var(--muted); --arc-tint: var(--mist); }
 
@@ -100,7 +100,7 @@ strong, b, th { font-weight: 600; }
   padding-bottom: 2.4rem;
 }
 
-/* Module chip plus arc name: the deck's arc label, Barlow 600 caps. */
+/* Exercise chip plus arc name: the deck's arc label, Barlow 600 caps. */
 .kicker {
   display: flex;
   align-items: center;
@@ -139,7 +139,7 @@ h1 {
 .mod-icon ~ h1, .mod-icon ~ .lede { padding-right: 5.5rem; }
 
 /* ---------- Chips ----------
-   Module (04) and playbook (§4) chips: arc fill with Night text. The number
+   Exercise (04) and playbook (§4) chips: arc fill with Night text. The number
    is always text, so color is never the only cue. The arc-ink edge keeps
    the chip visible on light surfaces and in grayscale print. */
 .chip {
@@ -235,7 +235,7 @@ summary { cursor: pointer; font-weight: 600; }
 .agenda { list-style: none; padding: 0; margin: 1rem 0; }
 .agenda li {
   display: grid;
-  grid-template-columns: 2.4rem 1fr auto;
+  grid-template-columns: 3.6rem 1fr auto;
   column-gap: .75rem;
   align-items: baseline;
   padding: .55rem 0 .55rem .85rem;
@@ -325,7 +325,7 @@ summary { cursor: pointer; font-weight: 600; }
 .note > :first-child, .exercise > :first-child { margin-top: 0; }
 .note > :last-child, .exercise > :last-child { margin-bottom: 0; }
 
-/* The two labelled rows. Labels come from CSS, so every module page gets them. */
+/* The two labelled rows. Labels come from CSS, so every section page gets them. */
 .exercise .open,
 .exercise .where {
   position: relative;
