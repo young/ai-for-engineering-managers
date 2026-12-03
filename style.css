@@ -42,7 +42,7 @@
 }
 
 /* Arc classes. Each page sets one on <body>. Agenda rows set their own. */
-.arc-ind  { --arc: #F5AB51; --arc-ink: #8A5A00; --arc-tint: #FDF3E4; } /* You: management.html, Exercises 01-04 */
+.arc-ind  { --arc: #F5AB51; --arc-ink: #8A5A00; --arc-tint: #FDF3E4; } /* You: management.html, Exercise 02 */
 .arc-team { --arc: #5EE3DB; --arc-ink: #00756E; --arc-tint: #E3F8F6; } /* Your team: teams.html, Exercise 05 */
 .arc-org  { --arc: #9A7CF0; --arc-ink: #5E44C9; --arc-tint: #EFEBFD; } /* Your org: organizations.html, Exercise 06 */
 /* Wrap up (wrap-up.html, Exercise 07) and the opening pages (index.html) have no arc color.

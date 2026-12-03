@@ -6,7 +6,7 @@
   <title>Effective Organizations | AI for Engineering Managers</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<!-- Arc classes: arc-ind (You: management.html), arc-team (Your team: teams.html), arc-org (Your org: organizations.html), arc-wrap (wrap-up.html, index.html). -->
+<!-- Arc classes: arc-ind (You: management.html), arc-team (Your team: teams.html), arc-org (Your org: organizations.html), arc-wrap (index, introduction, wrap-up, optional). Page order follows the deck. -->
 <body class="arc-org">
 
 <header class="bar">
@@ -26,16 +26,37 @@
 <main>
   <p>This page has the key ideas and the brief for Exercise 06. The steps live in the kit.</p>
 
+  <h2 id="core-metrics">Moving the core metrics</h2>
+  <table>
+    <tr><th>Adoption signals</th><th>Core metrics</th></tr>
+    <tr><td>Seats and licenses. Usage per person. Demos at the all-hands.</td><td>Lead time to customer value. Change failure rate and incidents. Time to resolve customer issues.</td></tr>
+  </table>
+  <p><strong>Pick the metric first. Then the AI work that moves it.</strong></p>
+
+  <h2 id="roles">EM and IC roles converge</h2>
+  <table>
+    <tr><th>EMs do more</th><th>ICs do more</th></tr>
+    <tr><td>Hands-on work with the tools. Judging output. Wider scope, smaller teams.</td><td>Directing agents. Planning and specs. Reviewing and owning outcomes.</td></tr>
+  </table>
+
+  <h2 id="evaluating">What does "senior" mean now?</h2>
+  <ul>
+    <li><strong>Judge judgment, not volume:</strong> clear problems, good decisions, sound reviews.</li>
+    <li><strong>Don't grade AI usage.</strong> When a measure becomes a target, it stops being a good measure.</li>
+    <li><strong>Hire for curiosity and judgment.</strong> Allow AI in interviews, and watch how candidates direct and check it.</li>
+  </ul>
+  <p>Senior now means better judgment: what to build, and when to trust the output.</p>
+
   <h2 id="principles">Six principles for working with AI as an org</h2>
   <p>These are one org's principles. Yours will differ: take what fits, change the words, and drop the rest.</p>
   <table>
     <tr><th>Principle</th><th>In short</th></tr>
-    <tr><td>1. Respect Human Time</td><td>AI makes content cheap. Curate, don't flood: generate only what adds value, and respect reviewers' finite time.</td></tr>
-    <tr><td>2. You Ship It, You Own It</td><td>Using AI doesn't transfer responsibility. Validate, don't just read.</td></tr>
-    <tr><td>3. Optimize for Reliability, Not Throughput</td><td>AI is probabilistic, so make the output as deterministic as you can. Predictability over speed; don't ship "vibes".</td></tr>
-    <tr><td>4. Standardize to Scale</td><td>One right way per common task. Enforce canonical patterns, and reduce "snowflake" implementations. This repeats the Teams premise on purpose.</td></tr>
-    <tr><td>5. Focus on Differentiated Value</td><td>Build apps, not harnesses. Put engineering effort where your business creates specific value.</td></tr>
-    <tr><td>6. Spend 80% on Planning, 20% on Execution</td><td>AI made execution cheap; deciding what to build, and how, is now the expensive part. Write the plan down, and define the workflow.</td></tr>
+    <tr><td>1. Respect Human Time</td><td>Curate, don't flood. Generate only what adds value, and respect the finite time of human reviewers.</td></tr>
+    <tr><td>2. You Ship It, You Own It</td><td>Validate and understand. You are responsible for the outcomes.</td></tr>
+    <tr><td>3. Optimize for Reliability, Not Throughput</td><td>AI is probabilistic, so make the output as deterministic as possible. Predictability over speed: systems that behave as expected and meet SLOs, not raw feature output.</td></tr>
+    <tr><td>4. Standardize to Scale</td><td>There's one right way to write good code per common task. Enforce canonical patterns, and reduce non-standard implementations: stick to the paved path unless there's a critical business reason to deviate.</td></tr>
+    <tr><td>5. Focus on Differentiated Value</td><td>Build apps, not harnesses: leave low-level tooling to platform teams and vendors. Use AI for your business's specific needs, not to reinvent general-purpose capabilities.</td></tr>
+    <tr><td>6. Spend 80% on Planning, 20% on Execution</td><td>AI makes execution cheap; deciding what to build, and how, is now the expensive part. Write the plan down, and define the workflow as discrete, reproducible steps.</td></tr>
   </table>
 
   <section class="exercise" id="ex-06">

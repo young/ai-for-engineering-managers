@@ -12,12 +12,12 @@ This file holds the full steps. You write your answers in **§6. Org AI principl
 
 These six are one org's. Yours will differ. Take what fits, change the words, and drop the rest.
 
-1. **Respect Human Time.** AI makes content cheap, so success isn't PR volume or word count; curate, don't flood reviewers.
-2. **You Ship It, You Own It.** Using AI doesn't transfer responsibility; the results are yours to answer for.
-3. **Optimize for Reliability, Not Throughput.** AI is probabilistic, so make its output as deterministic as you can and verify before you merge.
-4. **Standardize to Scale.** One right way per common task: enforce canonical patterns and reduce "snowflake" implementations, so agents can work across codebases.
+1. **Respect Human Time.** Curate, don't flood: generate only what adds value, and respect the finite time of human reviewers.
+2. **You Ship It, You Own It.** Validate and understand. You are responsible for the outcomes.
+3. **Optimize for Reliability, Not Throughput.** AI is probabilistic, so make the output as deterministic as possible. Predictability over speed.
+4. **Standardize to Scale.** One right way per common task: enforce canonical patterns, reduce non-standard implementations, and stick to the paved path unless there's a critical business reason to deviate.
 5. **Focus on Differentiated Value.** Build apps, not harnesses: put engineering effort where your business creates specific value, and leave the plumbing to platform teams and vendors.
-6. **Spend 80% on Planning, 20% on Execution.** Execution got cheap; write the plan and define the workflow before anyone, human or agent, writes code.
+6. **Spend 80% on Planning, 20% on Execution.** AI makes execution cheap; deciding what to build, and how, is now the expensive part. Write the plan down, and define the workflow.
 
 ## Step 1. Write 2–3 principles for your org
 

@@ -1,8 +1,8 @@
-# Exercise 2: Instant onboarding
+# Exercise 2: Build an onboarding guide
 
 Section: Effective Management, Context is everything.
 
-Dash is a capable but context-free junior colleague. Onboard Dash the way you'd onboard a new junior engineer: write down the team, the channels, the people, the rituals, the systems and the jargon, once, in your vault. Every later exercise relies on this context.
+Every agent is a first-day junior engineer: capable, but with no context about your team. Onboard your AI tool the way you'd onboard a new junior engineer: write down the team, the channels, the people, the rituals, the systems and the jargon, once, in your vault. Every later exercise relies on this context.
 
 This file holds the full steps. Paths are relative to the `ai-em-kit` folder unless a step says otherwise.
 

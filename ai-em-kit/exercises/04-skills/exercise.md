@@ -1,6 +1,6 @@
 # Exercise 4: Build your own skills
 
-Section: Effective Management.
+Section: Optional exercises.
 
 A skill is where your judgment becomes repeatable. It's a short file, `SKILL.md`, that tells your AI tool how to do one recurring task your way. The template is the easy part. The value is in the rules: "draft only, never send", "every claim quotes its source", "a failed source is reported, never smoothed over". Those are the things you learned the hard way.
 

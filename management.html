@@ -6,73 +6,79 @@
   <title>Effective Management | AI for Engineering Managers</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<!-- Arc classes: arc-ind (You: management.html), arc-team (Your team: teams.html), arc-org (Your org: organizations.html), arc-wrap (wrap-up.html, index.html). -->
+<!-- Arc classes: arc-ind (You: management.html), arc-team (Your team: teams.html), arc-org (Your org: organizations.html), arc-wrap (index, introduction, wrap-up, optional). Page order follows the deck. -->
 <body class="arc-ind">
 
 <header class="bar">
   <div class="bar-inner">
-    <a href="index.html">&larr; Agenda</a>
+    <a href="introduction.html">&larr; Introduction</a>
     <a href="teams.html">Effective Teams &rarr;</a>
   </div>
   <div class="masthead">
-    <p class="kicker"><span class="chip">01&ndash;04</span> <span>You</span></p>
-    <!-- Module icon slot: stand-in drawn here until the Noun Project set is picked. -->
-    <svg class="mod-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M32 18v14l9 6"/></g></svg>
+    <p class="kicker"><span class="chip">02</span> <span>You</span></p>
     <h1>Effective Management</h1>
-    <p class="lede">How AI works, where you and your team stand, the context AI needs, what doesn't change, and how to make your own judgment repeatable.</p>
+    <p class="lede">How AI works, how to shape what you give it, and the context it needs from you.</p>
   </div>
 </header>
 
 <main>
-  <p>This page covers the "you" part of the day: How AI works, A mental model, Context is everything, and Effective Management. It has the key ideas and a brief for Exercises 01 to 04. The steps live in the kit.</p>
+  <p>This page follows the Effective Management part of the deck: How AI works, A mental model, and Context is everything, with Exercise 02.</p>
 
   <h2 id="how-ai-works">How AI works</h2>
   <table>
-    <tr><th>Term</th><th>What it means</th></tr>
-    <tr><td>Model</td><td>The trained system that turns text in into text out. It's probabilistic: the same input can give different output.</td></tr>
-    <tr><td>Token</td><td>The unit text is measured in. What you send and what you get back both cost tokens.</td></tr>
-    <tr><td>Context window</td><td>How much the model can take in at once: your prompt, the files it reads, and the conversation so far.</td></tr>
-    <tr><td>Turn</td><td>One exchange: you send something, the model replies.</td></tr>
-    <tr><td>Harness</td><td>Everything built around the model: the instructions, files, tools, retrieval and checks it works with.</td></tr>
-    <tr><td>Agent loop</td><td>The model calls a tool, reads the result and picks the next step, until the goal is met. Harnesses that could call tools were a great leap forward.</td></tr>
+    <tr><th>Piece</th><th>The idea</th></tr>
+    <tr><td>Model</td><td>It predicts the next word. Again and again.</td></tr>
+    <tr><td>Tokens</td><td>Text goes in and comes out as tokens. Inference is the actual work of the model.</td></tr>
+    <tr><td>Probabilistic</td><td>The output is based on probability: the same input can give a different answer.</td></tr>
+    <tr><td>Context window</td><td>Instructions, your files and the conversation. The model sees this box and nothing else; its training knowledge is frozen.</td></tr>
+    <tr><td>Turns</td><td>Models have no memory, so every turn re-sends everything, until the window is full.</td></tr>
+    <tr><td>Harness</td><td>Claude Code, Cursor, Codex: search, files, tests, Slack, Jira, retrieved docs. The model writes text. The harness acts on it and fetches what it needs.</td></tr>
+    <tr><td>Agent</td><td>Think, act, observe; repeat until done; then you review. Agent = Model + Harness, in a loop.</td></tr>
+    <tr><td>Software factory</td><td>Many agents in parallel, all waiting on one reviewer. The bottleneck moves to review.</td></tr>
   </table>
-  <p>Agent = Model + Harness. Most of what you can change is the harness.</p>
 
   <h2 id="mental-model">A mental model: AI first thinking</h2>
-  <p>AI fluency is a staircase with four stages.</p>
+  <p>We use AI to <strong>make informed decisions</strong> and to <strong>reduce toil</strong>.</p>
   <table>
-    <tr><th>Stage</th><th>What it is</th><th>Signs you're here</th></tr>
-    <tr><td>1. Individual</td><td>Engineers move from "magic box" prompting to active management, giving their tools high-quality local context.</td><td>Gives the tool files, not just questions. Reviews every output before it ships. Uses an agentic coding tool most days.</td></tr>
-    <tr><td>2. Team</td><td>AI-native codebases and workflows. One canonical pattern per common task increases determinism and reduces "codebase entropy". AI is built into common workflows.</td><td>One canonical way to do common tasks. Context files like <code>AGENTS.md</code> in every repo. AI built into docs, support and review.</td></tr>
-    <tr><td>3. Organization</td><td>Agents work across multiple codebases and understand how services relate. Common AI tooling exists for the org.</td><td>Shared AI tooling across teams. Agents work across codebases. Service relationships written down for agents.</td></tr>
-    <tr><td>4. Domain</td><td>Entire products and services are designed and maintained by AI.</td><td>Products designed by AI. AI maintains services day to day. People set direction and judge outcomes.</td></tr>
+    <tr><th>Format</th><th>Looks like</th><th>Best for</th></tr>
+    <tr><td>Free form</td><td>"Help me think this through&hellip;"</td><td>Thinking out loud, chat</td></tr>
+    <tr><td>Markdown</td><td><code># Goal</code> <code>- Ship v2</code></td><td>Instructions, <code>AGENTS.md</code>, skills</td></tr>
+    <tr><td>XML tags</td><td><code>&lt;memo&gt; &hellip; &lt;/memo&gt;</code></td><td>Keeping instructions apart from material</td></tr>
+    <tr><td>Template</td><td><code>Goal: ___  Audience: ___</code></td><td>Repeatable tasks</td></tr>
+    <tr><td>JSON / YAML</td><td><code>{"team": "Web", "due": "Fri"}</code></td><td>Data that scripts write and read</td></tr>
   </table>
-
-  <section class="exercise" id="ex-01">
-    <svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12l12 12-27 27-14 3 3-14z"/><path d="M35 17l12 12"/><path d="M30 56h22"/></g></svg>
-    <h2>Exercise 01: measure your AI fluency</h2>
-    <p>Place yourself on the staircase, sketch how your team spreads across the four stages, and name one thing that would move your team up a stage.</p>
-    <p class="open">
-      <a class="button" href="obsidian://open?vault=ai-em-kit&amp;file=playbook">Open in Obsidian</a>
-      <span>or open <code>ai-em-kit/playbook.md</code></span>
-    </p>
-    <p>The prompts are in the playbook. You don't need the vault set up yet: any editor will do.</p>
-    <p class="where">You'll fill in <span class="chip">&sect;1</span> <strong>AI fluency</strong> in <code>playbook.md</code>.</p>
-  </section>
+  <ul>
+    <li><strong>The more structured the input, the more deterministic the output.</strong></li>
+    <li><strong>The more the output gets reused, or the more precision it needs, the more structure the input needs.</strong></li>
+    <li><strong>Shaping input, an example:</strong> a status update from a Slack search got the launch date and blockers wrong in every run until the prompt said which channel to use, to ignore bots, and that a thread reply updates its message. Then it was right in all five runs, on both models. The demo is in <code>ai-em-kit/examples/structured-input/</code>.</li>
+    <li><strong>Why it matters:</strong> most of your work runs on unstructured input, like meeting notes and Slack messages. Making all of it structured is expensive. Decide which inputs need precision or get reused most; that's where to invest your and your team's time.</li>
+  </ul>
 
   <h2 id="context">Context is everything</h2>
-  <p>Think of the model as <strong>Dash</strong>: a capable but context-free junior colleague. Dash is quick, tireless and confident, and knows nothing about your team.
-  Dash only knows what's in front of it. Every time, it's Dash's first day.</p>
   <ul>
-    <li><strong>AI is a system to gather the right information.</strong> That's the frame for context engineering.</li>
-    <li><strong>Knowledge isn't context.</strong> Much of what your team runs on is unwritten, below the waterline of the iceberg. That's where managers work.</li>
-    <li><strong>Write it down once, in plain files you own.</strong> Markdown in a local folder works in any editor and any AI tool. A prompt is gone after one turn; a context file is there for every turn after it.</li>
+    <li><strong>Agent = Harness + Model. Task = Action + Context.</strong></li>
+    <li><strong>Every agent is a first-day junior engineer.</strong> "Read my calendar and summarize the meeting notes for this week" works. "Develop a technical roadmap for the Accounts Page" doesn't.</li>
+    <li><strong>Keys to success:</strong> an onboarding doc (team and business context, written down once and reused); small, well-defined tasks with a clear definition of done; and when the output is wrong, fix the process, the instructions or the context, not the output.</li>
   </ul>
+  <table>
+    <tr><th>Knowledge: how to do the work</th><th>Context: the situation it's done in</th></tr>
+    <tr><td>How the event loop works in Node.js</td><td>Why we're still on Node 22</td></tr>
+    <tr><td>Common architecture patterns</td><td>Why our API looks the way it does</td></tr>
+    <tr><td>Business frameworks: OKRs, KPIs</td><td>Strategy and this quarter's priorities</td></tr>
+    <tr><td>Testing best practices</td><td>The current shape of your team's test pyramid</td></tr>
+  </table>
+  <ul>
+    <li><strong>Knowledge management.</strong> Some of it is written down: docs, tickets, code, emails. Much of it isn't: the history and the why, motivations, feelings, and your own organized thoughts and reflections.</li>
+    <li><strong>Visible and hidden work.</strong> Roadmaps, shipped projects and strategy docs are visible. 1:1s, growth conversations, feedback, hiring, stakeholder alignment, saying no and mediating conflict mostly aren't.</li>
+    <li><strong>From knowledge-heavy to context-heavy.</strong> Picking a framework or writing a job description is knowledge-heavy. Planning the roadmap, deciding who works on what, handling a performance issue, promotions and reorg comms are context-heavy. So is your job.</li>
+    <li><strong>Context shapes decisions.</strong> Should Shelby lead the migration? Her career goals, how her last project went, Vince wanting a stretch project, and whether the partner team trusts her are all in your head. Only the sprint board and the roadmap are written down.</li>
+  </ul>
+  <p><strong>Effectiveness means giving AI the right context to help you make informed decisions.</strong></p>
 
   <section class="exercise" id="ex-02">
     <svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12l12 12-27 27-14 3 3-14z"/><path d="M35 17l12 12"/><path d="M30 56h22"/></g></svg>
-    <h2>Exercise 02: instant onboarding <span class="tag">AI tool</span></h2>
-    <p>Onboard Dash the way you'd onboard a new junior engineer. Answer a few questions, run one script to turn the kit into your vault, then write down your team's people, channels, rituals, systems and jargon. A second script checks it. No AI tokens needed.</p>
+    <h2>Exercise 02: build an onboarding guide <span class="tag">AI tool</span></h2>
+    <p>Onboard your AI tool the way you'd onboard a new junior engineer. Answer a few questions, run one script to turn the kit into your vault, then write down your team's people, channels, rituals, systems and jargon in <code>me.md</code>, <code>team.md</code> and <code>glossary.md</code>. A second script checks it. No AI tokens needed.</p>
     <p class="open">
       <a class="button" href="setup.html">Start the setup</a>
       <span>or open <code>setup.html</code> next to this page</span>
@@ -89,50 +95,14 @@
     <p><strong>Real team data.</strong> Your vault holds notes about real people, and your AI tool can read it. Check your company's policy on which AI tools may see it first, and leave out anything you wouldn't put in a shared doc.</p>
   </div>
 
-  <h2 id="management">Effective Management</h2>
-  <ul>
-    <li><strong>Does AI make you more productive?</strong> Start by level setting: the old constraints are gone, and there are some hard truths.</li>
-    <li><strong>Glue work.</strong> The manager diagram shows the visible work and the hidden work.</li>
-    <li><strong>What doesn't change:</strong> the fundamentals, people and teamwork. AI amplifies your intent.</li>
-    <li><strong>Your vault is your personal harness.</strong> The context you wrote in Exercise 02 is what your AI tool reads from now on.</li>
-    <li><strong>Skills make your judgment repeatable.</strong> A skill is a guide the harness loads for one kind of task. The template is the easy part; the value is in the rules, the things you learned the hard way.</li>
-  </ul>
-
-  <section class="exercise" id="ex-03">
-    <svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12l12 12-27 27-14 3 3-14z"/><path d="M35 17l12 12"/><path d="M30 56h22"/></g></svg>
-    <h2>Exercise 03: two fundamentals, one shift</h2>
-    <p>Name two fundamentals your team must keep doing well, whatever the tools, and one place your team's time is already shifting.</p>
-    <p class="open">
-      <a class="button" href="obsidian://open?vault=ai-em-kit&amp;file=playbook">Open in Obsidian</a>
-      <span>or open <code>ai-em-kit/playbook.md</code></span>
-    </p>
-    <p class="where">You'll fill in <span class="chip">&sect;3</span> <strong>What changes and what doesn't</strong> in <code>playbook.md</code>.</p>
-  </section>
-
-  <section class="exercise" id="ex-04">
-    <svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12l12 12-27 27-14 3 3-14z"/><path d="M35 17l12 12"/><path d="M30 56h22"/></g></svg>
-    <h2>Exercise 04: build your own skills <span class="tag">AI tool</span></h2>
-    <p>Build a 1:1 prep skill from a starter, run it on your vault, and add a rule for the thing it got wrong. Then build a second skill of a different type. The builder needs no AI tokens; its second tab has an interview prompt if you'd rather the AI ask the questions.</p>
-    <p class="open">
-      <a class="button" href="skill-builder.html">Open the skill builder</a>
-      <span>or open <code>skill-builder.html</code> next to this page</span>
-    </p>
-    <p class="open">
-      <a class="button" href="obsidian://open?vault=ai-em-kit&amp;file=exercises%2F04-skills%2Fexercise">Open in Obsidian</a>
-      <span>or open <code>ai-em-kit/exercises/04-skills/exercise.md</code></span>
-    </p>
-    <p>The full steps, including the chat-only fallback, are in that file.</p>
-    <p class="where">You'll finish by filling in <span class="chip">&sect;4</span> <strong>My skills</strong> in <code>playbook.md</code>.</p>
-  </section>
-
   <nav class="pager">
-    <a href="index.html">&larr; Agenda</a>
+    <a href="introduction.html">&larr; Introduction</a>
     <a href="teams.html">Effective Teams &rarr;</a>
   </nav>
 </main>
 
 <footer>
-  <p>Workbook for the Frontend Masters workshop AI for Engineering Managers.</p>
+  <p><a href="index.html">Agenda</a> &middot; Workbook for the Frontend Masters workshop AI for Engineering Managers.</p>
 </footer>
 
 </body>

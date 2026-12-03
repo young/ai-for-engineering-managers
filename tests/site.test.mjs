@@ -12,10 +12,12 @@ const read = (f) => readFileSync(join(ROOT, f), "utf8");
 
 // Section pages in day order, and the exercises each one briefs.
 const PAGES = [
-  ["management.html", ["01", "02", "03", "04"]],
+  ["introduction.html", ["01"]],
+  ["management.html", ["02"]],
   ["teams.html", ["05"]],
   ["organizations.html", ["06"]],
-  ["wrap-up.html", ["07"]],
+  ["wrap-up.html", []],
+  ["optional.html", ["03", "04", "07"]],
 ];
 // Where each exercise's steps live: an exercise file, or a playbook section.
 const STEPS = {
@@ -61,7 +63,7 @@ describe("section pages", () => {
       assert.deepEqual(got, want, p);
       seen.push(...got);
     }
-    assert.deepEqual(seen, Object.keys(STEPS));
+    assert.deepEqual([...seen].sort(), Object.keys(STEPS));
   });
 
   test("each brief names its exercise, points to where the steps live, and names its playbook section", () => {
@@ -81,13 +83,13 @@ describe("section pages", () => {
   });
 
   test("Exercise 01 uses the deck's staircase, not the old rubric stages", () => {
-    const html = read("management.html");
+    const html = read("introduction.html");
     for (const s of ["1. Individual", "2. Team", "3. Organization", "4. Domain"]) assert.ok(html.includes(s), s);
     assert.doesNotMatch(html, /Zapier|Unacceptable|Adoptive|Transformative/);
   });
 
   test("Exercise 04 links the skill builder", () => {
-    assert.ok(hrefs(read("management.html")).includes("skill-builder.html"));
+    assert.ok(hrefs(read("optional.html")).includes("skill-builder.html"));
   });
 
   test("no page mentions the dropped exercises or the dropped practice data", () => {

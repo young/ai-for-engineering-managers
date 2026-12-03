@@ -35,17 +35,17 @@ Each exercise fills in one section: Exercise 1 fills §1, Exercise 2 fills §2, 
 - My rule for people data (which tool, and what's allowed):
 - One thing a new person on my team needs that isn't written down anywhere:
 
-## 3. What changes and what doesn't
+## 3. What changes and what doesn't (optional)
 
-*Exercise 3.* **Do this:** name two fundamentals your team must keep doing well, whatever the tools. Then name one place your team's time is already shifting.
+*Exercise 3, optional.* **Do this:** name two fundamentals your team must keep doing well, whatever the tools. Then name one place your team's time is already shifting.
 
 - Fundamental 1:
 - Fundamental 2:
 - One place my team's time is already shifting:
 
-## 4. My skills
+## 4. My skills (optional)
 
-*Exercise 4.* Steps: [exercises/04-skills/exercise.md](exercises/04-skills/exercise.md). The builder page is `skill-builder.html`, one folder up.
+*Exercise 4, optional.* Steps: [exercises/04-skills/exercise.md](exercises/04-skills/exercise.md). The builder page is `skill-builder.html`, one folder up.
 
 - The skills I built (one line each):
 - The next recurring task I'll turn into a skill:
@@ -116,9 +116,9 @@ Owner:
 | 2 |  |  |  |
 | 3 |  |  |  |
 
-## 7. Next 30/60/90
+## 7. Next 30/60/90 (optional)
 
-*Exercise 7.* **Do this:** write one action for yourself, one for your team and one for your leadership. Give each a "by when" of 30, 60 or 90 days, and name who needs to know.
+*Exercise 7, optional.* **Do this:** write one action for yourself, one for your team and one for your leadership. Give each a "by when" of 30, 60 or 90 days, and name who needs to know.
 
 |  | Action | By when (30, 60 or 90 days) | Who needs to know |
 |---|---|---|---|

@@ -4,12 +4,14 @@ Companion repo for the Frontend Masters workshop **AI for Engineering Managers**
 
 Pages (open `index.html` in a browser; they work offline from `file://`):
 
-- `index.html`: introduction, agenda, and what to do before the workshop.
-- `management.html`: Effective Management, with How AI works, A mental model and Context is everything. Briefs for Exercises 01–04.
+- `index.html`: the agenda, and what to do before and after the workshop.
+- `introduction.html`: Introduction, AI fluency stages and The Age of AI. Brief for Exercise 01.
+- `management.html`: Effective Management: How AI works, A mental model and Context is everything. Brief for Exercise 02.
 - `teams.html`: Effective Teams (premise, Shared foundations, Leading change, Growing talent). Brief for Exercise 05.
-- `organizations.html`: Effective Organizations. Brief for Exercise 06.
-- `wrap-up.html`: Wrap up. Brief for Exercise 07.
-- `setup.html`: the Exercise 02 setup form. `skill-builder.html`: the Exercise 04 skill builder.
+- `organizations.html`: Effective Organizations (core metrics, roles, evaluating people, the six principles). Brief for Exercise 06.
+- `wrap-up.html`: Wrap up.
+- `optional.html`: the optional Exercises 03, 04 and 07.
+- `setup.html`: the Exercise 02 setup form. `skill-builder.html`: the Exercise 04 (optional) skill builder.
 
 Pages carry only a short brief for each exercise. The steps live in `ai-em-kit/exercises/NN-*/exercise.md`, or in the playbook section for single-step reflections.
 
