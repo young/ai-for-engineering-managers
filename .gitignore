@@ -24,3 +24,6 @@ ai-em-kit/examples/*/results/
 # Exercise 4 writes your skills here. They may name real people.
 ai-em-kit/.claude/skills/
 ai-em-kit/.agents/skills/
+
+# Personal notes, not part of the workbook (contains employer-internal config).
+vault setup.md

@@ -1,6 +1,6 @@
 # Exercise 2: Instant onboarding
 
-Module 1a: A mental model.
+Section: Effective Management, Context is everything.
 
 Dash is a capable but context-free junior colleague. Onboard Dash the way you'd onboard a new junior engineer: write down the team, the channels, the people, the rituals, the systems and the jargon, once, in your vault. Every later exercise relies on this context.
 
@@ -84,7 +84,7 @@ Open `playbook.md` and fill in **§2. Context**.
 
 ## Stuck?
 
-- **`node` isn't found:** install Node from nodejs.org.
+- **`node` isn't found, and you can't install it:** use the "Use my AI agent instead" tab in `setup.html`. Your AI tool writes the same files. In a chat-only tool, paste the prompt and save the files it gives you into `ai-em-kit/`. Then skip Step 5 and read the three `Reference/` files yourself.
 - **No browser, or JavaScript is off:** run `node ai-em-kit/scripts/setup.mjs` with no `--answers`. You get placeholders to fill in by hand.
 - **Your browser saved the answers somewhere else:** change the path after `--answers`.
 - **You'd rather your AI agent wrote the files:** `setup.html` has a "Use my AI agent instead" tab with a prompt to paste. It costs tokens; the script doesn't.

@@ -9,7 +9,7 @@ This folder is the part of the workbook you **work in**. The HTML pages one leve
 | `playbook.md` | Your team's plan for working with AI. Each exercise fills in one section. Keep it. |
 | Your vault | `Home.md`, `Reference/`, `People/` and the rest, written by Exercise 2's setup. `Reference/` holds your team's onboarding. |
 | `exercises/NN-name/exercise.md` | Step-by-step instructions for each multi-step exercise. Your AI tool can read these too. |
-| `scripts/` | Small Node scripts: `setup.mjs` writes the vault, and `check.mjs` checks your work without using an AI tool. `vault-files.js` is the vault's file list, shared with `setup.html`. |
+| `scripts/` | Small Node scripts: `setup.mjs` writes the vault, `new-skill.mjs` writes a skill from `skill-builder.html`'s answers, and `check.mjs` checks your work without using an AI tool. `vault-files.js` (the vault's file list) and `skill-files.js` (the skill generator) are shared with the pages, so the page and the script write the same files. |
 | `templates/` | The files `setup.mjs` copies in. Don't edit these. |
 | `examples/` | Small demos from the lecture, with the prompts to copy and the data. See [examples/README.md](examples/README.md). |
 

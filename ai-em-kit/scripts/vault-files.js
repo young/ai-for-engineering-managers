@@ -185,7 +185,7 @@
       "- Meeting or working session: new note in `Notes/` from the Meeting or Daily template",
       "- About a person: their note in `People/`, newest entry at the top",
       "",
-      "## Friday review (15 minutes)",
+      "## Friday review",
       "",
       "- [ ] Empty " + mdLink("Inbox", "", "Inbox.md") + ": move each line into a note, project or person note, or delete it",
       "- [ ] Skim this week's `Notes/` and copy wins to " + mdLink("Career/brag-doc", "", "Career/brag-doc.md"),

@@ -15,15 +15,15 @@ These six are one org's. Yours will differ. Take what fits, change the words, an
 1. **Respect Human Time.** AI makes content cheap, so success isn't PR volume or word count; curate, don't flood reviewers.
 2. **You Ship It, You Own It.** Using AI doesn't transfer responsibility; the results are yours to answer for.
 3. **Optimize for Reliability, Not Throughput.** AI is probabilistic, so make its output as deterministic as you can and verify before you merge.
-4. **Standardize to Scale.** One right way per common task, so agents can work across codebases; stick to the paved path.
-5. **Focus on Differentiated Value.** Spend engineering effort where your business is different; leave the plumbing to platform teams and vendors.
+4. **Standardize to Scale.** One right way per common task: enforce canonical patterns and reduce "snowflake" implementations, so agents can work across codebases.
+5. **Focus on Differentiated Value.** Build apps, not harnesses: put engineering effort where your business creates specific value, and leave the plumbing to platform teams and vendors.
 6. **Spend 80% on Planning, 20% on Execution.** Execution got cheap; write the plan and define the workflow before anyone, human or agent, writes code.
 
 ## Step 1. Write 2–3 principles for your org
 
 Start from the list above, or write your own. Pick the ones where your org is weakest today, not the ones you agree with most. Rewrite each in your org's words, and add one example from your org: a real kind of PR, review or incident. "Be careful with AI" doesn't count as an example.
 
-Write them in the first two columns of the table in §6.
+Write them in the Principle and Example columns of the table in §6.
 
 ## Step 2. For each, write how you'd know it's being followed
 

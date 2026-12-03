@@ -236,7 +236,7 @@
     if (a.type === "artifact") {
       L.push(sentence(blank(a.job, "the job")), "");
     } else {
-      L.push("An interview. What we stress-test: " + sentence(blank(a.target, "what to stress-test")), "");
+      L.push("An interview. What we stress-test: " + sentence(lowerFirst(blank(a.target, "what to stress-test"))), "");
     }
 
     if (a.sources.length) {

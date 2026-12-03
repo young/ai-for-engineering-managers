@@ -15,12 +15,10 @@ Pages carry only a short brief for each exercise. The steps live in `ai-em-kit/e
 
 - `ai-em-kit/`: the kit. Exercise 2 turns it into your vault (`setup.html` plus `ai-em-kit/scripts/setup.mjs`). Open it as a vault and run your AI tool in it.
 
-Status: scaffold. Files marked TODO aren't written yet.
-
 ## Tests
 
 ```text
 node --test tests/
 ```
 
-Uses Node's built-in test runner, so there's nothing to install. The tests cover the Exercise 2 setup (`vault-files.js`, `setup.mjs` and `check.mjs 02`), and they check the site pages and kit links. `tests/site.test.mjs` checks the page list, the links between pages, and one brief per exercise.
+Uses Node's built-in test runner, so there's nothing to install. The tests cover the Exercise 2 setup (`vault-files.js`, `setup.mjs` and `check.mjs 02`), the Exercise 4 skill builder (`skill-files.js`, `new-skill.mjs` and `check.mjs 04`, in `tests/skills.test.mjs`), the playbook and kit exercises (`tests/kit.test.mjs`), and the site pages and links. `tests/site.test.mjs` checks the page list, the links between pages, and one brief per exercise.
