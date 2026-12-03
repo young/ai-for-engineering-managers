@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build your own skills | AI for Engineering Managers</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .types { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .6rem; margin: .5rem 0 1rem; }
+    .type-card { display: block; border: 1.5px solid var(--board); border-radius: 6px; padding: .6rem .75rem; cursor: pointer; background: var(--paper); }
+    .type-card input { accent-color: var(--arc-ink); margin-right: .35rem; }
+    .type-card strong { font-size: .95rem; }
+    .type-card .hint { display: block; margin-top: .2rem; }
+    .type-card:has(input:checked) { border-color: var(--navy); box-shadow: inset 0 -3px 0 var(--arc); }
+    .type-card.soon { cursor: not-allowed; opacity: .55; }
+    .type-card .later { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    .checks { columns: 2 16rem; column-gap: 1.5rem; margin: .25rem 0 1rem; }
+    .checks .check { break-inside: avoid; margin: 0 0 .5rem; }
+    .group-label { font-weight: 600; font-size: .9rem; margin: 1rem 0 .3rem; }
+    .verdict { font-size: .84rem; font-weight: 600; margin: .3rem 0 0; }
+    .verdict.ok { color: var(--arc-ink); }
+    .verdict.bad { color: #9b1c1c; }
+    .warnings { font-size: .88rem; margin: .5rem 0 1rem; padding-left: 1.2rem; }
+    .warnings:empty { display: none; }
+    .teach { font-size: .88rem; }
+    pre.preview { max-height: 30rem; overflow: auto; }
+    pre.preview code { font-size: .76rem; }
+    @media print {
+      .type-card.soon, .warnings, #pane-agent { display: none; }
+      pre.preview { max-height: none; overflow: visible; }
+    }
+  </style>
+</head>
+<!-- The second workbook page that uses JavaScript: it turns your answers into a SKILL.md.
+     The generator lives in ai-em-kit/scripts/skill-files.js, shared with new-skill.mjs.
+     Nothing leaves this page except what you copy or download. -->
+<body class="arc-ind">
+
+<header class="bar">
+  <div class="bar-inner">
+    <a href="index.html">&larr; Workbook home</a>
+  </div>
+  <div class="masthead">
+    <p class="kicker"><span class="chip">04</span> <span>Effective Management · Exercise 4</span></p>
+    <svg class="mod-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8h24l10 10v38H16z"/><path d="M40 8v10h10"/><path d="M23 30h20M23 38h20M23 46h12"/></g></svg>
+    <h1>Build your own skills</h1>
+    <p class="lede">A skill is where your judgment becomes repeatable. The template is the easy part. The value is in the rules: the things you learned the hard way.</p>
+  </div>
+</header>
+
+<main>
+  <p>Pick a type and a starter, fill in the blanks, tick your rules, and pick your data sources. The page shows the <code>SKILL.md</code> as you go.
+  Download your answers, and <code>new-skill.mjs</code> writes the skill where your AI tool finds it. Your answers stay in this browser.
+  The full steps are in <code>ai-em-kit/exercises/04-skills/exercise.md</code>.</p>
+
+  <noscript>
+    <div class="note"><p><strong>JavaScript is off.</strong> From inside <code>ai-em-kit</code>, run <code>node scripts/new-skill.mjs --starter one-on-one-prep</code> (or <code>grill-my-plan</code>, <code>pre-mortem</code>), then edit the <code>SKILL.md</code> it writes by hand.</p></div>
+  </noscript>
+
+  <form id="f" autocomplete="off" onsubmit="return false">
+    <section class="form-step">
+      <h2><span class="chip">1</span> Type and starter</h2>
+      <div class="label group-label" id="type-label">Skill type <span class="hint">The type changes which blanks you fill in.</span></div>
+      <div class="types" id="type" role="radiogroup" aria-labelledby="type-label"></div>
+      <div class="field">
+        <label for="starter">Starter</label>
+        <select id="starter"></select>
+        <p class="hint">Picking a starter or a type replaces the blanks below with the starter's.</p>
+      </div>
+    </section>
+
+    <section class="form-step">
+      <h2><span class="chip">2</span> Name and description</h2>
+      <div class="field-row">
+        <div class="field"><label for="name">Name <span class="hint">lowercase, digits and hyphens; it becomes the folder</span></label><input type="text" id="name" placeholder="one-on-one-prep"></div>
+        <div class="field"><span class="label">When it runs</span>
+          <label class="check"><input type="checkbox" id="disableModelInvocation"> <span>Only when I type its name <span class="hint">(<code>disable-model-invocation: true</code>)</span></span></label></div>
+      </div>
+      <div class="field">
+        <label for="description">Description <span class="hint">what it does, then "Use when…"</span></label>
+        <textarea id="description" placeholder="Prepares my next 1:1 from my notes. Use when I ask to prep a 1:1 with someone."></textarea>
+        <p class="verdict" id="desc-verdict" aria-live="polite"></p>
+      </div>
+      <div class="note teach">
+        <p><strong>The description is the most important line.</strong> Your AI tool reads every skill's description and uses it to decide when to load the skill. Say what it does, then when to use it: "Use when…".</p>
+        <p><strong>Only when I type its name</strong> stops the tool from running the skill on its own. Tick it for any skill that reads <code>People/</code>, so notes about people are read only when you ask.</p>
+      </div>
+    </section>
+
+    <section class="form-step">
+      <h2><span class="chip">3</span> Fill in the blanks</h2>
+      <div id="blanks-artifact">
+        <div class="field"><label for="job">The job <span class="hint">what it produces, from what</span></label><input type="text" id="job"></div>
+        <div class="field"><label for="inputs">Files to read <span class="hint">which files, and how to pick them</span></label><textarea id="inputs"></textarea></div>
+        <div class="field"><label for="output">Output shape <span class="hint">sections, lists or a table, and what each item must carry</span></label><textarea id="output"></textarea></div>
+        <div class="field"><label for="audience">Who reads it</label><input type="text" id="audience"></div>
+        <div class="field"><label for="stop">Where it stops <span class="hint">what it must not go on to do</span></label><input type="text" id="stop"></div>
+      </div>
+      <div id="blanks-interview" hidden>
+        <div class="field"><label for="target">What to stress-test</label><textarea id="target"></textarea></div>
+        <div class="field"><label for="ask">How to ask <span class="hint">one round at a time, with a recommended answer</span></label><textarea id="ask"></textarea></div>
+        <div class="field"><label for="done">When it's done <span class="hint">keep going until…</span></label><input type="text" id="done"></div>
+        <div class="field"><label for="summary">What to write at the end</label><textarea id="summary"></textarea></div>
+      </div>
+    </section>
+
+    <section class="form-step">
+      <h2><span class="chip">4</span> Rules</h2>
+      <p class="hint">Rules are the part only you can write. These come from real skills; tick the ones that fit, then add your own.</p>
+      <div class="checks" id="rules"></div>
+      <div class="field"><label for="ownRule">My own rule <span class="hint">the thing you learned the hard way</span></label><input type="text" id="ownRule" placeholder="Attendance means an accepted RSVP, not a tentative one."></div>
+    </section>
+
+    <section class="form-step">
+      <h2><span class="chip">5</span> Data sources</h2>
+      <p class="hint">Vault folders are files in <code>ai-em-kit</code>. Each connector you pick adds a first step ("check it's available and signed in; if not, stop and say so") and the rule "report any source that failed".</p>
+      <div id="sources"></div>
+      <div class="field"><label for="otherSource">Other source <span class="hint">(if you ticked Other)</span></label><input type="text" id="otherSource"></div>
+      <div class="note"><p><strong>Your AI tool reads what the skill points it at.</strong> Check your company's policy on which AI tools may see notes about people before you point a skill at <code>People/</code>.</p></div>
+    </section>
+  </form>
+
+  <section class="form-step">
+    <h2><span class="chip">6</span> Write the skill</h2>
+    <ul class="warnings" id="warnings" aria-live="polite"></ul>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-script" aria-selected="true">Run the script</button>
+      <button type="button" role="tab" id="tab-agent" aria-selected="false">Have my AI agent interview me instead</button>
+    </div>
+
+    <div id="pane-script">
+      <ol>
+        <li><strong>Download your answers</strong> (<code id="fname">skill-one-on-one-prep.json</code>).</li>
+        <li>In a terminal, <strong>inside the <code>ai-em-kit</code> folder</strong>, run:
+<pre><code id="cmd-mac">node scripts/new-skill.mjs --answers ~/Downloads/skill-one-on-one-prep.json</code></pre>
+          On Windows (PowerShell):
+<pre><code id="cmd-win">node scripts\new-skill.mjs --answers $HOME\Downloads\skill-one-on-one-prep.json</code></pre>
+          It writes the same <code>SKILL.md</code> to <code>.claude/skills/</code> and <code>.agents/skills/</code>. If your browser saved the file somewhere else, change the path.</li>
+        <li>No terminal, or a chat-only tool? <strong>Copy SKILL.md</strong> and paste it in as your first message, or into your project's instructions.</li>
+      </ol>
+      <p class="hint">The script costs no AI tokens. It never overwrites a skill that's already there unless you add <code>--force</code>.</p>
+    </div>
+
+    <div id="pane-agent" hidden>
+      <ol>
+        <li>Open a terminal <strong>in the <code>ai-em-kit</code> folder</strong> and start your agent (Claude Code, Codex, Cursor's agent, or another).</li>
+        <li>Copy the prompt below and paste it in. It interviews you one round at a time, starting from whatever you've filled in above, then writes the skill.</li>
+      </ol>
+      <p class="hint"><strong>This costs tokens</strong> on every round of the interview. The form and the script do the same job for free.</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="primary">Download answers</button>
+      <button type="button" class="secondary" id="copy-skill">Copy SKILL.md</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+    <pre class="output" id="prompt-wrap" hidden><code id="prompt"></code></pre>
+    <h3 id="preview-label">Preview: <code id="preview-path">.claude/skills/one-on-one-prep/SKILL.md</code></h3>
+    <pre class="preview" aria-labelledby="preview-label"><code id="preview"></code></pre>
+  </section>
+
+  <nav class="pager">
+    <a href="index.html">&larr; Workbook home</a>
+    <span></span>
+  </nav>
+</main>
+
+<footer>
+  <p>Workbook for the Frontend Masters workshop AI for Engineering Managers.</p>
+</footer>
+
+<script src="ai-em-kit/scripts/skill-files.js"></script>
+<script>
+(function () {
+  "use strict";
+  var S = window.EMSkills;
+  var $ = function (id) { return document.getElementById(id); };
+  var mode = "script";
+  var STORE = "aiEmSkillAnswers";
+  var TEXT_KEYS = ["name", "description", "job", "inputs", "output", "audience", "stop", "target", "ask", "done", "summary", "ownRule", "otherSource"];
+
+  function el(tag, attrs, html) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (html) e.innerHTML = html;
+    return e;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function code(s) { return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>"); }
+
+  // Build the type cards, rule checkboxes and source checkboxes from the shared module.
+  S.TYPES.forEach(function (t) {
+    var card = el("label", { "class": "type-card" + (t.available ? "" : " soon") });
+    card.innerHTML = '<input type="radio" name="type" value="' + t.id + '"' + (t.available ? "" : " disabled") + '>' +
+      "<strong>" + esc(t.label) + "</strong>" + (t.available ? "" : ' <span class="later">Coming later</span>') +
+      '<span class="hint">' + esc(t.what) + "</span>";
+    $("type").appendChild(card);
+  });
+  S.RULES.forEach(function (r) {
+    $("rules").appendChild(el("label", { "class": "check" },
+      '<input type="checkbox" name="rules" value="' + r.id + '"> <span>' + code(r.text) + "</span>"));
+  });
+  [["vault", "In your vault"], ["connector", "Connectors"]].forEach(function (g) {
+    $("sources").appendChild(el("div", { "class": "group-label" }, g[1]));
+    var box = el("div", { "class": "checks" });
+    S.SOURCES.filter(function (s) { return s.kind === g[0]; }).forEach(function (s) {
+      box.appendChild(el("label", { "class": "check" },
+        '<input type="checkbox" name="sources" value="' + s.id + '"> <span>' + (s.kind === "vault" ? "<code>" + esc(s.label) + "</code>" : esc(s.label)) +
+        (s.about ? ' <span class="hint">' + esc(s.about) + "</span>" : "") + "</span>"));
+    });
+    $("sources").appendChild(box);
+  });
+
+  function checked(name) {
+    return Array.prototype.slice.call(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function (i) { return i.value; });
+  }
+
+  function answers() {
+    var a = { type: (checked("type")[0] || "artifact"), starter: $("starter").value, disableModelInvocation: $("disableModelInvocation").checked };
+    TEXT_KEYS.forEach(function (k) { a[k] = $(k).value.trim(); });
+    a.rules = checked("rules");
+    a.sources = checked("sources");
+    return a;
+  }
+
+  function fill(a) {
+    document.querySelectorAll('input[name="type"]').forEach(function (i) { i.checked = i.value === a.type; });
+    fillStarters(a.type, a.starter);
+    TEXT_KEYS.forEach(function (k) { $(k).value = a[k] || ""; });
+    $("disableModelInvocation").checked = !!a.disableModelInvocation;
+    document.querySelectorAll('input[name="rules"]').forEach(function (i) { i.checked = (a.rules || []).indexOf(i.value) !== -1; });
+    document.querySelectorAll('input[name="sources"]').forEach(function (i) { i.checked = (a.sources || []).indexOf(i.value) !== -1; });
+  }
+
+  function fillStarters(type, selected) {
+    var sel = $("starter");
+    sel.innerHTML = "";
+    S.startersFor(type).forEach(function (id) {
+      var o = el("option", { value: id });
+      o.textContent = S.STARTERS[id].label;
+      sel.appendChild(o);
+    });
+    if (selected && S.STARTERS[selected] && S.STARTERS[selected].type === type) sel.value = selected;
+  }
+
+  function render() {
+    var a = answers();
+    var n = S.normalize(a);
+    var skill = S.buildSkill(a);
+    $("blanks-artifact").hidden = n.type !== "artifact";
+    $("blanks-interview").hidden = n.type !== "interview";
+
+    var v = $("desc-verdict");
+    if (!n.description) { v.textContent = "Write a description."; v.className = "verdict bad"; }
+    else if (S.saysWhen(n.description)) { v.textContent = "Says when to use it."; v.className = "verdict ok"; }
+    else { v.textContent = "Add a sentence that starts “Use when…”."; v.className = "verdict bad"; }
+
+    var ul = $("warnings");
+    ul.innerHTML = "";
+    S.lint(a).forEach(function (w) { ul.appendChild(el("li", {}, code(w))); });
+
+    var file = "skill-" + skill.name + ".json";
+    $("fname").textContent = file;
+    $("cmd-mac").textContent = "node scripts/new-skill.mjs --answers ~/Downloads/" + file;
+    $("cmd-win").textContent = "node scripts\\new-skill.mjs --answers $HOME\\Downloads\\" + file;
+    $("preview-path").textContent = ".claude/skills/" + skill.name + "/SKILL.md";
+    $("preview").textContent = skill.content;
+    $("prompt").textContent = mode === "agent" ? S.buildAgentPrompt(a) : "";
+    $("prompt-wrap").hidden = mode !== "agent";
+    try { localStorage.setItem(STORE, JSON.stringify(a)); } catch (e) {}
+  }
+
+  function setMode(m) {
+    mode = m;
+    $("tab-script").setAttribute("aria-selected", String(m === "script"));
+    $("tab-agent").setAttribute("aria-selected", String(m === "agent"));
+    $("pane-script").hidden = m !== "script";
+    $("pane-agent").hidden = m !== "agent";
+    $("primary").textContent = m === "script" ? "Download answers" : "Copy prompt";
+    $("status").textContent = "";
+    render();
+  }
+
+  function flash(msg) {
+    $("status").textContent = msg;
+    setTimeout(function () { $("status").textContent = ""; }, 2500);
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { flash("Copied."); }, function () { fallback(text); });
+    } else fallback(text);
+  }
+  function fallback(text) {
+    var t = document.createElement("textarea");
+    t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    t.remove();
+    flash(ok ? "Copied." : "Couldn't copy. Select the text and copy it yourself.");
+  }
+
+  function download() {
+    var a = answers();
+    var data = {};
+    S.SKILL_KEYS.forEach(function (k) { data[k] = a[k]; });
+    var name = S.buildSkill(a).name;
+    var blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
+    var url = URL.createObjectURL(blob), link = document.createElement("a");
+    link.href = url; link.download = "skill-" + name + ".json";
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    flash("Downloaded. If your browser renamed it, change the path in the command.");
+  }
+
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) {}
+  fill(saved && saved.type ? S.normalize(saved) : S.starterAnswers("one-on-one-prep"));
+  if (saved && saved.starter) $("starter").value = saved.starter;
+
+  $("type").addEventListener("change", function () {
+    var type = checked("type")[0];
+    fill(S.starterAnswers(S.startersFor(type)[0]));
+    render();
+  });
+  $("starter").addEventListener("change", function () { fill(S.starterAnswers($("starter").value)); render(); });
+  $("f").addEventListener("input", render);
+  $("f").addEventListener("change", render);
+  $("tab-script").onclick = function () { setMode("script"); };
+  $("tab-agent").onclick = function () { setMode("agent"); };
+  $("primary").onclick = function () { if (mode === "script") download(); else copy($("prompt").textContent); };
+  $("copy-skill").onclick = function () { copy($("preview").textContent); };
+  render();
+})();
+</script>
+</body>
+</html>

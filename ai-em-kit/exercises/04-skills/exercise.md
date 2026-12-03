@@ -1,0 +1,92 @@
+# Exercise 4: Build your own skills
+
+Module: Effective Management.
+
+A skill is where your judgment becomes repeatable. It's a short file, `SKILL.md`, that tells your AI tool how to do one recurring task your way. The template is the easy part. The value is in the rules: "draft only, never send", "every claim quotes its source", "a failed source is reported, never smoothed over". Those are the things you learned the hard way.
+
+You'll build a 1:1 prep skill, run it on your vault, fix one thing it got wrong, then build a second skill of a different type.
+
+This file holds the full steps. Paths are relative to the `ai-em-kit` folder unless a step says otherwise.
+
+## Before you start
+
+You need the vault from Exercise 2, with at least one note in `People/`. A few lines in that person's "Next time" and "1:1 log" sections are enough for the 1:1 prep skill to work with.
+
+> A skill tells your AI tool which files to read. Before you point one at notes about people, check your company's policy on which AI tools may see them.
+
+## Step 1. Build the 1:1 prep starter
+
+Open `skill-builder.html` (in the workbook folder, next to `index.html`) in your browser. It opens on the **Artifact** type with the **1:1 prep** starter. Read the blanks and change anything that doesn't match how you prep a 1:1. Watch the preview of `SKILL.md` change as you type.
+
+Two lines matter most:
+
+- **`description`** is how your AI tool decides when to use the skill. Say what it does, then when to use it: "Use when…". The page checks for it.
+- **Only when I type its name** (`disable-model-invocation: true`) stops the tool from running the skill on its own. Keep it ticked for any skill that reads `People/`.
+
+Click **Download answers**. Then open a terminal inside `ai-em-kit` and run:
+
+```text
+node scripts/new-skill.mjs --answers ~/Downloads/skill-one-on-one-prep.json
+```
+
+On Windows (PowerShell):
+
+```text
+node scripts\new-skill.mjs --answers $HOME\Downloads\skill-one-on-one-prep.json
+```
+
+The script writes the same `SKILL.md` to two places, one for each family of tools:
+
+| File | Read by |
+|---|---|
+| `.claude/skills/one-on-one-prep/SKILL.md` | Claude Code |
+| `.agents/skills/one-on-one-prep/SKILL.md` | Codex, and other tools that read `.agents/` |
+
+It never overwrites a skill that's already there. To replace one, add `--force`, which replaces your edits.
+
+## Step 2. Run it on your vault
+
+Start your AI tool **inside `ai-em-kit`**, so it finds the skill. Ask it to prep a 1:1 with someone who has a note in `People/`, or call the skill by name (in Claude Code, type `/one-on-one-prep` and their name).
+
+Read what it gives you. Does every follow-up quote a line from your notes? Did it stop where you told it to?
+
+## Step 3. Fix one thing, and run it again
+
+Find one thing it got wrong or left out: a follow-up it missed, a claim with no source, a list that ran too long. Turn it into a rule. Either:
+
+- edit `SKILL.md` and add a bullet under `## Rules` (edit both copies, or edit one and copy it over the other), or
+- add the rule on the page, download again, and rerun `new-skill.mjs` with `--force`.
+
+Run the skill again. This is the loop: run it, see what breaks, write the rule.
+
+## Step 4. Build a second skill of a different type
+
+Back on the page, pick the **Interview** type. Start from **Grill my plan** or **Pre-mortem**, or start blank. Interview skills need no data, so they work for everyone: they change how the AI talks to you, one round at a time, with a recommended answer each round.
+
+Write it with `new-skill.mjs` as in Step 1, using the new file name, and try it on a real plan. A third skill is optional.
+
+Picked a connector such as Slack or Calendar? The skill now starts by checking that the connector is available and signed in, and stops if it isn't. It also carries the rule "Report any source that failed; never smooth over a gap."
+
+## Step 5. Check your skills
+
+From inside `ai-em-kit`:
+
+```text
+node scripts/check.mjs 04
+```
+
+For each skill, it checks that `name` matches its folder, that the `description` says when to use it, that there's a steps section, an output or stop section and at least one rule, and that the `.claude` and `.agents` copies match. It doesn't use an AI tool, so it costs nothing. Run it again until it says **All set**.
+
+## Step 6. Fill in your playbook
+
+Open `playbook.md` and fill in **§4**: the skills you built, one line each; the next recurring task you'll turn into a skill; and who on your team would use one of these, and where it would live.
+
+## Stuck?
+
+- **No terminal, or a chat-only AI tool:** on the page, click **Copy SKILL.md** and paste it in as your first message, or into your project's instructions. Then ask for the task. Skip Step 5.
+- **No browser, or JavaScript is off:** run `node scripts/new-skill.mjs --starter one-on-one-prep` (or `grill-my-plan`, `pre-mortem`) and edit the `SKILL.md` it writes by hand.
+- **You'd rather your AI agent interviewed you:** `skill-builder.html` has a "Have my AI agent interview me instead" tab with a prompt to paste. It costs tokens; the form and the script don't.
+- **The tool doesn't find the skill:** start it inside `ai-em-kit`, not the outer workbook folder. If it still doesn't, paste `SKILL.md` in as above.
+- **"already there, so nothing was written":** the skill exists. Edit it by hand, give the new one another name, or add `--force`.
+- **Your browser saved the answers somewhere else:** change the path after `--answers`.
+- **Wrong folder:** run both `new-skill.mjs` and `check.mjs` from inside `ai-em-kit`.

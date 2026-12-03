@@ -20,3 +20,7 @@ ai-em-kit/_Templates/
 
 # Output from the example scripts (each run writes its answers here).
 ai-em-kit/examples/*/results/
+
+# Exercise 4 writes your skills here. They may name real people.
+ai-em-kit/.claude/skills/
+ai-em-kit/.agents/skills/
