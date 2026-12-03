@@ -442,7 +442,8 @@ footer { color: var(--muted); font-size: .8rem; padding-top: .25rem; padding-bot
   h1 { font-size: 1.8rem; }
   .mod-icon { display: none; }
   .mod-icon ~ h1, .mod-icon ~ .lede { padding-right: 0; }
-  
+}
+
 /* ---------- Print: a clean handout ----------
    The Navy band turns white with a Navy rule: browsers drop backgrounds by
    default, and a solid band wastes toner. Borders print without "background

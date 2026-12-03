@@ -45,7 +45,7 @@ Each exercise fills in one section: Exercise 1 fills §1, Exercise 2 fills §2, 
 
 ## 4. My skills
 
-*Exercise 4.* Steps: `exercises/04-skills/exercise.md`.
+*Exercise 4.* Steps: [exercises/04-skills/exercise.md](exercises/04-skills/exercise.md). The builder page is `skill-builder.html`, one folder up.
 
 - The skills I built (one line each):
 - The next recurring task I'll turn into a skill:
