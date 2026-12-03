@@ -322,10 +322,10 @@ describe("isFilled and sections", () => {
 describe("workbook repo", () => {
   const pages = readdirSync(ROOT).filter((f) => f.endsWith(".html"));
 
-  test("only setup.html uses JavaScript, and nothing loads remotely", () => {
+  test("only setup.html and skill-builder.html use JavaScript, and nothing loads remotely", () => {
     for (const p of pages) {
       const html = readFileSync(join(ROOT, p), "utf8");
-      if (p !== "setup.html") assert.doesNotMatch(html, /<script/i, p);
+      if (p !== "setup.html" && p !== "skill-builder.html") assert.doesNotMatch(html, /<script/i, p);
       assert.doesNotMatch(html, /<(link|img|source|script)[^>]+(href|src)="https?:/i, p);
       assert.doesNotMatch(html, /\b\d+\s?min(ute)?s?\b/i, `${p}: no durations`);
     }

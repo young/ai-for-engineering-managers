@@ -3,10 +3,11 @@
 //
 // Usage (from inside ai-em-kit):
 //   node scripts/check.mjs 02     is the vault set up, and is the Reference/ onboarding filled in?
+//   node scripts/check.mjs 04     are your skills well formed, with matching .claude/ and .agents/ copies?
 //
 // Exit code 0 means everything passed; 1 means something is still to do.
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isMain } from "./setup.mjs";
@@ -82,7 +83,79 @@ export function check02(kit = KIT) {
   return results;
 }
 
-export const CHECKS = { "02": check02 };
+// Exercise 4: the skills written by new-skill.mjs (or by hand, or by an agent).
+export const SKILL_DIRS = [".claude/skills", ".agents/skills"];
+
+// The simple "key: value" lines of a YAML frontmatter block. Enough for
+// name and description; quoted values are unquoted.
+export function frontmatter(markdown) {
+  const m = /^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/.exec(markdown);
+  if (!m) return null;
+  const out = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const kv = /^([A-Za-z][\w-]*):\s*(.*)$/.exec(line);
+    if (!kv) continue;
+    let v = kv[2].trim();
+    if (/^".*"$/.test(v)) v = v.slice(1, -1).replace(/\\(["\\])/g, "$1");
+    else if (/^'.*'$/.test(v)) v = v.slice(1, -1).replace(/''/g, "'");
+    out[kv[1]] = v;
+  }
+  return out;
+}
+
+const hasText = (body) => body.split(/\r?\n/).some((l) => l.trim() && !/^<!--.*-->$/.test(l.trim()));
+const hasBullet = (body) => body.split(/\r?\n/).some((l) => /^\s*([-*]|\d+\.)\s+\S/.test(l) && !/\(fill in:/.test(l));
+
+// The checks for one SKILL.md, as [ok, label] pairs.
+export function checkSkill(folder, markdown) {
+  const out = [];
+  const fm = frontmatter(markdown);
+  out.push([!!fm, "has frontmatter (--- at the top)"]);
+  out.push([!!fm && fm.name === folder, `name matches its folder ("${folder}")`]);
+  const desc = (fm && fm.description) || "";
+  const realDesc = !!desc && !/\(fill in:/.test(desc);
+  out.push([realDesc, "has a description"]);
+  out.push([realDesc && /\bwhen\b/i.test(desc), 'description says when to use it ("Use when…")']);
+  const secs = sections(markdown);
+  const find = (re, test) => secs.some((s) => re.test(s.title) && test(s.body));
+  out.push([find(/step|process|instruction|workflow/i, hasText), "has a steps section (## Steps)"]);
+  out.push([find(/output|stop|done|finish|summary|result/i, hasText), "has a stop or output section (## Output, ## Stop or ## When it's done)"]);
+  out.push([find(/rule/i, hasBullet), "has at least one rule (a bullet under ## Rules)"]);
+  return out;
+}
+
+const subfolders = (dir) => existsSync(dir)
+  ? readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
+  : [];
+const norm = (s) => s.replace(/\r\n/g, "\n");
+
+export function check04(kit = KIT) {
+  const results = [];
+  const add = (ok, label) => results.push({ ok, label });
+  const names = [...new Set(SKILL_DIRS.flatMap((d) => subfolders(join(kit, d))))].sort();
+  if (!names.length) {
+    add(false, "at least one skill in .claude/skills/ (run scripts/new-skill.mjs first)");
+    return results;
+  }
+  for (const name of names) {
+    const copies = SKILL_DIRS.map((d) => {
+      const file = join(kit, d, name, "SKILL.md");
+      return existsSync(file) ? readFileSync(file, "utf8") : null;
+    });
+    for (let i = 0; i < SKILL_DIRS.length; i++) {
+      add(copies[i] !== null, `${name}: ${SKILL_DIRS[i]}/${name}/SKILL.md exists`);
+    }
+    const md = copies.find((c) => c !== null);
+    if (md == null) continue;
+    for (const [ok, label] of checkSkill(name, md)) add(ok, `${name}: ${label}`);
+    if (copies.every((c) => c !== null)) {
+      add(norm(copies[0]) === norm(copies[1]), `${name}: the .claude and .agents copies match`);
+    }
+  }
+  return results;
+}
+
+export const CHECKS = { "02": check02, "04": check04 };
 
 export function report(results) {
   const lines = results.map((r) => `${r.ok ? "  ok " : "  -- "} ${r.label}`);
