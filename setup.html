@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up your vault | AI for Engineering Managers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- The one workbook page that uses JavaScript: it turns your answers into the vault's files.
+     The file list lives in ai-em-kit/scripts/vault-files.js, shared with setup.mjs.
+     Nothing leaves this page except what you copy or download. -->
+<body class="arc-ind">
+
+<header class="bar">
+  <div class="bar-inner">
+    <a href="1a-mental-model.html">&larr; 1a. A mental model</a>
+  </div>
+  <div class="masthead">
+    <p class="kicker"><span class="chip">1a</span> <span>Exercise 2</span></p>
+    <svg class="mod-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18h18l4 5h22v27a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path d="M10 28h44"/></g></svg>
+    <h1>Set up your vault</h1>
+    <p class="lede">Answer a few questions about you and your team. This page writes the onboarding you'd give a new junior engineer, and setup turns it into your vault.</p>
+  </div>
+</header>
+
+<main>
+  <p>Your vault is the <code>ai-em-kit</code> folder: plain markdown for you to write in and your AI tool to read. Your answers stay in this browser.
+  You'll download them as one small file, and a script writes the vault from it.</p>
+
+  <noscript>
+    <div class="note"><p><strong>JavaScript is off.</strong> Run <code>node ai-em-kit/scripts/setup.mjs</code> from the workbook folder instead. It writes the vault with placeholders, and you fill them in by hand.</p></div>
+  </noscript>
+
+  <form id="f" autocomplete="off" onsubmit="return false">
+    <section class="form-step">
+      <h2><span class="chip">1</span> You</h2>
+      <div class="field-row">
+        <div class="field"><label for="name">Your name</label><input type="text" id="name" placeholder="Alex Rivera"></div>
+        <div class="field"><label for="role">Title</label><input type="text" id="role" placeholder="Engineering Manager"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="team">Team or org you lead</label><input type="text" id="team" placeholder="Payments Platform"></div>
+        <div class="field"><label for="company">Company <span class="hint">(optional)</span></label><input type="text" id="company"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="manager">Your manager <span class="hint">(optional) Name, Title</span></label><input type="text" id="manager" placeholder="Jordan Kim, Director"></div>
+        <div class="field"><label for="cadence">1:1 cadence with reports</label>
+          <select id="cadence"><option>Weekly</option><option>Every two weeks</option><option>Monthly</option><option>Varies by person</option></select></div>
+      </div>
+    </section>
+
+    <section class="form-step">
+      <h2><span class="chip">2</span> People</h2>
+      <div class="field">
+        <label for="reports">Direct reports <span class="hint">one per line: Name, Role</span></label>
+        <textarea id="reports" placeholder="Sam Lee, Senior Software Engineer&#10;Priya Shah, Staff Engineer"></textarea>
+      </div>
+      <div class="field">
+        <label for="stakeholders">Peers and key stakeholders <span class="hint">(optional) one per line: Name, Role</span></label>
+        <textarea id="stakeholders" placeholder="Chris Ota, Product Manager&#10;Robin Hale, Design Lead"></textarea>
+      </div>
+      <p class="hint">Each person gets a note in <code>People/</code> for 1:1s, goals, feedback and wins.</p>
+      <div class="note">
+        <p><strong>People notes are sensitive.</strong> They often end up holding performance, compensation, health or personal details.
+        Your AI tool can read every file in the vault, so check your company's policy on which AI tools may see notes about people.
+        Keep <code>People/</code> off shared drives and out of any remote repository. Write observations, not speculation.</p>
+      </div>
+    </section>
+
+    <section class="form-step">
+      <h2><span class="chip">3</span> Tools you use</h2>
+      <p class="hint">These go into <code>Reference/me.md</code> and <code>Reference/team.md</code>, so an agent knows where your work lives.</p>
+      <div class="field-row">
+        <div class="field"><label for="tracker">Work tracking</label><select id="tracker"><option>Jira</option><option>Linear</option><option>GitHub Issues</option><option>Asana</option><option>Azure DevOps</option><option>Other</option></select></div>
+        <div class="field"><label for="chat">Chat</label><select id="chat"><option>Slack</option><option>Microsoft Teams</option><option>Google Chat</option><option>Other</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="docs">Docs</label><select id="docs"><option>Google Workspace</option><option>Microsoft 365</option><option>Notion</option><option>Confluence</option><option>Other</option></select></div>
+        <div class="field"><label for="editor">Where you'll read and write notes</label><select id="editor"><option>Obsidian</option><option>VS Code / Cursor</option><option>Any markdown editor</option></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="claude"> <span>I use Claude Code <span class="hint">(adds a <code>CLAUDE.md</code> that points to <code>AGENTS.md</code>)</span></span></label>
+    </section>
+  </form>
+
+  <section class="form-step">
+    <h2><span class="chip">4</span> Write the vault</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-script" aria-selected="true">Run the script</button>
+      <button type="button" role="tab" id="tab-agent" aria-selected="false">Use my AI agent instead</button>
+    </div>
+
+    <div id="pane-script">
+      <ol>
+        <li><strong>Download your answers</strong> (<code>vault-answers.json</code>).</li>
+        <li>In a terminal, in the workbook folder (the one that contains <code>ai-em-kit</code>), run:
+<pre><code id="cmd-mac">node ai-em-kit/scripts/setup.mjs --answers ~/Downloads/vault-answers.json</code></pre>
+          On Windows (PowerShell):
+<pre><code id="cmd-win">node ai-em-kit\scripts\setup.mjs --answers $HOME\Downloads\vault-answers.json</code></pre>
+          If your browser saved the file somewhere else, change the path.</li>
+        <li>Then go back to the steps in <code>ai-em-kit/exercises/02-instant-onboarding/exercise.md</code>.</li>
+      </ol>
+      <p class="hint">The script costs no AI tokens. It never overwrites a file that's already there.</p>
+    </div>
+
+    <div id="pane-agent" hidden>
+      <ol>
+        <li>Open a terminal <strong>in the <code>ai-em-kit</code> folder</strong> and start your agent (Claude Code, Codex, Cursor's agent, or another).</li>
+        <li>Copy the prompt below and paste it in.</li>
+        <li>Then go back to the steps in <code>exercises/02-instant-onboarding/exercise.md</code>.</li>
+      </ol>
+      <p class="hint">This spends tokens on every file the agent writes. The script does the same job for free.</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="primary">Download answers</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+    <p class="form-error" id="err"></p>
+    <pre class="output" id="out-wrap" hidden><code id="out"></code></pre>
+    <p class="file-tree" id="tree"></p>
+  </section>
+
+  <nav class="pager">
+    <a href="1a-mental-model.html">&larr; 1a. A mental model</a>
+    <span></span>
+  </nav>
+</main>
+
+<footer>
+  <p>Adapted from the EM Vault Kit. Workbook for the Frontend Masters workshop AI for Engineering Managers.</p>
+</footer>
+
+<script src="ai-em-kit/scripts/vault-files.js"></script>
+<script>
+(function () {
+  "use strict";
+  var V = window.EMVault;
+  var $ = function (id) { return document.getElementById(id); };
+  var mode = "script";
+  var STORE = "aiEmVaultAnswers";
+
+  function answers() {
+    var a = {};
+    V.ANSWER_KEYS.forEach(function (k) {
+      var el = $(k);
+      if (!el) return;
+      a[k] = el.type === "checkbox" ? el.checked : el.value.trim();
+    });
+    return a;
+  }
+
+  function today() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+
+  function render() {
+    var a = answers();
+    var files = V.buildFiles(a, today());
+    $("err").textContent = a.name ? "" : "Add your name to personalize the vault.";
+    $("out").textContent = mode === "agent" ? V.buildPrompt(files) : "";
+    $("out-wrap").hidden = mode !== "agent";
+    $("tree").textContent = files.length + " files: " + V.treeOf(files).join(" · ");
+    try { localStorage.setItem(STORE, JSON.stringify(a)); } catch (e) {}
+  }
+
+  function setMode(m) {
+    mode = m;
+    $("tab-script").setAttribute("aria-selected", String(m === "script"));
+    $("tab-agent").setAttribute("aria-selected", String(m === "agent"));
+    $("pane-script").hidden = m !== "script";
+    $("pane-agent").hidden = m !== "agent";
+    $("primary").textContent = m === "script" ? "Download answers" : "Copy prompt";
+    $("status").textContent = "";
+    render();
+  }
+
+  function flash(msg) {
+    $("status").textContent = msg;
+    setTimeout(function () { $("status").textContent = ""; }, 2500);
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { flash("Copied."); }, function () { fallback(text); });
+    } else fallback(text);
+  }
+  function fallback(text) {
+    var t = document.createElement("textarea");
+    t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    t.remove();
+    flash(ok ? "Copied." : "Couldn't copy. Select the prompt and copy it yourself.");
+  }
+
+  function download() {
+    var blob = new Blob([JSON.stringify(answers(), null, 2) + "\n"], { type: "application/json" });
+    var url = URL.createObjectURL(blob), link = document.createElement("a");
+    link.href = url; link.download = "vault-answers.json";
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    flash("Downloaded. If your browser renamed it, change the path in the command.");
+  }
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE) || "null");
+    if (saved) Object.keys(saved).forEach(function (k) {
+      var el = $(k);
+      if (!el) return;
+      if (el.type === "checkbox") el.checked = !!saved[k]; else el.value = saved[k];
+    });
+  } catch (e) {}
+
+  $("f").addEventListener("input", render);
+  $("f").addEventListener("change", render);
+  $("tab-script").onclick = function () { setMode("script"); };
+  $("tab-agent").onclick = function () { setMode("agent"); };
+  $("primary").onclick = function () { if (mode === "script") download(); else copy($("out").textContent); };
+  render();
+})();
+</script>
+</body>
+</html>

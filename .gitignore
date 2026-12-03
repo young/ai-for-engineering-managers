@@ -1,0 +1,22 @@
+.DS_Store
+# Exercise 2 writes your vault into ai-em-kit/. Keep it out of this repo's history:
+# it's about real people.
+ai-em-kit/.obsidian/
+ai-em-kit/.gitignore
+ai-em-kit/.trash/
+ai-em-kit/AGENTS.md
+ai-em-kit/CLAUDE.md
+ai-em-kit/Home.md
+ai-em-kit/Inbox.md
+ai-em-kit/Archive/
+ai-em-kit/Career/
+ai-em-kit/Notes/
+ai-em-kit/People/
+ai-em-kit/Projects/
+ai-em-kit/Reference/
+ai-em-kit/Research/
+ai-em-kit/_Prompts/
+ai-em-kit/_Templates/
+
+# Output from the example scripts (each run writes its answers here).
+ai-em-kit/examples/*/results/

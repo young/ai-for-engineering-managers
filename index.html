@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI for Engineering Managers: Workbook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- The opening page uses no arc color, like Wrap up. Agenda rows set their own arc class. -->
+<body class="arc-wrap">
+
+<header class="bar">
+  <div class="bar-inner">
+    <span>AI for Engineering Managers &middot; 3 Dec 2026</span>
+    <a href="#kit">Before the workshop</a>
+  </div>
+  <div class="masthead">
+    <h1>AI for Engineering Managers</h1>
+    <p class="lede">AI amplifies whatever your team already has. Your job is to shape the context and process it amplifies.</p>
+  </div>
+</header>
+
+<main>
+  <p>These pages are for <strong>reading</strong> along with the lecture: reference notes and a short brief for each exercise.
+  The <code>ai-em-kit</code> folder is for <strong>doing</strong>: your playbook, your team's context, and the step-by-step exercise files.
+  You and your AI tool both work from the kit.</p>
+
+  <h2 id="introduction">Introduction</h2>
+  <p>This is a workshop for engineering managers who are curious about AI and see uneven adoption on their teams. It isn't taught by an AI expert. It's taught by a manager who has had to work all this out on the job.</p>
+  <p>Across the day you'll work at three levels:</p>
+  <ul>
+    <li><strong>You:</strong> foundations for working with AI as a leader, applying it to your own work, and knowing what you won't hand off.</li>
+    <li><strong>Your team:</strong> how AI shifts the work, the context and processes that make it effective, and one workflow redesigned for the new bottleneck.</li>
+    <li><strong>Your org:</strong> why AI makes strong teams stronger and struggling teams worse, and how roles and team shape may change.</li>
+  </ul>
+  <p>You'll leave with a <strong>playbook</strong> (<code>ai-em-kit/playbook.md</code>): one section per exercise, about your real team.</p>
+
+  <h2>Agenda</h2>
+  <ol class="agenda">
+    <li class="arc-wrap"><span></span> <a href="#introduction">Introduction</a> <span></span></li>
+    <li class="arc-ind"><span class="arc-label">You</span><span class="chip">1</span> <span class="soon">The age of AI</span> <span></span></li>
+    <li class="arc-ind"><span class="chip">1a</span> <a href="1a-mental-model.html">A mental model</a> <span class="tag">AI tool</span></li>
+    <li class="arc-ind"><span class="chip">1b</span> <span class="soon">What changes</span> <span></span></li>
+    <li class="arc-ind"><span class="chip">2</span> <span class="soon">Effective management</span> <span class="tag">AI tool</span></li>
+    <li class="arc-ind"><span class="chip">2a</span> <span class="soon">Leading change</span> <span></span></li>
+    <li class="arc-team"><span class="arc-label">Your team</span><span class="chip">3</span> <span class="soon">Effective teams</span> <span class="tag">AI tool</span></li>
+    <li class="arc-team"><span class="chip">3a</span> <span class="soon">Effective workflows</span> <span></span></li>
+    <li class="arc-org"><span class="arc-label">Your org</span><span class="chip">4</span> <span class="soon">Effective organizations</span> <span></span></li>
+    <li class="arc-wrap"><span class="arc-label">Wrap up</span><span></span> <span class="soon">Wrap up</span> <span></span></li>
+  </ol>
+  <p class="where">Modules tagged <span class="tag">AI tool</span> have you work on files in a terminal, with an AI tool or a small script.
+  Every other module is reading plus a section of your playbook.</p>
+
+  <h2 id="kit">Before the workshop</h2>
+  <ol>
+    <li><strong>Get the workbook.</strong> <code>git clone</code> the <code>ai-for-engineering-managers</code> repo, or download <a href="https://github.com/example/ai-for-engineering-managers/archive/refs/heads/main.zip">the zip</a> and unzip it somewhere you'll find it.</li>
+    <li><strong>Open this page from your copy:</strong> double-click <code>index.html</code>. Everything works offline.</li>
+    <li><strong>Install <a href="https://obsidian.md">Obsidian</a></strong> (free). It's optional; any editor works.</li>
+    <li><strong>Check Node:</strong> in a terminal, run <code>node --version</code>. Any version from 18 up works. The setup script needs it, and there's a manual fallback if you can't install it.</li>
+    <li><strong>Check you can use an AI tool</strong> that can read files in a folder: an agentic coding tool, an IDE assistant, or a chat tool you can upload files to.</li>
+  </ol>
+
+<pre class="tree"><code>ai-for-engineering-managers/
+  index.html, module pages, style.css   ← these pages (open in a browser)
+  setup.html                            ← Exercise 2: set up your vault
+  ai-em-kit/                            ← your vault; run your AI tool here
+    README.md  playbook.md
+    exercises/                          ← steps for the multi-step exercises
+    scripts/                            ← setup and checks (Node)</code></pre>
+
+  <div class="note">
+    <p><strong>You need:</strong> a laptop, Node, and access to an AI tool. If your tool can't open folders, you can paste file contents into a chat. Every exercise says how.</p>
+  </div>
+
+  <h2>After the workshop</h2>
+  <p>The whole folder is yours. Your playbook is <code>ai-em-kit/playbook.md</code>: copy it into your main vault or your team's docs.
+  To print a module page, use your browser's Print. To print the playbook, use Obsidian's <em>Export to PDF</em> or any markdown tool.</p>
+</main>
+
+<footer>
+  <p>Workbook for the Frontend Masters workshop AI for Engineering Managers.</p>
+</footer>
+
+</body>
+</html>

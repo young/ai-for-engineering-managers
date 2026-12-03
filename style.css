@@ -1,0 +1,493 @@
+/* AI for Engineering Managers: workbook styles. One file, no framework, no JS.
+   Colors, type and boxes follow Planning/design-system.md, which wins if this
+   file disagrees with it. Base look: Night Shift (navy header band, white page,
+   exercise box). Arc colors, chips and the agenda come from Wayfinding. */
+
+/* ---------- Fonts ----------
+   Barlow (SIL OFL 1.1, license in fonts/OFL.txt), latin subset, bundled as
+   woff2 so the pages work offline from file://. No CDN links anywhere.
+   Characters outside the subset (arrows, for example) fall back to system-ui. */
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/barlow-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/barlow-800.woff2") format("woff2"); }
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Dark surfaces, shared with the deck */
+  --night: #07090F;      /* text on arc-colored chips */
+  --navy: #15213B;       /* header band */
+  --line-dark: #2E3B58;  /* hairline on the band */
+  --white: #F4F6FA;      /* title and links on the band */
+  --soft: #AEB9C9;       /* nav text and lede on the band */
+  /* Light surfaces */
+  --paper: #FFFFFF;
+  --mist: #F2F4F6;       /* code, file paths, notes */
+  --board: #E6EAED;      /* rules */
+  --ink: #141B2B;
+  --muted: #556070;
+
+  /* Current arc. Neutral until an arc class sets it. Color every arc element
+     with these three, never a fixed hex, so a page changes arc with its class:
+       --arc       the arc color: fills, borders, and text on the navy band
+       --arc-ink   arc text, icons and markers on light surfaces
+       --arc-tint  exercise-box background */
+  --arc: var(--soft);
+  --arc-ink: var(--muted);
+  --arc-tint: var(--mist);
+
+  --sans: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --measure: 42rem;
+}
+
+/* Arc classes. Each page sets one on <body>. Agenda rows set their own. */
+.arc-ind  { --arc: #F5AB51; --arc-ink: #8A5A00; --arc-tint: #FDF3E4; } /* Individual, modules 1-4 */
+.arc-team { --arc: #5EE3DB; --arc-ink: #00756E; --arc-tint: #E3F8F6; } /* Team, modules 5-6 */
+.arc-org  { --arc: #9A7CF0; --arc-ink: #5E44C9; --arc-tint: #EFEBFD; } /* Organization, module 7 */
+/* Wrap up (module 8) and the opening pages (index.html) have no arc color.
+   Same as the deck's Neutral master: Accent 1 = Soft, Accent 2 = Muted. */
+.arc-wrap { --arc: var(--soft); --arc-ink: var(--muted); --arc-tint: var(--mist); }
+
+* { box-sizing: border-box; }
+
+html { font-size: 112.5%; } /* 18px base */
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+
+main, .masthead, footer {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Only 400, 600 and 800 are bundled, so pin bold to 600. Otherwise the
+   browser would use 800 for <strong>. */
+strong, b, th { font-weight: 600; }
+
+::selection { background: var(--arc); color: var(--night); }
+
+/* ---------- Header band (screen) ----------
+   One Navy band, like a slide: the nav row, then the masthead with the
+   module chip, arc name, title, lede and module icon. Print turns it white
+   with a Navy rule. */
+
+.bar { background: var(--navy); color: var(--soft); }
+.bar-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  /* Full-width hairline; the padding lines the text up with main. */
+  padding: .65rem max(1.25rem, calc((100% - var(--measure)) / 2 + 1.25rem));
+  border-bottom: 1px solid var(--line-dark);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.bar a { color: var(--white); text-decoration: none; }
+.bar a:hover { color: var(--arc); }
+.bar a:focus-visible { outline-color: var(--arc); }
+
+.masthead {
+  position: relative;
+  padding-top: 2.4rem;
+  padding-bottom: 2.4rem;
+}
+
+/* Module chip plus arc name: the deck's arc label, Barlow 600 caps. */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin: 0 0 .7rem;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--arc);
+}
+.kicker .chip { font-size: 1rem; border-color: transparent; }
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.005em;
+  margin: 0 0 .5rem;
+}
+.masthead h1 { color: var(--white); }
+.lede { font-size: 1.12rem; line-height: 1.5; margin: 0; }
+.masthead .lede { color: var(--soft); }
+
+/* Module icon slot: the same icon as the module's summary slide, as an
+   inline SVG drawn with currentColor. */
+.mod-icon {
+  position: absolute;
+  top: 2.2rem;
+  right: 1.25rem;
+  width: 4rem;
+  height: 4rem;
+  color: var(--arc);
+}
+.mod-icon ~ h1, .mod-icon ~ .lede { padding-right: 5.5rem; }
+
+/* ---------- Chips ----------
+   Module (04) and playbook (§4) chips: arc fill with Night text. The number
+   is always text, so color is never the only cue. The arc-ink edge keeps
+   the chip visible on light surfaces and in grayscale print. */
+.chip {
+  display: inline-block;
+  min-width: 2.2em;
+  padding: .1em .4em .06em;
+  border: 1px solid var(--arc-ink);
+  border-radius: .25em;
+  background: var(--arc);
+  color: var(--night);
+  font-size: .8rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- Reading text ---------- */
+
+main > :first-child { margin-top: 2.25rem; }
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 2.5rem 0 .6rem;
+  padding-top: .8rem;
+  border-top: 1px solid var(--board);
+}
+h3 { font-size: 1.06rem; font-weight: 800; line-height: 1.3; margin: 1.6rem 0 .25rem; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--arc);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--arc-ink); }
+a:focus-visible { outline: 2px solid var(--arc-ink); outline-offset: 2px; border-radius: 2px; }
+
+ol li::marker { color: var(--arc-ink); font-weight: 600; }
+ul li::marker { content: "\2192\00a0\00a0"; color: var(--arc-ink); font-weight: 600; }
+
+code {
+  font-family: var(--mono);
+  font-size: .86em;
+  background: var(--mist);
+  padding: .1em .3em;
+  border-radius: 3px;
+}
+
+/* Prompts and commands. No copy button (no JS): user-select: all makes
+   one click select the whole block. */
+pre {
+  background: var(--mist);
+  border: 1px solid var(--board);
+  border-radius: 6px;
+  padding: .9rem 1rem;
+  overflow-x: auto;
+  line-height: 1.45;
+  user-select: all;
+}
+pre code { background: none; padding: 0; font-size: .84rem; white-space: pre-wrap; }
+/* Folder trees keep their columns: no wrapping, sized so the widest line
+   fits the measure, and they scroll sideways on a narrow screen. */
+pre.tree code { white-space: pre; font-size: .76rem; }
+
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .92rem; }
+th, td { text-align: left; padding: .5rem .65rem; border-bottom: 1px solid var(--board); vertical-align: top; }
+th {
+  background: var(--mist);
+  font-size: .74rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+td:first-child { font-weight: 600; }
+
+details { margin: 1rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+
+.where { font-size: .86rem; color: var(--muted); }
+
+/* ---------- Agenda (index.html) ----------
+   Each row sets its own arc class, so its left bar, chip and group label
+   take that arc's color. The arc name labels the first row of each group.
+   Lunch has no arc and no chip. */
+.agenda { list-style: none; padding: 0; margin: 1rem 0; }
+.agenda li {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  column-gap: .75rem;
+  align-items: baseline;
+  padding: .55rem 0 .55rem .85rem;
+  border-left: 4px solid var(--arc);
+  border-bottom: 1px solid var(--board);
+}
+.agenda .arc-label {
+  grid-column: 1 / -1;
+  margin: .4rem 0 .2rem;
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--arc-ink);
+}
+.agenda .chip { justify-self: start; }
+.agenda .lunch { border-left-color: var(--board); }
+.agenda a { font-weight: 600; text-decoration: none; }
+.agenda a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--arc); }
+.agenda .break { color: var(--muted); }
+
+/* "AI tool" tag. AI has no color: a neutral outline plus the label.
+   Teal means Team only. */
+.tag {
+  display: inline-block;
+  font-size: .68rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: none;
+  border: 1.5px solid var(--muted);
+  padding: 0 .5rem;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+/* ---------- Boxes ---------- */
+
+/* Note: neutral. Arc color is kept for the exercise box so it stays unmistakable. */
+.note {
+  border-left: 4px solid var(--navy);
+  background: var(--mist);
+  padding: .8rem 1.1rem;
+  margin: 1.5rem 0;
+  border-radius: 0 6px 6px 0;
+}
+
+/* Setup box at the start of the first hands-on module */
+.setup {
+  border: 1px solid var(--board);
+  border-radius: 6px;
+  padding: .9rem 1.4rem 1.1rem;
+  margin: 1.5rem 0;
+}
+.setup h2 { border-top: 0; margin-top: .25rem; padding-top: 0; }
+.setup li { margin: .35rem 0; }
+
+/* Exercise box. Same parts as the deck's Exercise slide: 6px arc top border,
+   arc-tint fill, pencil icon, title, a "Steps" row with the kit path, and a
+   "Playbook" row with the § chip. No minutes: the agenda owns the schedule. */
+.exercise {
+  position: relative;
+  margin: 2.25rem 0;
+  padding: 1.2rem 1.4rem 1.1rem;
+  background: var(--arc-tint);
+  border-top: 6px solid var(--arc);
+  border-radius: 6px;
+}
+.exercise .ex-icon {
+  position: absolute;
+  top: 1.35rem;
+  left: 1.4rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  color: var(--arc-ink);
+}
+.exercise h2 {
+  border-top: 0;
+  margin: 0 0 .6rem;
+  padding: 0 0 0 2.5rem;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+.note > :first-child, .exercise > :first-child { margin-top: 0; }
+.note > :last-child, .exercise > :last-child { margin-bottom: 0; }
+
+/* The two labelled rows. Labels come from CSS, so every module page gets them. */
+.exercise .open,
+.exercise .where {
+  position: relative;
+  padding: .8rem 0 0 6.2rem;
+  border-top: 1px solid var(--board);
+  border-top-color: color-mix(in srgb, var(--arc-ink) 22%, transparent);
+}
+.exercise .open::before,
+.exercise .where::before {
+  position: absolute;
+  left: 0;
+  top: 1.05rem;
+  font-size: .7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.exercise .open::before { content: "Steps"; top: 1.4rem; }
+.exercise .where::before { content: "Playbook"; }
+.exercise .where { font-size: .92rem; color: var(--ink); }
+.exercise .where .chip { margin-right: .15em; }
+
+/* "Open in Obsidian" link plus plain path fallback */
+.open { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.open span { font-size: .86rem; color: var(--muted); }
+.button {
+  display: inline-block;
+  background: var(--navy);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .9rem;
+  padding: .45rem 1rem;
+  border-radius: 6px;
+}
+.button:hover { color: var(--arc); }
+
+/* ---------- Vault setup form (setup.html) ----------
+   The one page with JavaScript. Fields use the same tokens as the rest of the
+   workbook: Mist fills, Board rules, the arc color for focus and the selected tab. */
+.form-step { margin: 2rem 0; }
+.form-step h2 { display: flex; align-items: baseline; gap: .6rem; }
+.form-step h2 .chip { font-size: .8rem; }
+.field { margin: 0 0 1rem; }
+.field label, .field .label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .3rem; }
+.hint { font-weight: 400; color: var(--muted); font-size: .84rem; }
+.field input[type=text], .field textarea, .field select {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: .95rem;
+  color: var(--ink);
+  background: var(--mist);
+  border: 1px solid var(--board);
+  border-radius: 6px;
+  padding: .5rem .65rem;
+}
+.field textarea { min-height: 5.5rem; resize: vertical; font-family: var(--mono); font-size: .84rem; }
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: 2px solid var(--arc-ink);
+  outline-offset: 1px;
+  background: var(--paper);
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.check { display: flex; gap: .55rem; align-items: baseline; font-size: .95rem; margin: .4rem 0 1rem; }
+.check input { accent-color: var(--arc-ink); }
+
+.tabs { display: flex; gap: .5rem; margin: 1rem 0; flex-wrap: wrap; }
+.tabs button, .actions button {
+  font: inherit;
+  font-weight: 600;
+  font-size: .9rem;
+  padding: .45rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tabs button { background: var(--paper); color: var(--ink); border: 1.5px solid var(--board); }
+.tabs button[aria-selected=true] { background: var(--navy); color: var(--white); border-color: var(--navy); box-shadow: inset 0 -3px 0 var(--arc); }
+.actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
+.actions button { background: var(--navy); color: var(--white); border: 0; }
+.actions button:hover { color: var(--arc); }
+.actions button.secondary { background: var(--paper); color: var(--ink); border: 1.5px solid var(--navy); }
+.status { font-size: .86rem; color: var(--muted); }
+.form-error { font-size: .86rem; color: var(--arc-ink); font-weight: 600; }
+pre.output { max-height: 24rem; overflow: auto; user-select: text; }
+pre.output code { font-size: .76rem; }
+.file-tree { font-size: .84rem; color: var(--muted); }
+noscript .note { border-left-color: var(--arc-ink); }
+
+@media (max-width: 36rem) {
+  .field-row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Page end ---------- */
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--board);
+  font-weight: 600;
+}
+.pager a { text-decoration: none; }
+.pager a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--arc); }
+
+footer { color: var(--muted); font-size: .8rem; padding-top: .25rem; padding-bottom: 2.5rem; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 36rem) {
+  h1 { font-size: 1.8rem; }
+  .mod-icon { display: none; }
+  .mod-icon ~ h1, .mod-icon ~ .lede { padding-right: 0; }
+  
+/* ---------- Print: a clean handout ----------
+   The Navy band turns white with a Navy rule: browsers drop backgrounds by
+   default, and a solid band wastes toner. Borders print without "background
+   graphics", so the exercise box keeps its arc top border on paper. Chips ask
+   to keep their fill, and their outline turns black so a grayscale print
+   still shows the number in a box. */
+@media print {
+  @page { margin: 18mm 16mm; }
+  html { font-size: 10.5pt; }
+  body { color: #000; }
+  .bar-inner, .pager, .button, .tabs, .actions { display: none; }
+  .field input, .field textarea, .field select { background: none; border-color: #999; }
+  main, .masthead, footer { max-width: none; padding-left: 0; padding-right: 0; }
+
+  .bar { background: none; color: #000; }
+  .masthead { padding-top: 0; padding-bottom: .8rem; border-bottom: 2pt solid var(--navy); }
+  .kicker { color: var(--arc-ink); }
+  .masthead h1 { color: #000; }
+  .masthead .lede { color: #333; }
+  .mod-icon { top: 0; right: 0; width: 2.6rem; height: 2.6rem; color: var(--arc-ink); }
+  .chip, .kicker .chip { border-color: #000; }
+  main > :first-child { margin-top: 1.25rem; }
+
+  h2, h3 { break-after: avoid; }
+  pre, table, .note, .exercise, li { break-inside: avoid; }
+  /* The setup box is nearly a page long; let it break so page 1 isn't left empty. */
+  .setup { break-inside: auto; }
+  pre { user-select: auto; background: none; border-color: #999; }
+  code { background: none; padding: 0; }
+  pre code { white-space: pre-wrap; }
+  th { background: none; color: #333; }
+  a { color: inherit; text-decoration: none; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; }
+
+  .note { background: none; border: 1px solid #999; border-left: 3pt solid var(--navy); }
+  .setup { border-color: #999; }
+  .exercise { background: none; border: 1pt solid #000; border-top: 6px solid var(--arc); }
+  .exercise .open, .exercise .where { border-top-color: #ccc; }
+  .exercise .open::before { top: 1.05rem; }
+  /* With the button hidden, drop "or open" and keep just the path. */
+  .exercise .open span { font-size: 0; }
+  .exercise .open span code { font-size: .9rem; }
+
+  ::details-content { content-visibility: visible; display: block; }
+}
+
+/* Agenda rows for pages not written yet: plain text, no link. */
+.agenda .soon { font-weight: 600; color: var(--muted); }

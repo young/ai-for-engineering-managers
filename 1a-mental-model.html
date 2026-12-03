@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1a. A mental model | AI for Engineering Managers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- Arc classes: arc-ind (You: 1-2a), arc-team (Your team: 3-3a), arc-org (Your org: 4), arc-wrap (Wrap up). -->
+<body class="arc-ind">
+
+<header class="bar">
+  <div class="bar-inner">
+    <a href="index.html">&larr; Agenda</a>
+  </div>
+  <div class="masthead">
+    <p class="kicker"><span class="chip">1a</span> <span>You</span></p>
+    <!-- Module icon slot: stand-in drawn here until the Noun Project set is picked. -->
+    <svg class="mod-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M32 18v14l9 6"/></g></svg>
+    <h1>A mental model</h1>
+    <p class="lede">How AI works, in enough detail to have opinions, and why context matters more than the model.</p>
+  </div>
+</header>
+
+<main>
+  <h2>The pieces</h2>
+  <table>
+    <tr><th>Term</th><th>What it means</th></tr>
+    <tr><td>Model</td><td>The trained system that turns text in into text out. It's probabilistic: the same input can give different output.</td></tr>
+    <tr><td>Harness</td><td>Everything built around the model: the instructions, files, tools and checks it works with.</td></tr>
+    <tr><td>Agent</td><td>A model plus a harness, working toward a goal over several steps.</td></tr>
+    <tr><td>Turn</td><td>One exchange: you send something, the model replies.</td></tr>
+    <tr><td>Token</td><td>The unit text is measured in. What you send and what you get back both cost tokens.</td></tr>
+    <tr><td>Inference</td><td>Running the model to get a reply.</td></tr>
+    <tr><td>Context window</td><td>How much the model can take in at once: your prompt, the files it reads, and the conversation so far.</td></tr>
+  </table>
+
+  <h2>Meet Dash</h2>
+  <p>Think of the model as <strong>Dash</strong>: a capable but context-free junior colleague. Dash is quick, tireless and confident, and knows nothing about your team.
+  Dash only knows what's in front of it. Every time, it's Dash's first day.</p>
+  <p>That's why the harness matters. Agent = Model + Harness: Dash is the model, and the harness is everything you put around Dash so the work comes out dependable.</p>
+
+  <h2>Local context</h2>
+  <p>Give Dash the same onboarding you'd give a new junior engineer: who's on the team, which channels matter, who to ask for what, how the team works, and what the jargon means.
+  Write it down once, in plain markdown files, in a folder your AI tool can read. That folder is your vault.</p>
+  <ul>
+    <li><strong>Plain files you own.</strong> Markdown works in any editor and any AI tool, and it's still readable in ten years.</li>
+    <li><strong>Local.</strong> The files live on your laptop. You decide what goes in them.</li>
+    <li><strong>Written once, read every time.</strong> A prompt is gone after one turn. A context file is there for every turn after it.</li>
+  </ul>
+
+  <section class="exercise">
+    <svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12l12 12-27 27-14 3 3-14z"/><path d="M35 17l12 12"/><path d="M30 56h22"/></g></svg>
+    <h2>Exercise 1: where are we on the fluency curve?</h2>
+    <p>Place yourself and your team on four stages of AI fluency, then name one task you'd hand Dash today and one you wouldn't.</p>
+    <p class="open">
+      <a class="button" href="obsidian://open?vault=ai-em-kit&amp;file=playbook">Open in Obsidian</a>
+      <span>or open <code>ai-em-kit/playbook.md</code></span>
+    </p>
+    <p>The stages and prompts are in the playbook. You don't need the vault set up yet: any editor will do.</p>
+    <p class="where">You'll fill in <span class="chip">&sect;1</span> <strong>Mental model and where we are</strong> in <code>playbook.md</code>.</p>
+  </section>
+
+  <section class="exercise">
+    <svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12l12 12-27 27-14 3 3-14z"/><path d="M35 17l12 12"/><path d="M30 56h22"/></g></svg>
+    <h2>Exercise 2: instant onboarding <span class="tag">AI tool</span></h2>
+    <p>Turn the kit into your vault. Answer a few questions, run one script, then write down your team's onboarding: the people, channels, rituals, systems and jargon. A second script checks it. No AI tokens needed.</p>
+    <p class="open">
+      <a class="button" href="setup.html">Start the setup</a>
+      <span>or open <code>setup.html</code> next to this page</span>
+    </p>
+    <p class="open">
+      <a class="button" href="obsidian://open?vault=ai-em-kit&amp;file=exercises%2F02-instant-onboarding%2Fexercise">Open in Obsidian</a>
+      <span>or open <code>ai-em-kit/exercises/02-instant-onboarding/exercise.md</code></span>
+    </p>
+    <p>The full steps, including the no-browser fallback, are in that file. The "Open in Obsidian" buttons work after you've opened <code>ai-em-kit</code> as a vault once.</p>
+    <p class="where">You'll finish by filling in <span class="chip">&sect;2</span> <strong>Context</strong> in <code>playbook.md</code>.</p>
+  </section>
+
+  <div class="note">
+    <p><strong>Real team data.</strong> Your vault holds notes about real people, and your AI tool can read it. Check your company's policy on which AI tools may see it first, and leave out anything you wouldn't put in a shared doc.</p>
+  </div>
+
+  <nav class="pager">
+    <a href="index.html">&larr; Agenda</a>
+    <span></span>
+  </nav>
+</main>
+
+<footer>
+  <p>Workbook for the Frontend Masters workshop AI for Engineering Managers.</p>
+</footer>
+
+</body>
+</html>

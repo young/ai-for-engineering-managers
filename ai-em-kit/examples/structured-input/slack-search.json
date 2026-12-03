@@ -1,0 +1,368 @@
+{
+  "ok": true,
+  "query": "atlas",
+  "messages": {
+    "total": 10,
+    "pagination": {
+      "total_count": 10,
+      "page": 1,
+      "per_page": 20,
+      "page_count": 1,
+      "first": 1,
+      "last": 10
+    },
+    "paging": {
+      "count": 20,
+      "total": 10,
+      "page": 1,
+      "pages": 1
+    },
+    "matches": [
+      {
+        "type": "message",
+        "username": "atlas-status",
+        "ts": "1795626000.000000",
+        "text": "Weekly status: Project Atlas :white_check_mark: ON TRACK. Launch: 2026-12-08. Open blockers: 0",
+        "score": 0.98,
+        "channel": {
+          "id": "C04ATLAS",
+          "name": "proj-atlas",
+          "is_channel": true,
+          "is_private": false
+        },
+        "permalink": "https://example.slack.com/archives/C04ATLAS/p1795626000000000",
+        "blocks": [
+          {
+            "type": "rich_text",
+            "block_id": "cfowp",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Weekly status: Project Atlas :white_check_mark: ON TRACK. Launch: 2026-12-08. Open blockers: 0"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "team": "T00EXAMPLE",
+        "iid": "90822b95-c475-4a48-b321-d07e5108ed36",
+        "subtype": "bot_message",
+        "bot_id": "B01STATUS"
+      },
+      {
+        "type": "message",
+        "user": "U01ANA",
+        "username": "ana",
+        "ts": "1795453920.000000",
+        "text": "Atlas launch date locked: Tue Dec 8 :tada: Thanks all!",
+        "score": 0.95,
+        "channel": {
+          "id": "C04ATLAS",
+          "name": "proj-atlas",
+          "is_channel": true,
+          "is_private": false
+        },
+        "permalink": "https://example.slack.com/archives/C04ATLAS/p1795453920000000",
+        "blocks": [
+          {
+            "type": "rich_text",
+            "block_id": "0fbk9",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Atlas launch date locked: Tue Dec 8 :tada: Thanks all!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "team": "T00EXAMPLE",
+        "iid": "32c4b9a5-f40d-45eb-a61f-f858d4fc1b0c"
+      },
+      {
+        "type": "message",
+        "user": "U05LEE",
+        "username": "lee",
+        "ts": "1796072400.000000",
+        "text": "Atlas Mobile blocker: App Store review rejected build 2.3, launch slips to Dec 22. Lee owns the resubmission.",
+        "score": 0.91,
+        "channel": {
+          "id": "C05ATLMOB",
+          "name": "atlas-mobile",
+          "is_channel": true,
+          "is_private": false
+        },
+        "permalink": "https://example.slack.com/archives/C05ATLMOB/p1796072400000000",
+        "blocks": [
+          {
+            "type": "rich_text",
+            "block_id": "t96br",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Atlas Mobile blocker: App Store review rejected build 2.3, launch slips to Dec 22. Lee owns the resubmission."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "team": "T00EXAMPLE",
+        "iid": "3e1b5246-9aec-4bb1-a3b6-e9c7862446a0"
+      },
+      {
+        "type": "message",
+        "user": "U02MARCO",
+        "username": "marco",
+        "ts": "1795457100.000000",
+        "text": "Blocker: payments sandbox keys expired, can't run e2e for Atlas. I'm on it.",
+        "score": 0.88,
+        "channel": {
+          "id": "C04ATLAS",
+          "name": "proj-atlas",
+          "is_channel": true,
+          "is_private": false
+        },
+        "permalink": "https://example.slack.com/archives/C04ATLAS/p1795457100000000",
+        "blocks": [
+          {
+            "type": "rich_text",
+            "block_id": "ydo5r",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Blocker: payments sandbox keys expired, can't run e2e for Atlas. I'm on it."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "team": "T00EXAMPLE",
+        "iid": "eaf08ced-d85a-4249-a549-b0e66e7b4e46"
+      },
+      {
+        "type": "message",
+        "user": "U03KIM",
+        "username": "kim",
+        "ts": "1795559400.000000",
+        "text": "Blocker: legal hasn't signed off on the new ToS copy for Atlas. Dev owns the follow-up.",
+        "score": 0.86,
+        "channel": {
+          "id": "C04ATLAS",
+          "name": "proj-atlas",
+          "is_channel": true,
+          "is_private": false
+        },
+        "permalink": "https://example.slack.com/archives/C04ATLAS/p1795559400000000",
+        "blocks": [
+          {
+            "type": "rich_text",
+            "block_id": "q7amy",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Blocker: legal hasn't signed off on the new ToS copy for Atlas. Dev owns the follow-up."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "team": "T00EXAMPLE",
+        "iid": "aad94736-31ea-41c6-bfe9-2f11cdb8ecc9"
+      },
+      {
+        "type": "message",
+        "user": "U03KIM",
+        "username": "kim",
+        "ts": "1796166000.000000",
+        "text": "New Atlas blocker: perf regression on the checkout page (p95 +400ms). Marco is looking.",
+        "score": 0.8,
+        "channel": {
+          "id": "C04ATLAS",
+          "name": "proj-atlas",
+          "is_channel": true,
+          "is_private": false
+        },
+        "permalink": "https://example.slack.com/archives/C04ATLAS/p1796166000000000",
+        "blocks": [
+          {
+            "type": "rich_text",
+            "block_id": "l15cx",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "New Atlas blocker: perf regression on the checkout page (p95 +400ms). Marco is looking."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "team": "T00EXAMPLE",
+        "iid": "45a53c1e-7e10-4b8f-8a95-f166fbb939ba"
+      },
+      {
+        "type": "message",
+        "user": "U01ANA",
+        "username": "ana",
+        "ts": "1795653900.000000",
+        "text": "Update: legal needs more time, so we're pushing a week.",
+        "score": 0.62,
+        "channel": {
+          "id": "C04ATLAS",
+          "name": "proj-atlas",
+          "is_channel": true,
+          "is_private": false
+        },
+        "permalink": "https://example.slack.com/archives/C04ATLAS/p1795653900000000",
+        "blocks": [
+          {
+            "type": "rich_text",
+            "block_id": "wgmxl",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Update: legal needs more time, so we're pushing a week."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "team": "T00EXAMPLE",
+        "iid": "dce3fc34-90cd-4e0c-b53c-c8a28582d6b5",
+        "thread_ts": "1795453920.000000",
+        "parent_user_id": "U01ANA"
+      },
+      {
+        "type": "message",
+        "user": "U02MARCO",
+        "username": "marco",
+        "ts": "1795634400.000000",
+        "text": "Keys rotated, e2e green again. Fixed in #412",
+        "score": 0.55,
+        "channel": {
+          "id": "C04ATLAS",
+          "name": "proj-atlas",
+          "is_channel": true,
+          "is_private": false
+        },
+        "permalink": "https://example.slack.com/archives/C04ATLAS/p1795634400000000",
+        "blocks": [
+          {
+            "type": "rich_text",
+            "block_id": "gbz82",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Keys rotated, e2e green again. Fixed in #412"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "team": "T00EXAMPLE",
+        "iid": "58b3360d-c8ff-4149-9cdf-b816af9a2d0f",
+        "thread_ts": "1795457100.000000",
+        "parent_user_id": "U02MARCO"
+      },
+      {
+        "type": "message",
+        "user": "U04DEV",
+        "username": "dev",
+        "ts": "1796062200.000000",
+        "text": "Handing the legal follow-up to Kim, I'm out the rest of the week.",
+        "score": 0.51,
+        "channel": {
+          "id": "C04ATLAS",
+          "name": "proj-atlas",
+          "is_channel": true,
+          "is_private": false
+        },
+        "permalink": "https://example.slack.com/archives/C04ATLAS/p1796062200000000",
+        "blocks": [
+          {
+            "type": "rich_text",
+            "block_id": "7hmeu",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Handing the legal follow-up to Kim, I'm out the rest of the week."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "team": "T00EXAMPLE",
+        "iid": "96ff73e9-3600-48bd-8d18-f7268cc9a74a"
+      },
+      {
+        "type": "message",
+        "user": "U02MARCO",
+        "username": "marco",
+        "ts": "1796232600.000000",
+        "text": "lol at this rate atlas launches in 2028",
+        "score": 0.4,
+        "channel": {
+          "id": "C04ATLAS",
+          "name": "proj-atlas",
+          "is_channel": true,
+          "is_private": false
+        },
+        "permalink": "https://example.slack.com/archives/C04ATLAS/p1796232600000000",
+        "blocks": [
+          {
+            "type": "rich_text",
+            "block_id": "qbwl6",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "lol at this rate atlas launches in 2028"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "team": "T00EXAMPLE",
+        "iid": "0457a162-a9e6-46e4-8ab8-9b8e1bbdee68"
+      }
+    ]
+  }
+}
