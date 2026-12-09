@@ -16,7 +16,7 @@ Each exercise fills in one section: Exercise 1 fills §1, Exercise 2 fills §2, 
 
 | Stage | What it is | Signs you're at this stage |
 |---|---|---|
-| 1. Individual | Engineers move from "magic box" prompting to active management, giving their tools high-quality local context | Gives the tool files, not just questions. Reviews every output before it ships. Uses an agentic coding tool most days |
+| 1. Individual | Engineers move from "magic box" prompting to active management, giving their tools high-quality local context | Gives the tool files, not just questions. Reviews every output before it ships. Starts fresh sessions instead of one long chat |
 | 2. Team | AI-native codebases and workflows: one canonical pattern per common task increases determinism and reduces "codebase entropy"; AI is built into common workflows | One canonical way to do common tasks. Context files like `AGENTS.md` in every repo. AI built into docs, support and review |
 | 3. Organization | Agents work across multiple codebases and understand how services relate. Common AI tooling exists for the org | Shared AI tooling across teams. Agents work across codebases. Service relationships written down for agents |
 | 4. Domain | Entire products and services are designed and maintained by AI | Products designed by AI. AI maintains services day to day. People set direction and judge outcomes |

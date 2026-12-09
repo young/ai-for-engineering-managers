@@ -44,48 +44,45 @@ Write both in the last two lines of §5.
 
 ## Worked example: bug report to shipped fix
 
-A generic ticket → PR pipeline. Agents do most stages; people hold the gates marked **[H]**. Gates marked **[C]** are automatic checks.
+The bug fix pipeline from the lecture. An agent does two stages, people do the rest, and people hold the gates marked **[H]**. Gates marked **[C]** are automatic checks.
 
 **Trigger:** a bug report is filed in the tracker with the `bug` label.
 **Owner:** the team that owns the service. The pipeline file lives in the repo, next to `AGENTS.md`.
 
 ```text
- bug report filed
+ bug report filed (trigger)
         |
         v
  [1] Triage (agent) ------> triaged ticket ------> [H] on-call confirms severity and owner
         |
         v
- [2] Reproduce (agent) ---> failing test --------> [C] test fails on main, for the reported reason
+ [2] Reproduce (human) ---> failing test --------> [C] test fails on main, for the reported reason
         |
         v
- [3] Fix (agent) ---------> branch with change --> [C] the failing test now passes
+ [3] Fix (human) ---------> branch with change --> [C] the failing test now passes
         |
         v
- [4] Tests (agent + CI) --> green build ---------> [C] full suite, lint and types pass
+ [4] Test (agent) --------> green build ---------> [C] full suite, lint and types pass
         |
         v
- [5] Review (person) -----> approved PR ---------> [H] reviewer approves the PR
+ [5] Review (human) ------> approved PR ---------> [H] reviewer approves the PR
         |
         v
- [6] Ship (pipeline) -----> deployed fix --------> [H] owner decides to release; [C] deploy checks
-        |
-        v
- ticket closed, with links to the test and the PR
+ [6] Ship ----------------> deployed fix --------> [H] owner decides to release; [C] deploy checks
 ```
 
 | # | Stage | Done by | Input | Artifact (output) | Gate |
 |---|---|---|---|---|---|
 | 1 | Triage | Agent | Bug report | Triaged ticket: severity, component, likely duplicates, suggested owner | **[H]** On-call engineer confirms severity and owner |
-| 2 | Reproduce | Agent | Triaged ticket, repo context files | A failing test that shows the bug | **[C]** The test fails on main, for the reason in the report |
-| 3 | Fix | Agent | Failing test, repo context files | A branch with the smallest change that fixes it | **[C]** The failing test passes |
-| 4 | Tests | Agent and CI | Branch | Green build | **[C]** Full test suite, lint and type checks pass |
-| 5 | Review | Person, with an optional agent pre-review | PR with the ticket, the test and the diff | Approved PR | **[H]** A reviewer approves |
+| 2 | Reproduce | Human | Triaged ticket | A failing test that shows the bug | **[C]** The test fails on main, for the reason in the report |
+| 3 | Fix | Human | Failing test | A branch with the change that fixes it | **[C]** The failing test passes |
+| 4 | Test | Agent | Branch | Green build, plus any missing tests the agent wrote | **[C]** Full test suite, lint and type checks pass |
+| 5 | Review | Human | PR with the ticket, the test and the diff | Approved PR | **[H]** A reviewer approves |
 | 6 | Ship | Deploy pipeline | Approved PR | Deployed fix; ticket closed with links | **[H]** The owner decides to release; **[C]** deploy checks pass |
 
 **The gates that stay human:** triage (severity is a judgment call), review (someone answers for the change) and release (someone owns the risk).
 
-**Where the bottleneck moves:** once stages 1 to 4 speed up, fixes arrive faster than people can review them, so work piles up at stage 5. Ways to ease it: keep PRs small, make the failing test the evidence a reviewer reads first, and let an agent pre-review so the person checks judgment, not style.
+**Where the bottleneck moves:** as the agent stages speed up and more stages move to agents, changes arrive faster than people can review them, so work piles up at review. Ways to ease it: keep PRs small, make the failing test the evidence a reviewer reads first, and decide which stage moves to an agent next.
 
 ## Optional: ask your AI tool to poke holes
 

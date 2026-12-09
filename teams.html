@@ -19,17 +19,23 @@
     <!-- Module icon slot: stand-in drawn here until the Noun Project set is picked. -->
     <svg class="mod-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="24" r="7"/><circle cx="42" cy="24" r="7"/><path d="M10 50c0-8 5-13 12-13s12 5 12 13"/><path d="M30 50c0-8 5-13 12-13s12 5 12 13"/></g></svg>
     <h1>Effective Teams</h1>
-    <p class="lede">One right way to do each common task: shared foundations, leading the change, and growing the people who'll do the work next.</p>
+    <p class="lede">Standardize to scale, and operate with trust: shared foundations, leading change, and growing talent.</p>
   </div>
 </header>
 
 <main>
   <p>This page covers the Teams part of the day: the premise, Shared foundations, Leading change and Growing talent. It has the key ideas and the brief for Exercise 05. The steps live in the kit.</p>
 
-  <h2 id="premise">The premise: standardize to scale</h2>
+  <h2 id="premise">The premise</h2>
+  <p><strong>Standardize to scale.</strong></p>
   <ul>
-    <li><strong>A process is a structured workflow for a common task.</strong> Your job is to bring AI into those workflows, so the team's time goes to the interesting work.</li>
-    <li><strong>An organized codebase has well-defined patterns.</strong> Your job is to turn those patterns into something an agent can understand. That's context-first architecture.</li>
+    <li><strong>A process is a structured workflow for a common task.</strong> Your job: introduce AI into these workflows to free up the team's time for interesting things.</li>
+    <li><strong>Organized codebases have well-defined patterns.</strong> Your job: turn these patterns into something AI can understand, so agents are effective in the codebase. That's context-first architecture.</li>
+  </ul>
+  <p><strong>Operate with trust.</strong></p>
+  <ul>
+    <li><strong>A high degree of psychological safety.</strong> Your job: lead with empathy while helping the team and individuals navigate their changing roles as software engineers.</li>
+    <li><strong>Share openly.</strong> Your job: learn in public.</li>
   </ul>
 
   <h2 id="shared-foundations">Shared foundations</h2>
@@ -41,15 +47,16 @@
   </ul>
 
   <table>
-    <tr><th>Stage</th><th>Who does it</th><th>Gate</th></tr>
-    <tr><td>Bug report</td><td>Trigger</td><td></td></tr>
-    <tr><td>Triage</td><td>Agent</td><td>A person confirms severity and owner</td></tr>
-    <tr><td>Reproduce</td><td>Agent</td><td>A failing test, for the reported reason</td></tr>
-    <tr><td>Fix and tests</td><td>Agent</td><td>The test passes, and so does the suite</td></tr>
-    <tr><td>Review</td><td>Person</td><td>A person approves the PR</td></tr>
-    <tr><td>Ship</td><td>Pipeline</td><td>The owner decides to release</td></tr>
+    <tr><th>Stage</th><th>Who does it</th></tr>
+    <tr><td>Bug report</td><td>Trigger</td></tr>
+    <tr><td>Triage</td><td>Agent</td></tr>
+    <tr><td>Reproduce</td><td>Human</td></tr>
+    <tr><td>Fix</td><td>Human</td></tr>
+    <tr><td>Test</td><td>Agent</td></tr>
+    <tr><td>Review</td><td>Human</td></tr>
+    <tr><td>Ship</td><td></td></tr>
   </table>
-  <p>Agents do the stages; people hold the gates. Workflows, not demos. The full version is the worked example in Exercise 05.</p>
+  <p>Start with every stage done by a person, then move the stages an agent can do well. Workflows, not demos. The worked example in Exercise 05 adds the artifacts and gates.</p>
 
   <h2 id="reality">The reality</h2>
   <ul>
@@ -72,21 +79,19 @@
   </section>
 
   <h2 id="leading-change">Leading change: bringing your team with you</h2>
-  <p>What's stopping your team?</p>
-  <table>
-    <tr><th>What you'll see</th><th>What you do</th></tr>
-    <tr><td><strong>Fear of replacement.</strong> "Is AI going to replace me?" "Is AI degrading my skills?" "How much AI use is expected?"</td><td>Explain the why until it's boring. Share your own mistakes first. Point to growth paths. Every one of those questions is reasonable: answer them before you ask for anything.</td></tr>
-    <tr><td><strong>Hidden and hoarded AI use.</strong> Individual output gets rewarded, so a good trick is an edge. And AI use can feel like cheating, so people hide it.</td><td>Count a shared skill or pipeline as a contribution. Share yours first, and run an "AI aha" meeting.</td></tr>
-    <tr><td><strong>Mandate theater.</strong> Cool demos, usage leaderboards and token counts.</td><td>Strategy instead: a core metric to move, the work that moves it, and time to learn.</td></tr>
-  </table>
-  <p><strong>When the mandate arrives:</strong> if you receive one, translate it into a plan tied to a core metric. If you're asked "are we using AI?", answer with the plan and its metric, not demos. If you issue one, include the why, the core metric, time to learn, permission to share failures, and what won't be measured.</p>
-  <p><strong>The takeaway:</strong> make yourself effective, and learn in public. Your team copies what you do, not what you say.</p>
+  <p><strong>What's stopping your team?</strong></p>
+  <ul>
+    <li><strong>Fear of replacement.</strong> "Is AI going to replace me?" "Is AI degrading my skills?" "How much AI use is expected?" Explain the why until it's boring, share your own mistakes first, and point to growth paths.</li>
+    <li><strong>Lead with empathy.</strong></li>
+    <li><strong>Hidden or hoarded AI use.</strong></li>
+    <li><strong>Mandate theater.</strong> Signals (cool demos, usage leaderboards, token counts) instead of strategy (a core metric to move, the work that moves it, and time to learn).</li>
+  </ul>
+  <p><strong>The takeaway:</strong> make yourself effective, and learn in public.</p>
 
   <h2 id="growing-talent">Growing talent: who learns, and how</h2>
   <ul>
-    <li><strong>The bottom rungs are disappearing.</strong> Entry-level work is the work AI does first: small tickets, boilerplate, simple bugs. Fewer junior roles today means fewer seniors later. Where does your next senior come from?</li>
-    <li><strong>Apprenticeship patterns.</strong> Learning used to happen by accident; now you design it. Some deliberate no-AI practice, so the fundamentals stick. "Explain this PR" before merge. Juniors reviewing agent output alongside a senior.</li>
-    <li><strong>Skill atrophy, the paradox of supervision.</strong> Supervising AI well needs deep skill, but when AI does the work you practice less, and the skill you need to supervise fades. That applies to seniors and managers too.</li>
+    <li><strong>Are the bottom rungs disappearing?</strong> What does junior mean now? What does senior mean now?</li>
+    <li><strong>Skill atrophy.</strong> Supervising AI well needs deep skill. But AI does the work, so you practice less: you hand off the work, and the skill you need to supervise fades.</li>
     <li><strong>What should you stop doing?</strong></li>
   </ul>
 
