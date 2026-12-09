@@ -115,13 +115,3 @@ Owner:
 | 1 |  |  |  |
 | 2 |  |  |  |
 | 3 |  |  |  |
-
-## 7. Next 30/60/90 (optional)
-
-*Exercise 7, optional.* **Do this:** write one action for yourself, one for your team and one for your leadership. Give each a "by when" of 30, 60 or 90 days, and name who needs to know.
-
-|  | Action | By when (30, 60 or 90 days) | Who needs to know |
-|---|---|---|---|
-| Me |  |  |  |
-| My team |  |  |  |
-| My leadership |  |  |  |

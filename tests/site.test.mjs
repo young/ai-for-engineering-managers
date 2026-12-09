@@ -17,7 +17,7 @@ const PAGES = [
   ["teams.html", ["05"]],
   ["organizations.html", ["06"]],
   ["wrap-up.html", []],
-  ["optional.html", ["03", "04", "07"]],
+  ["optional.html", ["03", "04"]],
 ];
 // Where each exercise's steps live: an exercise file, or a playbook section.
 const STEPS = {
@@ -27,7 +27,6 @@ const STEPS = {
   "04": "ai-em-kit/exercises/04-skills/exercise.md",
   "05": "ai-em-kit/exercises/05-shared-foundations/exercise.md",
   "06": "ai-em-kit/exercises/06-org-principles/exercise.md",
-  "07": "ai-em-kit/playbook.md",
 };
 
 const hrefs = (html) => [...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
@@ -56,7 +55,7 @@ describe("section pages", () => {
     });
   });
 
-  test("every exercise 01-07 has exactly one brief, on its own page", () => {
+  test("every exercise has exactly one brief, on its own page", () => {
     const seen = [];
     for (const [p, want] of PAGES) {
       const got = briefs(read(p)).map((m) => m[1]);

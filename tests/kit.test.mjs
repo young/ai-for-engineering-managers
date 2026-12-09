@@ -28,9 +28,9 @@ function walk(dir) {
 
 const mdLinks = (text) => [...text.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)].map((m) => m[1]);
 
-test("the playbook has sections 1 to 7, in order, and no others", () => {
+test("the playbook has sections 1 to 6, in order, and no others", () => {
   const headings = [...playbook.matchAll(/^## (\d+)\. /gm)].map((m) => Number(m[1]));
-  assert.deepEqual(headings, [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(headings, [1, 2, 3, 4, 5, 6]);
 });
 
 test("the playbook keeps the warning line at the top", () => {

@@ -25,7 +25,6 @@ Exercise *n* fills playbook §*n*. Single-step reflections carry their prompt in
 | 04 | Build your own skills (optional) | [exercises/04-skills/exercise.md](exercises/04-skills/exercise.md) | §4 |
 | 05 | Audit, then sketch a pipeline | [exercises/05-shared-foundations/exercise.md](exercises/05-shared-foundations/exercise.md) | §5 |
 | 06 | Write your org's AI principles | [exercises/06-org-principles/exercise.md](exercises/06-org-principles/exercise.md) | §6 |
-| 07 | 30/60/90 (optional) | [playbook.md](playbook.md), §7 | §7 |
 
 ## Set it up
 

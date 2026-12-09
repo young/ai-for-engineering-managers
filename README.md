@@ -10,7 +10,7 @@ Pages (open `index.html` in a browser; they work offline from `file://`):
 - `teams.html`: Effective Teams (premise, Shared foundations, Leading change, Growing talent). Brief for Exercise 05.
 - `organizations.html`: Effective Organizations (core metrics, roles, evaluating people, the six principles). Brief for Exercise 06.
 - `wrap-up.html`: Wrap up.
-- `optional.html`: the optional Exercises 03, 04 and 07.
+- `optional.html`: the optional Exercises 03 and 04.
 - `setup.html`: the Exercise 02 setup form. `skill-builder.html`: the Exercise 04 (optional) skill builder.
 
 Pages carry only a short brief for each exercise. The steps live in `ai-em-kit/exercises/NN-*/exercise.md`, or in the playbook section for single-step reflections.
