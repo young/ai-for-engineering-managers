@@ -12,7 +12,7 @@ You are setting up the vault for someone who may never have used a terminal. Kee
 1. **Check where you are.** Make sure `ai-em-kit/scripts/setup.mjs` exists. If you were started inside `ai-em-kit`, drop the `ai-em-kit/` prefix from every path below. If neither works, stop and tell them to open their AI tool in the workbook folder.
 2. **Check for Node.** Run `node --version`. Version 18 or later means you use the scripts. Anything else means the no-Node fallback below. Don't ask them to install anything.
 3. **Check for an existing vault.** If `ai-em-kit/Home.md` exists, a vault is already there. Ask: **keep my files and add only what's missing (Recommended)**, **skip to filling in Reference/**, or **start over**. Starting over replaces their edits. Do it only if they type "replace", and then add `--force` in step 7.
-4. **Say what happens, once.** Four short rounds of questions, each with a recommended answer they can accept by saying "yes". Then a script writes the vault, and you help fill in three files. This uses AI tokens. The `setup.html` page plus the script does the same job for free. Then say this, in these words or close to them:
+4. **Say what happens, once.** Four short rounds of questions, each with a recommended answer they can accept by saying "yes". Then a script writes the vault, and you help fill in three files. This uses AI tokens. The setup page in the browser does the same job for free. Then say this, in these words or close to them:
    > Your answers and your vault stay on this computer. I see them only as part of this conversation with the AI model you chose, and I won't send them anywhere else. Notes about people are sensitive: before you give me any names, check your company's policy on which AI tools may see them. If you're not sure, use initials or roles for now. You can change them later.
 5. **Interview, one round at a time.** Wait for the answer before the next round. Put the recommended answer and a short reason with each question. If your tool has a multiple-choice question tool, use it for the fixed choices. If they answer several rounds at once, accept that and skip ahead. Use the option text exactly as written here.
    - **Round 1, you:** their name; title (recommend `Engineering Manager`); team or org they lead; company (optional, recommend leaving it blank); their manager as `Name, Title` (optional); 1:1 cadence with reports: `Weekly` (recommended), `Every two weeks`, `Monthly` or `Varies by person`.
@@ -50,7 +50,7 @@ Say it plainly: "Node isn't installed, so I'll write the vault files myself from
 - Copy each file in `ai-em-kit/templates/.obsidian/` to `ai-em-kit/.obsidian/`.
 - Skip any file that already exists, and list the skipped files at the end.
 - In place of steps 10 and 12, apply the rules of `check02` in `check.mjs` by reading the files: every `## ` section of the three `Reference/` files needs real content.
-- If they'd rather not trust your copy: on the `setup.html` page, the **Use my AI agent instead** tab gives a prompt with the exact file contents.
+- If they'd rather not trust your copy: the setup page on the workbook site, https://young.github.io/ai-for-engineering-managers/setup.html, writes the exact same files from their browser, with no Node and no tokens. Give them the address; don't open it yourself.
 
 ## When it's done
 

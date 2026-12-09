@@ -50,13 +50,19 @@
 
   <h2 id="kit">Before the workshop</h2>
   <ol>
-    <li><strong>Get the workbook.</strong> <code>git clone</code> the <code>ai-for-engineering-managers</code> repo, or download <a href="https://github.com/young/ai-for-engineering-managers/archive/refs/heads/main.zip">the zip</a> and unzip it somewhere you'll find it.</li>
-    <li><strong>Open this page from your copy:</strong> double-click <code>index.html</code>. Everything works offline.</li>
+    <li><strong>Start at the workbook site:</strong> <a href="https://young.github.io/ai-for-engineering-managers/">young.github.io/ai-for-engineering-managers</a>. These pages live there; bookmark it.</li>
     <li><strong>Install <a href="https://obsidian.md">Obsidian</a></strong> (free). It's optional; any editor works.</li>
-    <li><strong>Check Node:</strong> in a terminal, run <code>node --version</code>. Any version from 18 up works. The setup script needs it, and there's a manual fallback if you can't install it.</li>
     <li><strong>Check you can use an AI tool</strong> that can read files in a folder: an agentic coding tool, an IDE assistant, or a chat tool you can upload files to.</li>
+    <li><strong>Choose how to set up your vault</strong> on the <a href="setup.html">setup page</a>. There are two ways, and both write the same files:
+      <ul>
+        <li><strong>Use your browser.</strong> Answer the questions and the page writes your vault into a folder you pick (Chrome, Edge), or gives it to you as a zip (Safari, Firefox). No download of the workbook, no terminal, no AI tokens.</li>
+        <li><strong>Use your AI tool.</strong> Get the workbook (<code>git clone</code> the repo, or download <a href="https://github.com/young/ai-for-engineering-managers/archive/refs/heads/main.zip">the zip</a>), open your AI tool (Claude Code, Codex, Cursor or Pi) in the workbook folder and type <code>set me up</code>. This uses AI tokens, and your answers go to your AI model provider.</li>
+      </ul>
+      Prefer the terminal? The setup page also gives you an answers file for <code>setup.mjs</code> (Node 18 or later).</li>
   </ol>
-  <p><strong>The easiest way to set up:</strong> open your AI tool (Claude Code, Codex, Cursor or Pi) in the workbook folder and type <code>set me up</code>. It asks you a few questions, writes your vault with the setup script and checks it. This uses AI tokens; the <a href="setup.html">setup page</a> plus the script does the same job for free.</p>
+  <p><strong>Offline?</strong> The workbook zip holds these pages too. Open <code>index.html</code> from it to read them without a connection. Setup needs the site, your AI tool or Node.</p>
+
+  <p>If you get the workbook, this is what's in it:</p>
 
 <pre class="tree"><code>ai-for-engineering-managers/
   index.html, section pages, style.css  ← these pages (open in a browser)
@@ -68,7 +74,7 @@
     scripts/                            ← setup and checks (Node)</code></pre>
 
   <div class="note">
-    <p><strong>You need:</strong> a laptop, Node, and access to an AI tool. If your tool can't open folders, you can paste file contents into a chat. Every exercise says how.</p>
+    <p><strong>You need:</strong> a laptop, a browser, and access to an AI tool. Node only for the terminal path. If your tool can't open folders, you can paste file contents into a chat. Every exercise says how.</p>
   </div>
 
   <h2>After the workshop</h2>

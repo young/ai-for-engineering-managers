@@ -1,6 +1,6 @@
 # Workshop kit: AI for Engineering Managers
 
-This folder is the part of the workbook you **work in**. The HTML pages one level up are for reading along with the lecture. Everything you or your AI tool reads or writes during exercises is in here.
+This folder is the part of the workbook you **work in**. The HTML pages, on the workbook site (https://young.github.io/ai-for-engineering-managers/) or one level up if you cloned the workbook, are for reading along with the lecture. Everything you or your AI tool reads or writes during exercises is in here.
 
 ## What's here
 
@@ -9,7 +9,7 @@ This folder is the part of the workbook you **work in**. The HTML pages one leve
 | `playbook.md` | Your team's plan for working with AI. Each exercise fills in one section. Keep it. |
 | Your vault | `Home.md`, `Reference/`, `People/` and the rest, written by Exercise 2's setup. `Reference/` holds your team's onboarding. |
 | `exercises/NN-name/exercise.md` | Step-by-step instructions for each multi-step exercise. Your AI tool can read these too. |
-| `scripts/` | Small Node scripts: `setup.mjs` writes the vault, `new-skill.mjs` writes a skill from `skill-builder.html`'s answers, and `check.mjs` checks your work without using an AI tool. `vault-files.js` (the vault's file list) and `skill-files.js` (the skill generator) are shared with the pages, so the page and the script write the same files. |
+| `scripts/` | Small Node scripts: `setup.mjs` writes the vault, `new-skill.mjs` writes a skill from `skill-builder.html`'s answers, and `check.mjs` checks your work without using an AI tool. `vault-files.js` (the vault's file list), `skill-files.js` (the skill generator) and `check-core.js` (the checks) are shared with the pages, so the page and the script write and check the same files. |
 | `templates/` | The files `setup.mjs` copies in. Don't edit these. |
 | `examples/` | Small demos from the lecture, with the prompts to copy and the data. See [examples/README.md](examples/README.md). |
 
@@ -28,7 +28,7 @@ Exercise *n* fills playbook §*n*. Single-step reflections carry their prompt in
 
 ## Set it up
 
-Exercise 2 walks through it: [exercises/02-instant-onboarding/exercise.md](exercises/02-instant-onboarding/exercise.md). The short version: open `setup.html` (next to `index.html`), answer the questions, download your answers, then from the workbook folder run:
+Exercise 2 walks through it: [exercises/02-instant-onboarding/exercise.md](exercises/02-instant-onboarding/exercise.md). The short version: open the setup page, https://young.github.io/ai-for-engineering-managers/setup.html, and either answer the questions there (the page writes this folder for you), or open your AI tool in the workbook folder and type `set me up`. With Node, you can also download your answers from the page and run, from the workbook folder:
 
 ```text
 node ai-em-kit/scripts/setup.mjs --answers ~/Downloads/vault-answers.json

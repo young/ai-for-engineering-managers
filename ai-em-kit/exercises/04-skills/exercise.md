@@ -14,37 +14,41 @@ You need the vault from Exercise 2, with at least one note in `People/`. A few l
 
 > A skill tells your AI tool which files to read. Before you point one at notes about people, check your company's policy on which AI tools may see them.
 
-**Shortcut:** open your AI tool in the workbook folder and type `build a skill`. It interviews you, writes the skill with `new-skill.mjs` and runs `check.mjs 04`. That covers Steps 1 and 4 to 5; you still run the skill and improve it yourself (Steps 2 and 3). This uses AI tokens.
+**Shortcut, if you have the workbook folder:** open your AI tool in it and type `build a skill`. It interviews you, writes the skill with `new-skill.mjs` and runs `check.mjs 04`. That covers Steps 1 and 4 to 5; you still run the skill and improve it yourself (Steps 2 and 3). This uses AI tokens.
 
 ## Step 1. Build the 1:1 prep starter
 
-Open `skill-builder.html` (in the workbook folder, next to `index.html`) in your browser. It opens on the **Artifact** type with the **1:1 prep** starter. Read the blanks and change anything that doesn't match how you prep a 1:1. Watch the preview of `SKILL.md` change as you type.
+Open the skill builder on the workbook site: https://young.github.io/ai-for-engineering-managers/skill-builder.html. It opens on the **Artifact** type with the **1:1 prep** starter. Read the blanks and change anything that doesn't match how you prep a 1:1. Watch the preview of `SKILL.md` change as you type.
 
 Two lines matter most:
 
 - **`description`** is how your AI tool decides when to use the skill. Say what it does, then when to use it: "Use when…". The page checks for it.
 - **Only when I type its name** (`disable-model-invocation: true`) stops the tool from running the skill on its own. Keep it ticked for any skill that reads `People/`.
 
-Click **Download answers**. Then open a terminal inside `ai-em-kit` and run:
+Then write the skill:
 
-```text
-node scripts/new-skill.mjs --answers ~/Downloads/skill-one-on-one-prep.json
-```
+- **Chrome or Edge:** click **Write to my vault**. It uses the folder you picked on the setup page, or asks you for your `ai-em-kit` folder.
+- **Safari or Firefox:** click **Download skill (zip)** and move the two folders it holds into your `ai-em-kit` folder. The page says how.
+- **Terminal:** under **Prefer the terminal?**, download answers for `new-skill.mjs`. Then, inside `ai-em-kit`, run:
 
-On Windows (PowerShell):
+  ```text
+  node scripts/new-skill.mjs --answers ~/Downloads/skill-one-on-one-prep.json
+  ```
 
-```text
-node scripts\new-skill.mjs --answers $HOME\Downloads\skill-one-on-one-prep.json
-```
+  On Windows (PowerShell):
 
-The script writes the same `SKILL.md` to two places, one for each family of tools:
+  ```text
+  node scripts\new-skill.mjs --answers $HOME\Downloads\skill-one-on-one-prep.json
+  ```
+
+Each way writes the same `SKILL.md` to two places, one for each family of tools:
 
 | File | Read by |
 |---|---|
 | `.claude/skills/one-on-one-prep/SKILL.md` | Claude Code |
 | `.agents/skills/one-on-one-prep/SKILL.md` | Codex, and other tools that read `.agents/` |
 
-It never overwrites a skill that's already there. To replace one, add `--force`, which replaces your edits.
+It never overwrites a skill that's already there. To replace one, tick **Replace** on the page (or add `--force` to the script), which replaces your edits.
 
 ## Step 2. Run it on your vault
 
@@ -57,7 +61,7 @@ Read what it gives you. Does every follow-up quote a line from your notes? Did i
 Find one thing it got wrong or left out: a follow-up it missed, a claim with no source, a list that ran too long. Turn it into a rule. Either:
 
 - edit `SKILL.md` and add a bullet under `## Rules` (edit both copies, or edit one and copy it over the other), or
-- add the rule on the page, download again, and rerun `new-skill.mjs` with `--force`.
+- add the rule on the page, tick **Replace** and write it again (or rerun `new-skill.mjs` with `--force`).
 
 Run the skill again. This is the loop: run it, see what breaks, write the rule.
 
@@ -65,13 +69,13 @@ Run the skill again. This is the loop: run it, see what breaks, write the rule.
 
 Back on the page, pick the **Interview** type. Start from **Grill my plan** or **Pre-mortem**, or start blank. Interview skills need no data, so they work for everyone: they change how the AI talks to you, one round at a time, with a recommended answer each round.
 
-Write it with `new-skill.mjs` as in Step 1, using the new file name, and try it on a real plan. A third skill is optional.
+Write it as in Step 1, and try it on a real plan. A third skill is optional.
 
 Picked a connector such as Slack or Calendar? The skill now starts by checking that the connector is available and signed in, and stops if it isn't. It also carries the rule "Report any source that failed; never smooth over a gap."
 
 ## Step 5. Check your skills
 
-From inside `ai-em-kit`:
+On the skill builder, click **Check my skills**. Or, from inside `ai-em-kit`:
 
 ```text
 node scripts/check.mjs 04
@@ -87,7 +91,7 @@ Open `playbook.md` and fill in **§4**: the skills you built, one line each; the
 
 - **No terminal, or a chat-only AI tool:** on the page, click **Copy SKILL.md** and paste it in as your first message, or into your project's instructions. Then ask for the task. Skip Step 5.
 - **No browser, or JavaScript is off:** run `node scripts/new-skill.mjs --starter one-on-one-prep` (or `grill-my-plan`, `pre-mortem`) and edit the `SKILL.md` it writes by hand.
-- **You'd rather your AI agent interviewed you:** `skill-builder.html` has a "Have my AI agent interview me instead" tab with a prompt to paste. It costs tokens; the form and the script don't.
+- **You'd rather your AI agent interviewed you:** type `build a skill` in the workbook folder, or use the skill builder's "Use my AI tool instead" tab, which has a prompt to paste in your `ai-em-kit` folder. Both cost tokens; the page doesn't.
 - **The tool doesn't find the skill:** start it inside `ai-em-kit`, not the outer workbook folder. If it still doesn't, paste `SKILL.md` in as above.
 - **"already there, so nothing was written":** the skill exists. Edit it by hand, give the new one another name, or add `--force`.
 - **Your browser saved the answers somewhere else:** change the path after `--answers`.
