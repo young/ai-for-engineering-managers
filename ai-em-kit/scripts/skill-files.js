@@ -56,7 +56,7 @@
     { id: "jira", label: "Jira", kind: "connector" },
     { id: "github", label: "GitHub", kind: "connector" },
     { id: "drive", label: "Google Drive", kind: "connector" },
-    { id: "email", label: "Email", kind: "connector" },
+    { id: "email", label: "Email (Gmail, Outlook)", kind: "connector" },
     { id: "other", label: "Other", kind: "connector" }
   ];
 
@@ -122,24 +122,25 @@
       title: "Meeting recap",
       answers: {
         name: "meeting-recap",
-        description: "Turns my notes from one meeting into a short summary and a list of action items with owners, then offers to draft a follow-up email to the attendees. Use when I say \"recap this meeting\" or point you at meeting notes.",
+        description: "Turns the notes from one meeting, wherever they are (my vault, Gmail, Outlook, a doc, or text I paste in), into a short summary and a list of action items with owners, then offers to draft a follow-up email to the attendees. Use when I say \"recap this meeting\" or point you at meeting notes.",
         disableModelInvocation: false,
-        job: "Turn my notes from one meeting into a recap I can share.",
-        inputs: "The meeting note I name in `Notes/`, or the newest one if I don't name it. Only that note.",
+        anySource: true,
+        job: "Turn the notes from one meeting into a recap I can share.",
+        inputs: "The meeting notes I point you to: a note in `Notes/`, an email in Gmail or Outlook, a doc, or text I paste in. Only that one meeting.",
         output: "Three parts. **Summary:** what was decided and why, in a few lines. **Action items:** a table with the action, the owner and the due date, taken only from the notes. **Open questions:** anything left unresolved. Then ask whether I want a follow-up email to the attendees. If I say yes, draft it here in the chat: a short subject line, the summary and the action items, in plain language.",
         audience: "Me first, then the attendees if I send the email.",
-        stop: "Stop after the email draft, or after the recap if I don't want one. Never send the email, and don't edit the note.",
+        stop: "Stop after the email draft, or after the recap if I don't want one. Never send the email, and don't change the notes.",
         rules: ["draft-only"],
         ownRule: "Never invent an owner or a due date. Write \"no owner\" or \"no date\" when the notes don't say.",
-        sources: ["notes"],
-        otherSource: ""
+        sources: ["notes", "email", "drive", "other"],
+        otherSource: "Any other tool I point you to"
       }
     },
     "blank-artifact": {
       type: "artifact",
       label: "Blank",
       title: "",
-      answers: { name: "", description: "", disableModelInvocation: false, job: "", inputs: "", output: "", audience: "", stop: "", rules: [], ownRule: "", sources: [], otherSource: "" }
+      answers: { name: "", description: "", disableModelInvocation: false, anySource: false, job: "", inputs: "", output: "", audience: "", stop: "", rules: [], ownRule: "", sources: [], otherSource: "" }
     },
     "blank-interview": {
       type: "interview",
@@ -153,7 +154,7 @@
     }
   };
 
-  var SKILL_KEYS = ["type", "starter", "name", "description", "disableModelInvocation",
+  var SKILL_KEYS = ["type", "starter", "name", "description", "disableModelInvocation", "anySource",
     "job", "inputs", "output", "audience", "stop", "target", "ask", "done", "summary",
     "rules", "ownRule", "sources", "otherSource"];
 
@@ -195,7 +196,8 @@
       type: type && type.available ? type.id : "artifact",
       starter: STARTERS[a.starter] ? a.starter : "",
       name: slugify(a.name),
-      disableModelInvocation: a.disableModelInvocation === true
+      disableModelInvocation: a.disableModelInvocation === true,
+      anySource: a.anySource === true
     };
     ["description", "job", "inputs", "output", "audience", "stop", "target", "ask", "done", "summary", "ownRule", "otherSource"].forEach(function (k) {
       out[k] = str(a[k]);
@@ -248,9 +250,14 @@
     if (a.disableModelInvocation) L.push("disable-model-invocation: true");
     L.push("---", "", "# " + title(a), "");
 
-    var steps = connectorsOf(a).map(function (c) {
-      return "Check that " + c + " is available and signed in. If it isn't, stop and say so.";
-    });
+    // "Any source" skills read from the one source the attendee points to, so
+    // one missing connector mustn't stop the run: check only the chosen one.
+    var oneOf = a.anySource && a.sources.length > 1;
+    var steps = oneOf
+      ? (connectorsOf(a).length ? ["Ask me where to read from, unless I've said or pasted the text in. If it's a connector, check that it's available and signed in. If it isn't, stop and say so."] : ["Ask me where to read from, unless I've said or pasted the text in."])
+      : connectorsOf(a).map(function (c) {
+          return "Check that " + c + " is available and signed in. If it isn't, stop and say so.";
+        });
 
     if (a.type === "artifact") {
       L.push(sentence(blank(a.job, "the job")), "");
@@ -259,7 +266,7 @@
     }
 
     if (a.sources.length) {
-      L.push("## Sources", "", "Read only these sources.", "");
+      L.push("## Sources", "", oneOf ? "Read only from the one of these I point you to, or from text I paste in." : "Read only these sources.", "");
       a.sources.forEach(function (id) {
         var s = byId(SOURCES, id);
         if (s.kind === "vault") L.push("- `" + s.label + "` in this vault: " + s.about);

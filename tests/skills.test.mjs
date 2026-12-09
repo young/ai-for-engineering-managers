@@ -65,13 +65,21 @@ describe("skill-files.js (the shared generator)", () => {
     assert.match(content, /^## Stop$/m);
   });
 
-  test("the meeting recap starter reads one note, never invents owners, and only drafts the email", () => {
+  test("the meeting recap starter reads from any one source, never invents owners, and only drafts the email", () => {
     const a = S.starterAnswers("meeting-recap");
     assert.equal(a.type, "artifact");
-    assert.deepEqual(a.sources, ["notes"]);
+    assert.equal(a.anySource, true);
+    assert.deepEqual(a.sources, ["notes", "email", "drive", "other"]);
     const { content } = S.buildSkill(a);
     assert.ok(S.saysWhen(frontmatter(content).description));
-    assert.match(content, /Read the meeting note I name in `Notes\/`/);
+    assert.match(content, /Read the meeting notes I point you to: a note in `Notes\/`, an email in Gmail or Outlook/);
+    assert.match(content, /Read only from the one of these I point you to/);
+    assert.match(content, /- Email \(Gmail, Outlook\) \(connector\)/);
+    // One check for the chosen source, not a stop for every connector.
+    assert.equal((content.match(/is available and signed in/g) || []).length, 0);
+    assert.equal((content.match(/check that it's available and signed in/g) || []).length, 1);
+    const all = S.buildSkill({ ...a, anySource: false }).content;
+    assert.match(all, /Check that Email \(Gmail, Outlook\) is available/);
     assert.match(content, /\*\*Action items:\*\*/);
     assert.match(content, /Never invent an owner or a due date/);
     assert.match(content, /Never send the email/);

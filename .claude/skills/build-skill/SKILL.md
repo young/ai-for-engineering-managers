@@ -17,7 +17,7 @@ The attendee is building their own skill for Exercise 4. Keep messages short, an
    - **Round B:** each blank for the type, with the starter's text as the recommendation.
    - **Round C, the rules:** these matter most. Ask what has gone wrong before, when they did this task or an AI did it, and turn each answer into a rule. Offer the `RULES` list as a checklist, and take at most one rule in their own words (`ownRule`).
    - **Round D, sources:** the `SOURCES` ids, vault folders or connectors. Each connector adds an availability check automatically.
-5. **Write the answers** to `.answers/skill.json`, which is gitignored. Use only keys from `SKILL_KEYS`. `rules` and `sources` are arrays of ids. `disableModelInvocation` is `true` or `false`. Set `type` and `starter`.
+5. **Write the answers** to `.answers/skill.json`, which is gitignored. Use only keys from `SKILL_KEYS`. `rules` and `sources` are arrays of ids. `disableModelInvocation` and `anySource` are `true` or `false`; set `anySource` to `true` when the skill reads from whichever one source the attendee points to. Set `type` and `starter`.
 6. **Preview, then wait.** Print the skill and any warnings without writing anything, and wait for their OK:
    `node -e "const S=require('./ai-em-kit/scripts/skill-files.js'),a=JSON.parse(require('fs').readFileSync('.answers/skill.json','utf8'));console.log(S.buildSkill(a).content);console.log(S.lint(a).join('\n'))"`
    If they want changes, edit the answers file and preview again.

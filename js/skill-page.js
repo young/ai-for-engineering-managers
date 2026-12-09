@@ -45,7 +45,7 @@
   }
 
   function answers() {
-    var a = { type: (checked("type")[0] || "artifact"), starter: $("starter").value, disableModelInvocation: $("disableModelInvocation").checked };
+    var a = { type: (checked("type")[0] || "artifact"), starter: $("starter").value, disableModelInvocation: $("disableModelInvocation").checked, anySource: $("anySource").checked };
     TEXT_KEYS.forEach(function (k) { a[k] = $(k).value.trim(); });
     a.rules = checked("rules");
     a.sources = checked("sources");
@@ -57,6 +57,7 @@
     fillStarters(a.type, a.starter);
     TEXT_KEYS.forEach(function (k) { $(k).value = a[k] || ""; });
     $("disableModelInvocation").checked = !!a.disableModelInvocation;
+    $("anySource").checked = !!a.anySource;
     document.querySelectorAll('input[name="rules"]').forEach(function (i) { i.checked = (a.rules || []).indexOf(i.value) !== -1; });
     document.querySelectorAll('input[name="sources"]').forEach(function (i) { i.checked = (a.sources || []).indexOf(i.value) !== -1; });
   }
