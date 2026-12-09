@@ -35,7 +35,7 @@ Each exercise fills in one section: Exercise 1 fills §1, Exercise 2 fills §2, 
 - My rule for people data (which tool, and what's allowed):
 - One thing a new person on my team needs that isn't written down anywhere:
 
-## 3. What changes and what doesn't (optional)
+## 3. What changes (optional)
 
 *Exercise 3, optional.* **Do this:** name two fundamentals your team must keep doing well, whatever the tools. Then name one place your team's time is already shifting.
 
