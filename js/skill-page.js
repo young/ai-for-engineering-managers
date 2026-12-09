@@ -154,6 +154,7 @@
         return;
       }
       await F.writeAll(dir, split.write);
+      await F.saveHandle(dir);
       $("choose-other").hidden = false;
       $("status").textContent = "Skill \"" + plan.name + "\" written to " + dir.name + ": " +
         plan.entries.map(function (f) { return f.path; }).join(" and ") +

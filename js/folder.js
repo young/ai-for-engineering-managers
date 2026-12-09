@@ -35,6 +35,25 @@
     return out;
   }
 
+  // A file's bytes, or null when it isn't there.
+  async function readBytes(rootDir, rel) {
+    var parts = rel.split("/"), name = parts.pop();
+    try {
+      var d = await dirAt(rootDir, parts, false);
+      var f = await (await d.getFileHandle(name)).getFile();
+      return new Uint8Array(await f.arrayBuffer());
+    } catch (e) {
+      if (isNotFound(e)) return null;
+      throw e;
+    }
+  }
+
+  async function currentOf(rootDir, entries) {
+    var out = {};
+    for (var i = 0; i < entries.length; i++) out[entries[i].path] = await readBytes(rootDir, entries[i].path);
+    return out;
+  }
+
   async function writeFile(rootDir, rel, content) {
     var parts = rel.split("/"), name = parts.pop();
     var d = await dirAt(rootDir, parts, true);
@@ -155,7 +174,7 @@
   }
 
   var api = {
-    fileExists: fileExists, existingOf: existingOf, writeAll: writeAll, names: names, child: child,
+    fileExists: fileExists, existingOf: existingOf, readBytes: readBytes, currentOf: currentOf, writeAll: writeAll, names: names, child: child,
     readTree: readTree, readFileList: readFileList, subtree: subtree, topNames: topNames,
     saveHandle: saveHandle, loadHandle: loadHandle, ensurePermission: ensurePermission
   };

@@ -16,7 +16,9 @@
   // The vault folder, for reading or writing. Uses the folder this browser
   // remembers when it can, else asks. Call it straight from a click: the
   // picker and the permission prompt both need one. Returns null if the
-  // attendee cancels.
+  // attendee cancels. It doesn't remember the folder: callers do that with
+  // EMFolder.saveHandle once they know it's a vault, so a wrong pick is
+  // never remembered.
   async function vaultDir(mode, opts) {
     opts = opts || {};
     var h = opts.forcePick ? null : await F.loadHandle();
@@ -26,7 +28,6 @@
     }
     var sub = P.locateKit(await F.names(h));
     var dir = sub ? await F.child(h, sub, false) : h;
-    if (mode === "readwrite") await F.saveHandle(dir);
     return dir;
   }
 

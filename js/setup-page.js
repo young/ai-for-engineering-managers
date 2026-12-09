@@ -87,14 +87,45 @@
     }
   }
 
-  // The workshop-owned files only, for a vault that already exists. No
-  // folder inside the zip: a Mac unzips it into ai-em-kit-update/, and
-  // Windows' Extract All can go straight into the vault.
+  // Chrome and Edge: write the workshop-owned files into the vault folder.
+  // Replaces only those files, adds missing ones, deletes nothing.
+  async function updateFolder(forcePick) {
+    var st = $("update-status"), list = $("update-list");
+    st.textContent = ""; list.innerHTML = "";
+    var dir;
+    try { dir = await UI.vaultDir("readwrite", { forcePick: forcePick }); }
+    catch (e) { st.textContent = "Couldn't open that folder: " + e.message; return; }
+    if (!dir) return;
+    try {
+      if (!P.looksLikeKit(await F.existingOf(dir, P.KIT_MARKERS.map(function (p) { return { path: p }; })))) {
+        st.textContent = "That folder doesn't look like your vault (it needs AGENTS.md and scripts/check.mjs). Nothing was changed. Pick your ai-em-kit folder.";
+        $("update-other").hidden = false;
+        return;
+      }
+      await F.saveHandle(dir);
+      var files = P.planUpdate(await kit());
+      var d = P.diffUpdate(files, await F.currentOf(dir, files));
+      await F.writeAll(dir, d.added.concat(d.updated));
+      $("update-other").hidden = false;
+      st.textContent = "Updated " + dir.name + ": " + d.added.length + " added, " + d.updated.length + " updated, " +
+        d.unchanged.length + " unchanged. Nothing else was touched.";
+      d.updated.concat(d.added).forEach(function (f) {
+        var li = document.createElement("li");
+        li.textContent = (d.added.indexOf(f) !== -1 ? "Added: " : "Updated: ") + f.path;
+        list.appendChild(li);
+      });
+    } catch (e) {
+      st.textContent = "Couldn't update the folder: " + e.message;
+    }
+  }
+
+  // Other browsers: the same files in a zip, inside one ai-em-kit-update/
+  // folder, to merge into the vault by hand.
   async function downloadUpdate() {
     var st = $("update-status");
     try {
       var files = P.planUpdate(await kit());
-      UI.download(Z.makeZip(files), "ai-em-kit-update.zip");
+      UI.download(Z.makeZip(files, { prefix: P.UPDATE_DIR }), P.UPDATE_DIR + ".zip");
       st.textContent = "Downloaded ai-em-kit-update.zip (" + files.length + " files).";
     } catch (e) {
       st.textContent = "Couldn't build the update: " + e.message;
@@ -117,7 +148,9 @@
 
   if (location.protocol === "file:") showMode("file");
   else { showMode(UI.canPick ? "pick" : "zip"); kit(); }
-  $("update").disabled = location.protocol === "file:";
+  $("update").disabled = $("update-folder").disabled = location.protocol === "file:";
+  $("update-pick").hidden = !UI.canPick;
+  $("update").textContent = UI.canPick ? "Download the update instead" : "Download the update";
   $("check-hint").hidden = UI.canPick;
   $("check-other").hidden = !UI.canPick;
 
@@ -128,6 +161,8 @@
   $("zip-instead").addEventListener("click", function () { showMode("zip"); });
   $("zip").addEventListener("click", downloadZip);
   $("update").addEventListener("click", downloadUpdate);
+  $("update-folder").addEventListener("click", function () { updateFolder(false); });
+  $("update-other").addEventListener("click", function () { updateFolder(true); });
   $("answers").addEventListener("click", downloadAnswers);
   UI.wireCheck({ which: "02", button: $("check"), other: $("check-other"), list: $("check-list"), status: $("check-status"), input: $("check-input") });
   render();

@@ -56,6 +56,41 @@
     }).map(function (f) { return { path: f.path, content: f.content }; });
   }
 
+  var UPDATE_DIR = "ai-em-kit-update";
+
+  // What "Update my folder" would do. current: { path: bytes or null } for
+  // each update path, as the folder has it now. Files the folder doesn't
+  // list are never looked at, so nothing else can be touched or deleted.
+  function diffUpdate(entries, current) {
+    var out = { added: [], updated: [], unchanged: [] };
+    entries.forEach(function (f) {
+      var now = current[f.path];
+      if (now == null) out.added.push(f);
+      else if (sameBytes(now, f.content)) out.unchanged.push(f);
+      else out.updated.push(f);
+    });
+    return out;
+  }
+
+  function bytesOf(c) {
+    if (c instanceof Uint8Array) return c;
+    if (typeof ArrayBuffer !== "undefined" && c instanceof ArrayBuffer) return new Uint8Array(c);
+    return new TextEncoder().encode(String(c));
+  }
+  function sameBytes(a, b) {
+    a = bytesOf(a); b = bytesOf(b);
+    if (a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+  }
+
+  // A folder looks like a kit when it has the vault's AGENTS.md and the
+  // workshop's scripts/check.mjs. names: what exists, as { path: true }.
+  var KIT_MARKERS = ["AGENTS.md", "scripts/check.mjs"];
+  function looksLikeKit(exists) {
+    return KIT_MARKERS.every(function (p) { return !!exists[p]; });
+  }
+
   // Never overwrite unless asked, like setup.mjs. existing: { path: true }.
   function splitExisting(entries, existing, force) {
     var write = [], keep = [];
@@ -88,7 +123,8 @@
   }
 
   var api = {
-    planVault: planVault, planSkill: planSkill, planUpdate: planUpdate, UPDATE_PATHS: UPDATE_PATHS, splitExisting: splitExisting, splitSkill: splitSkill,
+    planVault: planVault, planSkill: planSkill, planUpdate: planUpdate, UPDATE_PATHS: UPDATE_PATHS, UPDATE_DIR: UPDATE_DIR,
+    diffUpdate: diffUpdate, looksLikeKit: looksLikeKit, KIT_MARKERS: KIT_MARKERS, splitExisting: splitExisting, splitSkill: splitSkill,
     chooseTarget: chooseTarget, locateKit: locateKit, KIT_DIR: KIT_DIR, SKILL_DIRS: SKILL_DIRS
   };
   if (typeof module === "object" && module.exports) module.exports = api;

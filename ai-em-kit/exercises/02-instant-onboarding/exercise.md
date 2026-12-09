@@ -92,5 +92,5 @@ Open `playbook.md` and fill in **§2. Context**.
 - **The page says it's open from a file:** open it on the workbook site instead, https://young.github.io/ai-for-engineering-managers/setup.html.
 - **No browser, or JavaScript is off:** run `node ai-em-kit/scripts/setup.mjs` with no `--answers`. You get placeholders to fill in by hand.
 - **Your browser saved the answers somewhere else:** change the path after `--answers`.
-- **The workshop files changed after you set up:** on the setup page, click **Download the update**. It holds only the workshop's own files, never your notes or `playbook.md`.
+- **The workshop files changed after you set up:** on the setup page, click **Update my folder** (Chrome, Edge), or **Download the update** and merge it in as the page says. It changes only the workshop's own files, never your notes or `playbook.md`, and deletes nothing. The kit's `README.md` has the same steps.
 - **Wrong folder:** run `setup.mjs` from the workbook folder, and `check.mjs` from inside `ai-em-kit`.

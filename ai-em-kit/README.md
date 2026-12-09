@@ -36,6 +36,14 @@ node ai-em-kit/scripts/setup.mjs --answers ~/Downloads/vault-answers.json
 
 Then open this `ai-em-kit` folder in Obsidian (**Open folder as vault**) or any editor, and start your AI tool in a terminal **in this folder**.
 
+## Update it
+
+When the workshop files change, open the setup page (https://young.github.io/ai-for-engineering-managers/setup.html) and go to **Update your vault**. An update holds only the workshop's own files: `README.md`, `exercises/`, `scripts/`, `templates/` and `examples/`. It never touches `playbook.md`, your notes, `People/`, `Reference/`, `.obsidian/` or your skills, and it never deletes anything.
+
+- **Chrome or Edge:** click **Update my folder**. It replaces only those workshop files, adds any new ones, and lists what it changed.
+- **Mac, other browsers:** download the update and double-click `ai-em-kit-update.zip`. Open the `ai-em-kit-update` folder it makes and select everything inside. Hold Option and drag it onto this `ai-em-kit` folder, then choose **Merge** (tick **Apply to all** first). Don't choose Replace: for a folder, Replace deletes the files you added in it.
+- **Windows, other browsers:** download the update, right-click it and choose **Extract All**. Open the `ai-em-kit-update` folder, select everything inside, copy it, and paste it into this `ai-em-kit` folder. Choose **Replace the files in the destination**. Windows merges folders, so your other files stay.
+
 **Inside an existing Obsidian vault instead?** Copy this whole folder into your vault and keep standard markdown links: turn off **Settings → Files and links →** `Use [[Wikilinks]]` if it's on.
 
 ## Rules for today

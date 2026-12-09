@@ -62,7 +62,7 @@ function cloneAndSetup(answers) {
 // An in-memory stand-in for FileSystemDirectoryHandle: the calls folder.js makes.
 class FakeFile {
   constructor(name) { this.kind = "file"; this.name = name; this.data = new Uint8Array(0); }
-  async getFile() { const d = this.data; return { size: d.length, text: async () => new TextDecoder().decode(d) }; }
+  async getFile() { const d = this.data; return { size: d.length, text: async () => new TextDecoder().decode(d), arrayBuffer: async () => d.slice().buffer }; }
   async createWritable() {
     const f = this; let buf = new Uint8Array(0);
     return {
@@ -270,29 +270,98 @@ describe("the update zip", () => {
     assert.deepEqual(paths, KIT_FILES.filter((p) => p !== "playbook.md").sort());
   });
 
-  test("unzips to exactly those files, with no folder around them, byte for byte", () => {
+  test("unzips to exactly one top folder, ai-em-kit-update/, holding those files byte for byte", () => {
     const update = P.planUpdate(kitFromDisk());
     const zip = join(work, "ai-em-kit-update.zip");
-    writeFileSync(zip, Z.makeZip(update));
+    writeFileSync(zip, Z.makeZip(update, { prefix: P.UPDATE_DIR }));
     const out = join(work, "out");
     mkdirSync(out);
     assert.equal(spawnSync("python3", ["-I", "-m", "zipfile", "-e", zip, out]).status, 0);
-    const got = walk(out);
+    assert.deepEqual(readdirSync(out), ["ai-em-kit-update"]);
+    const names = spawnSync("python3", ["-I", "-m", "zipfile", "-l", zip], { encoding: "utf8" }).stdout
+      .split("\n").slice(1).map((l) => l.split(/\s{2,}/)[0]).filter(Boolean);
+    assert.ok(names.every((n) => n.startsWith("ai-em-kit-update/")), names.join(", "));
+    const got = walk(join(out, "ai-em-kit-update"));
     assert.deepEqual(Object.keys(got).sort(), update.map((f) => f.path).sort());
     for (const f of update) assert.ok(got[f.path].equals(Buffer.from(f.content)), f.path);
   });
+});
 
-  test("unzipped over a filled-in vault, it leaves the attendee's files alone", () => {
-    const kit = cloneAndSetup(ANSWERS);
-    writeFileSync(join(kit, "playbook.md"), "# my playbook\n");
-    writeFileSync(join(kit, "Reference/me.md"), "# mine\n");
-    const before = walk(kit);
-    const zip = join(work, "u.zip");
-    writeFileSync(zip, Z.makeZip(P.planUpdate(kitFromDisk())));
-    assert.equal(spawnSync("python3", ["-I", "-m", "zipfile", "-e", zip, kit]).status, 0);
-    const after = walk(kit);
-    assert.deepEqual(Object.keys(after).sort(), Object.keys(before).sort());
-    for (const p of ["playbook.md", "Reference/me.md", "AGENTS.md", "Home.md"]) assert.ok(after[p].equals(before[p]), p);
+// A vault in a fake folder handle, as setup.html writes it, with the
+// attendee's own work on top.
+async function fakeVault() {
+  const dir = new FakeDir("ai-em-kit");
+  await F.writeAll(dir, P.planVault(ANSWERS, today(), kitFromDisk()));
+  const put = async (rel, text) => {
+    const parts = rel.split("/"), name = parts.pop();
+    let d = dir;
+    for (const p of parts) d = await d.getDirectoryHandle(p, { create: true });
+    const w = await (await d.getFileHandle(name, { create: true })).createWritable();
+    await w.write(text); await w.close();
+  };
+  await put("playbook.md", "# my playbook\n");
+  await put("Reference/me.md", "# mine\n");
+  await put("exercises/02-instant-onboarding/my-notes.md", "mine\n");
+  await put(".claude/skills/mine/SKILL.md", "mine\n");
+  return { dir, put };
+}
+
+describe("Update my folder (Chrome and Edge)", () => {
+  async function update(dir, kit = kitFromDisk()) {
+    const files = P.planUpdate(kit);
+    const d = P.diffUpdate(files, await F.currentOf(dir, files));
+    await F.writeAll(dir, d.added.concat(d.updated));
+    return d;
+  }
+
+  test("writes only manifest files, adds what's missing, replaces what changed, and deletes nothing", async () => {
+    const { dir, put } = await fakeVault();
+    await put("exercises/04-skills/exercise.md", "an old copy\n");
+    await put("README.md", "an old README\n");
+    const before = dir.flat();
+    // An older kit was missing one file: simulate by removing it from the fake.
+    (await dir.getDirectoryHandle("examples")).kids.delete("README.md");
+
+    const d = await update(dir);
+    assert.deepEqual(d.updated.map((f) => f.path).sort(), ["README.md", "exercises/04-skills/exercise.md"]);
+    assert.deepEqual(d.added.map((f) => f.path), ["examples/README.md"]);
+    assert.equal(d.added.length + d.updated.length + d.unchanged.length, P.planUpdate(kitFromDisk()).length);
+
+    const after = dir.flat();
+    const manifest = new Set(P.planUpdate(kitFromDisk()).map((f) => f.path));
+    for (const [p, b] of Object.entries(after)) {
+      if (manifest.has(p)) assert.ok(b.equals(readFileSync(join(KIT, p))), p + " is the kit's copy");
+      else assert.ok(before[p] && b.equals(before[p]), p + " was touched");
+    }
+    assert.deepEqual(Object.keys(before).filter((p) => !(p in after)), [], "nothing was deleted");
+    for (const p of ["playbook.md", "Reference/me.md", "AGENTS.md", "Home.md", ".obsidian/app.json",
+      "exercises/02-instant-onboarding/my-notes.md", ".claude/skills/mine/SKILL.md"]) {
+      assert.ok(after[p].equals(before[p]), p + " must not change");
+    }
+  });
+
+  test("a second run reports everything unchanged and writes nothing", async () => {
+    const { dir } = await fakeVault();
+    await update(dir);
+    let writes = 0;
+    const spy = (d) => { for (const k of d.kids.values()) k.kind === "directory" ? spy(k) : (k.createWritable = ((orig) => async () => { writes++; return orig.call(k); })(k.createWritable)); };
+    spy(dir);
+    const d = await update(dir);
+    assert.equal(d.added.length + d.updated.length, 0);
+    assert.equal(d.unchanged.length, P.planUpdate(kitFromDisk()).length);
+    assert.equal(writes, 0);
+  });
+
+  test("refuses a folder that isn't a kit: needs AGENTS.md and scripts/check.mjs", async () => {
+    const has = async (dir) => P.looksLikeKit(await F.existingOf(dir, P.KIT_MARKERS.map((p) => ({ path: p }))));
+    const { dir } = await fakeVault();
+    assert.equal(await has(dir), true);
+    assert.equal(await has(new FakeDir("Documents")), false);
+    const half = new FakeDir("half");
+    await F.writeAll(half, [{ path: "AGENTS.md", content: "# x" }]);
+    assert.equal(await has(half), false, "AGENTS.md alone isn't enough");
+    const page = readFileSync(join(ROOT, "js", "setup-page.js"), "utf8");
+    assert.match(page, /if \(!P\.looksLikeKit\([\s\S]*?return;/, "the page stops before writing");
   });
 });
 
@@ -316,6 +385,9 @@ describe("setup.html: two equal ways in", () => {
     assert.match(html, /download answers for <code>setup\.mjs<\/code>/);
     assert.match(readFileSync(join(ROOT, "js", "setup-page.js"), "utf8"), /"vault-answers\.json"/);
     assert.match(html, /id="update">Download the update</);
+    assert.match(html, /id="update-folder">Update my folder</);
+    assert.match(html, /<strong>Merge<\/strong>/);
+    assert.match(html, /Replace the files in the destination/);
   });
 });
 

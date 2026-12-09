@@ -188,17 +188,26 @@
 
   <section class="form-step">
     <h2><span class="chip">7</span> Update your vault</h2>
-    <p>If the workshop files change after you set up, download the update. It holds only the workshop's own files: <code>README.md</code>, <code>exercises/</code>, <code>scripts/</code>, <code>templates/</code> and <code>examples/</code>.
-    It never holds your notes, <code>People/</code>, <code>Reference/</code>, <code>playbook.md</code> or any other vault file.</p>
+    <p>If the workshop files change after you set up, update them. An update holds only the workshop's own files: <code>README.md</code>, <code>exercises/</code>, <code>scripts/</code>, <code>templates/</code> and <code>examples/</code>.
+    It never touches your notes, <code>People/</code>, <code>Reference/</code>, <code>playbook.md</code>, <code>.obsidian/</code>, your skills or any other file, and it never deletes anything.</p>
+    <div id="update-pick" hidden>
+      <div class="actions">
+        <button type="button" id="update-folder">Update my folder</button>
+        <button type="button" class="secondary" id="update-other" hidden>Update a different folder</button>
+      </div>
+      <p class="hint">It uses the folder you wrote above, or asks for your <code>ai-em-kit</code> folder, and refuses a folder that isn't a vault.</p>
+    </div>
     <div class="actions">
       <button type="button" class="secondary" id="update">Download the update</button>
       <span class="status" id="update-status" role="status"></span>
     </div>
+    <ul class="check-results" id="update-list"></ul>
+    <p>With the zip, merge it into your vault. Don't use a plain Replace on a folder: that deletes the files you added in it.</p>
     <ol>
-      <li><strong>Mac:</strong> double-click <code>ai-em-kit-update.zip</code>. Open the <code>ai-em-kit-update</code> folder it makes, select everything inside, drag it into your <code>ai-em-kit</code> folder, and choose <strong>Replace</strong>.</li>
-      <li><strong>Windows:</strong> right-click the zip, choose <strong>Extract All</strong>, pick your <code>ai-em-kit</code> folder as the destination, and replace the files.</li>
+      <li><strong>Mac:</strong> double-click <code>ai-em-kit-update.zip</code>. It makes a folder called <code>ai-em-kit-update</code>. Open it and select everything inside (<kbd>Cmd</kbd>+<kbd>A</kbd>).
+      Hold <kbd>Option</kbd> and drag the selection onto your <code>ai-em-kit</code> folder. When Finder says items with the same name exist, choose <strong>Merge</strong> (tick <strong>Apply to all</strong> first). If Finder offers only Replace and Stop, choose Stop, and drag the files inside each folder instead.</li>
+      <li><strong>Windows:</strong> right-click <code>ai-em-kit-update.zip</code>, choose <strong>Extract All</strong>, then open the <code>ai-em-kit-update</code> folder it makes. Select everything inside (<kbd>Ctrl</kbd>+<kbd>A</kbd>), copy it, open your <code>ai-em-kit</code> folder and paste. Choose <strong>Replace the files in the destination</strong>. Windows merges folders, so your other files stay.</li>
     </ol>
-    <p class="hint">Replacing a folder such as <code>exercises/</code> replaces everything in it, so keep your own files out of those five.</p>
   </section>
 
   <nav class="pager">
