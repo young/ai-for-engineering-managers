@@ -25,7 +25,7 @@
       ["stop", "Where it stops", "What it must not go on to do."]
     ],
     interview: [
-      ["target", "What to stress-test", "The kind of plan, decision or idea."],
+      ["target", "What to test", "The kind of plan, decision or idea."],
       ["ask", "How to ask", "One round at a time, with a recommended answer."],
       ["done", "When it's done", "Finish the sentence: keep going until..."],
       ["summary", "What to write at the end", "The shape of the summary."]
@@ -80,20 +80,20 @@
         otherSource: ""
       }
     },
-    "grill-my-plan": {
+    "devils-advocate": {
       type: "interview",
-      label: "Grill my plan",
-      title: "Grill my plan",
+      label: "Devil's advocate",
+      title: "Devil's advocate",
       answers: {
-        name: "grill-my-plan",
-        description: "Stress-tests a plan by asking me hard questions one round at a time, each with a recommended answer, then writes a summary. Use when I say \"grill my plan\" or want a plan or decision pushed on before I commit to it.",
+        name: "devils-advocate",
+        description: "Argues against a plan or decision so I can see its weak points before I commit. Use when I say \"play devil's advocate\" or want the case against something.",
         disableModelInvocation: false,
-        target: "A plan or decision I'm about to commit to: its goal, its assumptions, its risks, and who it affects.",
-        ask: "One question per round, with your recommended answer and the reason for it. Wait for my answer before the next round. If an answer is vague, push once for something concrete.",
-        done: "every major assumption has been tested, or I say stop",
-        summary: "A short summary: the decisions we made, the questions still open, the riskiest assumption, and my next step.",
+        target: "A plan or decision I'm leaning toward.",
+        ask: "Make the strongest case against it, one point at a time. After each point, ask how I'd answer it. Concede a point when my answer holds.",
+        done: "you're out of strong objections, or I say stop",
+        summary: "The objections that stuck, the ones I answered, and what I'd change.",
         rules: ["draft-only"],
-        ownRule: "Don't agree just to be agreeable. Say so when you think I'm wrong.",
+        ownRule: "Argue the case you believe is strongest, not the easiest one to knock down.",
         sources: [],
         otherSource: ""
       }
@@ -113,6 +113,25 @@
         rules: ["options"],
         ownRule: "",
         sources: [],
+        otherSource: ""
+      }
+    },
+    "meeting-recap": {
+      type: "artifact",
+      label: "Meeting recap",
+      title: "Meeting recap",
+      answers: {
+        name: "meeting-recap",
+        description: "Turns my notes from one meeting into a short summary and a list of action items with owners, then offers to draft a follow-up email to the attendees. Use when I say \"recap this meeting\" or point you at meeting notes.",
+        disableModelInvocation: false,
+        job: "Turn my notes from one meeting into a recap I can share.",
+        inputs: "The meeting note I name in `Notes/`, or the newest one if I don't name it. Only that note.",
+        output: "Three parts. **Summary:** what was decided and why, in a few lines. **Action items:** a table with the action, the owner and the due date, taken only from the notes. **Open questions:** anything left unresolved. Then ask whether I want a follow-up email to the attendees. If I say yes, draft it here in the chat: a short subject line, the summary and the action items, in plain language.",
+        audience: "Me first, then the attendees if I send the email.",
+        stop: "Stop after the email draft, or after the recap if I don't want one. Never send the email, and don't edit the note.",
+        rules: ["draft-only"],
+        ownRule: "Never invent an owner or a due date. Write \"no owner\" or \"no date\" when the notes don't say.",
+        sources: ["notes"],
         otherSource: ""
       }
     },
@@ -236,7 +255,7 @@
     if (a.type === "artifact") {
       L.push(sentence(blank(a.job, "the job")), "");
     } else {
-      L.push("An interview. What we stress-test: " + sentence(lowerFirst(blank(a.target, "what to stress-test"))), "");
+      L.push("An interview. What we test: " + sentence(lowerFirst(blank(a.target, "what to test"))), "");
     }
 
     if (a.sources.length) {
@@ -251,11 +270,11 @@
 
     if (a.type === "artifact") {
       steps.push("If my request leaves out something you need, such as which person or project, ask for it before you start.");
-      steps.push("Read " + sentence(blank(a.inputs, "the files to read")));
+      steps.push("Read " + sentence(lowerFirst(blank(a.inputs, "the files to read"))));
       steps.push("Write the output below for its reader.");
       steps.push("Before you show it to me, check it against every rule below and fix what breaks one.");
     } else {
-      steps.push("If I haven't told you what to stress-test, ask me for it first.");
+      steps.push("If I haven't told you what to test, ask me for it first.");
       steps.push("How to ask: " + sentence(blank(a.ask, "how to ask")));
       steps.push("Keep going until " + sentence(blank(a.done, "when it's done")));
       steps.push("Then write the summary below.");

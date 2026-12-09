@@ -65,14 +65,26 @@ describe("skill-files.js (the shared generator)", () => {
     assert.match(content, /^## Stop$/m);
   });
 
+  test("the meeting recap starter reads one note, never invents owners, and only drafts the email", () => {
+    const a = S.starterAnswers("meeting-recap");
+    assert.equal(a.type, "artifact");
+    assert.deepEqual(a.sources, ["notes"]);
+    const { content } = S.buildSkill(a);
+    assert.ok(S.saysWhen(frontmatter(content).description));
+    assert.match(content, /Read the meeting note I name in `Notes\/`/);
+    assert.match(content, /\*\*Action items:\*\*/);
+    assert.match(content, /Never invent an owner or a due date/);
+    assert.match(content, /Never send the email/);
+    assert.match(content, /Draft only; never send or post anything\./);
+  });
+
   test("interview starters need no data and ask one round at a time", () => {
-    for (const id of ["grill-my-plan", "pre-mortem"]) {
+    for (const id of ["devils-advocate", "pre-mortem"]) {
       const a = S.starterAnswers(id);
       assert.deepEqual(a.sources, []);
       const { content } = S.buildSkill(a);
       assert.doesNotMatch(content, /^## Sources$/m);
-      assert.match(content, /round/);
-      assert.match(content, /recommended/);
+      assert.match(content, /one (round|point) at a time/);
       assert.match(content, /^## When it's done$/m);
     }
   });
@@ -89,7 +101,7 @@ describe("skill-files.js (the shared generator)", () => {
   });
 
   test("ticked rules and my own rule end up under ## Rules", () => {
-    const a = { ...S.starterAnswers("grill-my-plan"), rules: ["options", "method-first"], ownRule: "Attendance means an accepted RSVP." };
+    const a = { ...S.starterAnswers("devils-advocate"), rules: ["options", "method-first"], ownRule: "Attendance means an accepted RSVP." };
     const rules = S.buildSkill(a).content.split("## Rules")[1];
     assert.match(rules, /- Give 2–3 options/);
     assert.match(rules, /- State the method/);
@@ -146,25 +158,25 @@ describe("new-skill.mjs", () => {
   });
 
   test("never overwrites without --force, and writes neither copy", () => {
-    const f = answersFile(S.starterAnswers("grill-my-plan"));
+    const f = answersFile(S.starterAnswers("devils-advocate"));
     run("new-skill.mjs", ["--answers", f]);
-    const [claude] = skillPaths("grill-my-plan");
+    const [claude] = skillPaths("devils-advocate");
     writeFileSync(join(kit, claude), "my edits");
-    rmSync(join(kit, skillPaths("grill-my-plan")[1]));
+    rmSync(join(kit, skillPaths("devils-advocate")[1]));
     const r = run("new-skill.mjs", ["--answers", f]);
     assert.equal(r.code, 1, r.out);
     assert.match(r.out, /already there/);
     assert.equal(read(claude), "my edits");
-    assert.ok(!existsSync(join(kit, skillPaths("grill-my-plan")[1])));
+    assert.ok(!existsSync(join(kit, skillPaths("devils-advocate")[1])));
   });
 
   test("--force replaces both copies", () => {
-    const f = answersFile(S.starterAnswers("grill-my-plan"));
+    const f = answersFile(S.starterAnswers("devils-advocate"));
     run("new-skill.mjs", ["--answers", f]);
-    writeFileSync(join(kit, skillPaths("grill-my-plan")[0]), "my edits");
+    writeFileSync(join(kit, skillPaths("devils-advocate")[0]), "my edits");
     const r = run("new-skill.mjs", ["--answers", f, "--force"]);
     assert.equal(r.code, 0, r.out);
-    assert.match(read(skillPaths("grill-my-plan")[0]), /^name: grill-my-plan$/m);
+    assert.match(read(skillPaths("devils-advocate")[0]), /^name: devils-advocate$/m);
   });
 
   test("--starter works with no answers file", () => {
@@ -217,7 +229,7 @@ describe("check.mjs 04", () => {
 
   test("passes for skills written by new-skill.mjs, and accepts '4'", () => {
     run("new-skill.mjs", ["--starter", "one-on-one-prep"]);
-    run("new-skill.mjs", ["--starter", "grill-my-plan"]);
+    run("new-skill.mjs", ["--starter", "devils-advocate"]);
     const r = run("check.mjs", ["4"]);
     assert.equal(r.code, 0, r.out);
     assert.match(r.out, /All set/);
@@ -263,8 +275,8 @@ describe("check.mjs 04", () => {
   });
 
   test("CRLF line endings (Windows editors) still pass and still match", () => {
-    run("new-skill.mjs", ["--starter", "grill-my-plan"]);
-    const [c] = skillPaths("grill-my-plan");
+    run("new-skill.mjs", ["--starter", "devils-advocate"]);
+    const [c] = skillPaths("devils-advocate");
     writeFileSync(join(kit, c), read(c).replace(/\n/g, "\r\n"));
     assert.equal(run("check.mjs", ["04"]).code, 0);
   });

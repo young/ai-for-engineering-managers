@@ -67,7 +67,7 @@ Run the skill again. This is the loop: run it, see what breaks, write the rule.
 
 ## Step 4. Build a second skill of a different type
 
-Back on the page, pick the **Interview** type. Start from **Grill my plan** or **Pre-mortem**, or start blank. Interview skills need no data, so they work for everyone: they change how the AI talks to you, one round at a time, with a recommended answer each round.
+Back on the page, pick the **Interview** type. Start from **Devil's advocate** or **Pre-mortem**, or start blank. Interview skills need no data, so they work for everyone: they change how the AI talks to you, one round at a time, with a recommended answer each round.
 
 Write it as in Step 1, and try it on a real plan. A third skill is optional.
 
@@ -90,7 +90,7 @@ Open `playbook.md` and fill in **§4**: the skills you built, one line each; the
 ## Stuck?
 
 - **No terminal, or a chat-only AI tool:** on the page, click **Copy SKILL.md** and paste it in as your first message, or into your project's instructions. Then ask for the task. Skip Step 5.
-- **No browser, or JavaScript is off:** run `node scripts/new-skill.mjs --starter one-on-one-prep` (or `grill-my-plan`, `pre-mortem`) and edit the `SKILL.md` it writes by hand.
+- **No browser, or JavaScript is off:** run `node scripts/new-skill.mjs --starter one-on-one-prep` (or `meeting-recap`, `devils-advocate`, `pre-mortem`) and edit the `SKILL.md` it writes by hand.
 - **You'd rather your AI agent interviewed you:** type `build a skill` in the workbook folder, or use the skill builder's "Use my AI tool instead" tab, which has a prompt to paste in your `ai-em-kit` folder. Both cost tokens; the page doesn't.
 - **The tool doesn't find the skill:** start it inside `ai-em-kit`, not the outer workbook folder. If it still doesn't, paste `SKILL.md` in as above.
 - **"already there, so nothing was written":** the skill exists. Edit it by hand, give the new one another name, or add `--force`.
