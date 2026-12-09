@@ -271,7 +271,8 @@ describe("check.mjs 04", () => {
 });
 
 describe("skill-builder.html", () => {
-  const html = readFileSync(join(ROOT, "skill-builder.html"), "utf8");
+  // The page's script lives in js/skill-page.js (the CSP allows no inline scripts).
+  const html = readFileSync(join(ROOT, "skill-builder.html"), "utf8") + readFileSync(join(ROOT, "js", "skill-page.js"), "utf8");
 
   test("has a field for every answer the generator reads", () => {
     for (const k of S.SKILL_KEYS) assert.match(html, new RegExp(`id="${k}"`), k);

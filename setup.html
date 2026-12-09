@@ -4,11 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Set up your vault | AI for Engineering Managers</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .check-results { list-style: none; padding-left: 0; font-size: .9rem; }
+    .check-results li { margin: .2rem 0; }
+    .check-results li.todo { color: var(--arc-ink); font-weight: 600; }
+    .paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1.25rem 0 2rem; }
+    .path-card { border: 1.5px solid var(--board); border-radius: 6px; padding: 1rem 1.1rem; background: var(--paper); }
+    .path-card h2 { margin-top: 0; padding-top: 0; border-top: 0; font-size: 1.15rem; }
+    .path-card ol { padding-left: 1.2rem; }
+    .path-card > :last-child { margin-bottom: 0; }
+    .terminal { font-size: .88rem; }
+    .linklike { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+    @media print { .paths { display: block; } }
+  </style>
 </head>
-<!-- The one workbook page that uses JavaScript: it turns your answers into the vault's files.
-     The file list lives in ai-em-kit/scripts/vault-files.js, shared with setup.mjs.
-     Nothing leaves this page except what you copy or download. -->
+<!-- Two ways to set up: your AI tool ("set me up", in the workbook folder), or this page.
+     The page turns your answers into the vault's files and writes them into a folder you pick.
+     The file list lives in ai-em-kit/scripts/vault-files.js, shared with setup.mjs; the checks
+     live in ai-em-kit/scripts/check-core.js, shared with check.mjs.
+     The page fetches only its own workshop files from this site. The Content-Security-Policy
+     above stops it from contacting any other site, and nothing is ever sent anywhere. -->
 <body class="arc-ind">
 
 <header class="bar">
@@ -19,21 +36,42 @@
     <p class="kicker"><span class="chip">02</span> <span>Exercise 2</span></p>
     <svg class="mod-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18h18l4 5h22v27a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path d="M10 28h44"/></g></svg>
     <h1>Set up your vault</h1>
-    <p class="lede">Answer a few questions about you and your team. This page writes the onboarding you'd give a new junior engineer, and setup turns it into your vault.</p>
+    <p class="lede">Answer a few questions about you and your team. Your answers become the onboarding you'd give a new junior engineer, inside your vault.</p>
   </div>
 </header>
 
 <main>
-  <p>Your vault is the <code>ai-em-kit</code> folder: plain markdown for you to write in and your AI tool to read. Your answers stay in this browser.
-  You'll download them as one small file, and a script writes the vault from it.</p>
+  <p>Your vault is the <code>ai-em-kit</code> folder: plain markdown for you to write in and your AI tool to read. Pick one of two ways to make it. Both write the same files.</p>
+
+  <div class="paths">
+    <section class="path-card" id="path-ai">
+      <h2>Use your AI tool</h2>
+      <ol>
+        <li>Get the workbook: <code>git clone</code> it, or download <a href="https://github.com/young/ai-for-engineering-managers/archive/refs/heads/main.zip">the zip</a> and unzip it.</li>
+        <li>Open your AI tool (Claude Code, Codex, Cursor or Pi) in the workbook folder, the one that contains <code>ai-em-kit</code>.</li>
+        <li>Type <code>set me up</code>. It asks you a few rounds of questions, writes the vault with the setup script, then helps you fill in <code>Reference/</code> until the check passes.</li>
+      </ol>
+      <p class="hint">This uses AI tokens. Your answers, including the names of your people, go to your AI model provider as part of the conversation. Check your company's AI policy first.</p>
+    </section>
+    <section class="path-card" id="path-browser">
+      <h2>Use your browser</h2>
+      <ol>
+        <li>Answer the questions below.</li>
+        <li>This page writes your vault into a folder you pick (Chrome, Edge), or gives it to you as a zip (Safari, Firefox).</li>
+        <li>Open the folder, fill in <code>Reference/</code>, then click <strong>Check my vault</strong>.</li>
+      </ol>
+      <p class="hint">No download of the workbook, no terminal, no tokens. Your answers stay in this browser, and nothing is uploaded.</p>
+      <p><a class="button" href="#you">Start the questions</a></p>
+    </section>
+  </div>
 
   <noscript>
-    <div class="note"><p><strong>JavaScript is off.</strong> Run <code>node ai-em-kit/scripts/setup.mjs</code> from the workbook folder instead. It writes the vault with placeholders, and you fill them in by hand.</p></div>
+    <div class="note"><p><strong>JavaScript is off.</strong> Download the workbook zip and run <code>node ai-em-kit/scripts/setup.mjs</code> from the workbook folder instead. It writes the vault with placeholders, and you fill them in by hand.</p></div>
   </noscript>
 
-  <form id="f" autocomplete="off" onsubmit="return false">
+  <form id="f" autocomplete="off">
     <section class="form-step">
-      <h2><span class="chip">1</span> You</h2>
+      <h2 id="you"><span class="chip">1</span> You</h2>
       <div class="field-row">
         <div class="field"><label for="name">Your name</label><input type="text" id="name" placeholder="Alex Rivera"></div>
         <div class="field"><label for="role">Title</label><input type="text" id="role" placeholder="Engineering Manager"></div>
@@ -84,40 +122,83 @@
 
   <section class="form-step">
     <h2><span class="chip">4</span> Write the vault</h2>
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tab-script" aria-selected="true">Run the script</button>
-      <button type="button" role="tab" id="tab-agent" aria-selected="false">Use my AI agent instead</button>
+
+    <div id="pane-file" hidden>
+      <div class="note"><p><strong>This page is open from a file.</strong> It needs to be opened from the workbook site to copy the workshop files.
+      Open the workbook site instead, or run <code>node ai-em-kit/scripts/setup.mjs</code> from the workbook folder.</p></div>
     </div>
 
-    <div id="pane-script">
+    <div id="pane-pick" hidden>
+      <p>Choose a folder for your vault. An empty folder is best: make one called <code>ai-em-kit</code> in Documents.
+      If the folder you pick already holds other files, the page makes an <code>ai-em-kit</code> folder inside it.</p>
+      <p>Your browser asks whether this site may edit files in that folder. Allow it. The page writes only there, and never overwrites a file that's already there.</p>
+      <div class="actions">
+        <button type="button" id="write">Choose a folder and write the vault</button>
+        <button type="button" class="secondary" id="zip-instead">Download a zip instead</button>
+        <span class="status" id="write-status" role="status"></span>
+      </div>
+      <label class="check"><input type="checkbox" id="force"> <span>Replace files that are already there <span class="hint">(this replaces your edits)</span></span></label>
+    </div>
+
+    <div id="pane-zip" hidden>
+      <p>This browser can't write to a folder, so the page builds your vault as a zip, here in the browser. Chrome and Edge can write the folder directly.</p>
+      <div class="actions">
+        <button type="button" id="zip">Download the vault (zip)</button>
+        <span class="status" id="zip-status" role="status"></span>
+      </div>
       <ol>
-        <li><strong>Download your answers</strong> (<code>vault-answers.json</code>).</li>
-        <li>In a terminal, in the workbook folder (the one that contains <code>ai-em-kit</code>), run:
-<pre><code id="cmd-mac">node ai-em-kit/scripts/setup.mjs --answers ~/Downloads/vault-answers.json</code></pre>
-          On Windows (PowerShell):
-<pre><code id="cmd-win">node ai-em-kit\scripts\setup.mjs --answers $HOME\Downloads\vault-answers.json</code></pre>
-          If your browser saved the file somewhere else, change the path.</li>
-        <li>Then go back to the steps in <code>ai-em-kit/exercises/02-instant-onboarding/exercise.md</code>.</li>
+        <li>Open the zip from your Downloads. On a Mac, double-click it. On Windows, right-click it and choose <strong>Extract All</strong>.</li>
+        <li>The <code>ai-em-kit</code> folder inside is your vault. Move it to Documents.</li>
       </ol>
-      <p class="hint">The script costs no AI tokens. It never overwrites a file that's already there.</p>
     </div>
 
-    <div id="pane-agent" hidden>
-      <ol>
-        <li>Open a terminal <strong>in the <code>ai-em-kit</code> folder</strong> and start your agent (Claude Code, Codex, Cursor's agent, or another).</li>
-        <li>Copy the prompt below and paste it in.</li>
-        <li>Then go back to the steps in <code>exercises/02-instant-onboarding/exercise.md</code>.</li>
-      </ol>
-      <p class="hint">This spends tokens on every file the agent writes. The script does the same job for free.</p>
-    </div>
-
-    <div class="actions">
-      <button type="button" id="primary">Download answers</button>
-      <span class="status" id="status" role="status"></span>
-    </div>
     <p class="form-error" id="err"></p>
-    <pre class="output" id="out-wrap" hidden><code id="out"></code></pre>
     <p class="file-tree" id="tree"></p>
+    <details class="terminal">
+      <summary>Prefer the terminal?</summary>
+      <p>If you have the workbook and Node, <button type="button" class="linklike" id="answers">download answers for <code>setup.mjs</code></button> (<code>vault-answers.json</code>), then run this in the workbook folder:</p>
+<pre><code>node ai-em-kit/scripts/setup.mjs --answers ~/Downloads/vault-answers.json</code></pre>
+      <p>On Windows (PowerShell):</p>
+<pre><code>node ai-em-kit\scripts\setup.mjs --answers $HOME\Downloads\vault-answers.json</code></pre>
+      <p>Check it with <code>node scripts/check.mjs 02</code>, run from inside <code>ai-em-kit</code>.</p>
+    </details>
+  </section>
+
+  <section class="form-step">
+    <h2><span class="chip">5</span> Open it and fill it in</h2>
+    <ol>
+      <li>In Obsidian, choose <strong>Open folder as vault</strong> and pick your <code>ai-em-kit</code> folder. No Obsidian? Open the folder in any editor and start at <code>Home.md</code>.</li>
+      <li>Fill in <code>Reference/me.md</code>, <code>Reference/team.md</code> and <code>Reference/glossary.md</code>. The steps are in <code>exercises/02-instant-onboarding/exercise.md</code>.</li>
+      <li>Start your AI tool in the <code>ai-em-kit</code> folder.</li>
+    </ol>
+  </section>
+
+  <section class="form-step">
+    <h2><span class="chip">6</span> Check my vault</h2>
+    <p>Come back here once you've filled in <code>Reference/</code>. The check reads your vault in this browser and lists any section that's still empty. It doesn't use an AI tool, and nothing is uploaded.</p>
+    <p class="hint" id="check-hint" hidden>Your browser will ask to "upload" the folder. The files only go into this page, which reads them and sends nothing anywhere.</p>
+    <div class="actions">
+      <button type="button" id="check">Check my vault</button>
+      <button type="button" class="secondary" id="check-other" hidden>Check a different folder</button>
+      <span class="status" id="check-status" role="status"></span>
+    </div>
+    <input type="file" id="check-input" webkitdirectory multiple hidden>
+    <ul class="check-results" id="check-list"></ul>
+  </section>
+
+  <section class="form-step">
+    <h2><span class="chip">7</span> Update your vault</h2>
+    <p>If the workshop files change after you set up, download the update. It holds only the workshop's own files: <code>README.md</code>, <code>exercises/</code>, <code>scripts/</code>, <code>templates/</code> and <code>examples/</code>.
+    It never holds your notes, <code>People/</code>, <code>Reference/</code>, <code>playbook.md</code> or any other vault file.</p>
+    <div class="actions">
+      <button type="button" class="secondary" id="update">Download the update</button>
+      <span class="status" id="update-status" role="status"></span>
+    </div>
+    <ol>
+      <li><strong>Mac:</strong> double-click <code>ai-em-kit-update.zip</code>. Open the <code>ai-em-kit-update</code> folder it makes, select everything inside, drag it into your <code>ai-em-kit</code> folder, and choose <strong>Replace</strong>.</li>
+      <li><strong>Windows:</strong> right-click the zip, choose <strong>Extract All</strong>, pick your <code>ai-em-kit</code> folder as the destination, and replace the files.</li>
+    </ol>
+    <p class="hint">Replacing a folder such as <code>exercises/</code> replaces everything in it, so keep your own files out of those five.</p>
   </section>
 
   <nav class="pager">
@@ -130,96 +211,14 @@
   <p>Adapted from the EM Vault Kit. Workbook for the Frontend Masters workshop AI for Engineering Managers.</p>
 </footer>
 
+
 <script src="ai-em-kit/scripts/vault-files.js"></script>
-<script>
-(function () {
-  "use strict";
-  var V = window.EMVault;
-  var $ = function (id) { return document.getElementById(id); };
-  var mode = "script";
-  var STORE = "aiEmVaultAnswers";
-
-  function answers() {
-    var a = {};
-    V.ANSWER_KEYS.forEach(function (k) {
-      var el = $(k);
-      if (!el) return;
-      a[k] = el.type === "checkbox" ? el.checked : el.value.trim();
-    });
-    return a;
-  }
-
-  function today() {
-    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
-    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
-  }
-
-  function render() {
-    var a = answers();
-    var files = V.buildFiles(a, today());
-    $("err").textContent = a.name ? "" : "Add your name to personalize the vault.";
-    $("out").textContent = mode === "agent" ? V.buildPrompt(files) : "";
-    $("out-wrap").hidden = mode !== "agent";
-    $("tree").textContent = files.length + " files: " + V.treeOf(files).join(" · ");
-    try { localStorage.setItem(STORE, JSON.stringify(a)); } catch (e) {}
-  }
-
-  function setMode(m) {
-    mode = m;
-    $("tab-script").setAttribute("aria-selected", String(m === "script"));
-    $("tab-agent").setAttribute("aria-selected", String(m === "agent"));
-    $("pane-script").hidden = m !== "script";
-    $("pane-agent").hidden = m !== "agent";
-    $("primary").textContent = m === "script" ? "Download answers" : "Copy prompt";
-    $("status").textContent = "";
-    render();
-  }
-
-  function flash(msg) {
-    $("status").textContent = msg;
-    setTimeout(function () { $("status").textContent = ""; }, 2500);
-  }
-
-  function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { flash("Copied."); }, function () { fallback(text); });
-    } else fallback(text);
-  }
-  function fallback(text) {
-    var t = document.createElement("textarea");
-    t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
-    document.body.appendChild(t); t.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) {}
-    t.remove();
-    flash(ok ? "Copied." : "Couldn't copy. Select the prompt and copy it yourself.");
-  }
-
-  function download() {
-    var blob = new Blob([JSON.stringify(answers(), null, 2) + "\n"], { type: "application/json" });
-    var url = URL.createObjectURL(blob), link = document.createElement("a");
-    link.href = url; link.download = "vault-answers.json";
-    document.body.appendChild(link); link.click(); link.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    flash("Downloaded. If your browser renamed it, change the path in the command.");
-  }
-
-  try {
-    var saved = JSON.parse(localStorage.getItem(STORE) || "null");
-    if (saved) Object.keys(saved).forEach(function (k) {
-      var el = $(k);
-      if (!el) return;
-      if (el.type === "checkbox") el.checked = !!saved[k]; else el.value = saved[k];
-    });
-  } catch (e) {}
-
-  $("f").addEventListener("input", render);
-  $("f").addEventListener("change", render);
-  $("tab-script").onclick = function () { setMode("script"); };
-  $("tab-agent").onclick = function () { setMode("agent"); };
-  $("primary").onclick = function () { if (mode === "script") download(); else copy($("out").textContent); };
-  render();
-})();
-</script>
+<script src="ai-em-kit/scripts/check-core.js"></script>
+<script src="js/kit-manifest.js"></script>
+<script src="js/vault-plan.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/folder.js"></script>
+<script src="js/vault-ui.js"></script>
+<script src="js/setup-page.js"></script>
 </body>
 </html>

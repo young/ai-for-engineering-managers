@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Build your own skills | AI for Engineering Managers</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
   <link rel="stylesheet" href="style.css">
   <style>
     .types { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .6rem; margin: .5rem 0 1rem; }
@@ -25,15 +26,20 @@
     .teach { font-size: .88rem; }
     pre.preview { max-height: 30rem; overflow: auto; }
     pre.preview code { font-size: .76rem; }
+    .check-results { list-style: none; padding-left: 0; font-size: .9rem; }
+    .check-results li { margin: .2rem 0; }
+    .check-results li.todo { color: var(--arc-ink); font-weight: 600; }
+    .terminal { font-size: .88rem; }
+    .linklike { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
     @media print {
       .type-card.soon, .warnings, #pane-agent { display: none; }
       pre.preview { max-height: none; overflow: visible; }
     }
   </style>
 </head>
-<!-- The second workbook page that uses JavaScript: it turns your answers into a SKILL.md.
-     The generator lives in ai-em-kit/scripts/skill-files.js, shared with new-skill.mjs.
-     Nothing leaves this page except what you copy or download. -->
+<!-- The second workbook page that uses JavaScript: it turns your answers into a SKILL.md and
+     writes it into your vault. The generator lives in ai-em-kit/scripts/skill-files.js, shared with
+     new-skill.mjs. The Content-Security-Policy above stops the page contacting any other site. -->
 <body class="arc-ind">
 
 <header class="bar">
@@ -50,14 +56,14 @@
 
 <main>
   <p>Pick a type and a starter, fill in the blanks, tick your rules, and pick your data sources. The page shows the <code>SKILL.md</code> as you go.
-  Download your answers, and <code>new-skill.mjs</code> writes the skill where your AI tool finds it. Your answers stay in this browser.
+  Then the page writes the skill into your vault, where your AI tool finds it. Your answers stay in this browser.
   The full steps are in <code>ai-em-kit/exercises/04-skills/exercise.md</code>.</p>
 
   <noscript>
     <div class="note"><p><strong>JavaScript is off.</strong> From inside <code>ai-em-kit</code>, run <code>node scripts/new-skill.mjs --starter one-on-one-prep</code> (or <code>grill-my-plan</code>, <code>pre-mortem</code>), then edit the <code>SKILL.md</code> it writes by hand.</p></div>
   </noscript>
 
-  <form id="f" autocomplete="off" onsubmit="return false">
+  <form id="f" autocomplete="off">
     <section class="form-step">
       <h2><span class="chip">1</span> Type and starter</h2>
       <div class="label group-label" id="type-label">Skill type <span class="hint">The type changes which blanks you fill in.</span></div>
@@ -124,39 +130,63 @@
     <h2><span class="chip">6</span> Write the skill</h2>
     <ul class="warnings" id="warnings" aria-live="polite"></ul>
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tab-script" aria-selected="true">Run the script</button>
-      <button type="button" role="tab" id="tab-agent" aria-selected="false">Have my AI agent interview me instead</button>
+      <button type="button" role="tab" id="tab-script" aria-selected="true">Write it from this page</button>
+      <button type="button" role="tab" id="tab-agent" aria-selected="false">Use my AI tool instead</button>
     </div>
 
     <div id="pane-script">
-      <ol>
-        <li><strong>Download your answers</strong> (<code id="fname">skill-one-on-one-prep.json</code>).</li>
-        <li>In a terminal, <strong>inside the <code>ai-em-kit</code> folder</strong>, run:
+      <div id="script-pick" hidden>
+        <p><strong>Write to my vault</strong> writes the same <code>SKILL.md</code> to <code>.claude/skills/</code> (Claude Code) and <code>.agents/skills/</code> (Codex and other tools) in your vault.
+        It uses the folder you picked on the setup page, or asks for it. It never replaces a skill that's already there unless you tick Replace.</p>
+        <label class="check"><input type="checkbox" id="force"> <span>Replace a skill with the same name <span class="hint">(this replaces your edits)</span></span></label>
+      </div>
+      <div id="script-zip" hidden>
+        <p>This browser can't write to a folder, so <strong>Download skill</strong> gives you a zip with the two copies. Unzip it, then move the <code>.claude</code> and <code>.agents</code> folders it holds into your <code>ai-em-kit</code> folder.
+        On a Mac, press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> in Finder to see folders that start with a dot. If your vault already has a <code>.claude</code> folder, move only the skill folder inside, into <code>.claude/skills/</code>, so Finder doesn't replace the whole folder.</p>
+      </div>
+      <p>No terminal needed. A chat-only tool? <strong>Copy SKILL.md</strong> and paste it in as your first message, or into your project's instructions.</p>
+      <details class="terminal">
+        <summary>Prefer the terminal?</summary>
+        <p>If you have the workbook and Node, <button type="button" class="linklike" id="answers">download answers for <code>new-skill.mjs</code></button> (<code id="fname">skill-one-on-one-prep.json</code>), then run this inside the <code>ai-em-kit</code> folder:</p>
 <pre><code id="cmd-mac">node scripts/new-skill.mjs --answers ~/Downloads/skill-one-on-one-prep.json</code></pre>
-          On Windows (PowerShell):
+        <p>On Windows (PowerShell):</p>
 <pre><code id="cmd-win">node scripts\new-skill.mjs --answers $HOME\Downloads\skill-one-on-one-prep.json</code></pre>
-          It writes the same <code>SKILL.md</code> to <code>.claude/skills/</code> and <code>.agents/skills/</code>. If your browser saved the file somewhere else, change the path.</li>
-        <li>No terminal, or a chat-only tool? <strong>Copy SKILL.md</strong> and paste it in as your first message, or into your project's instructions.</li>
-      </ol>
-      <p class="hint">The script costs no AI tokens. It never overwrites a skill that's already there unless you add <code>--force</code>.</p>
+        <p>Check it with <code>node scripts/check.mjs 04</code>.</p>
+      </details>
     </div>
 
     <div id="pane-agent" hidden>
+      <p><strong>With the workbook folder:</strong> open your AI tool in it (the folder that contains <code>ai-em-kit</code>) and type <code>build a skill</code>. It interviews you, writes the skill with <code>new-skill.mjs</code> and runs the check.</p>
+      <p><strong>With only your vault</strong> (you set up in the browser):</p>
       <ol>
-        <li>Open a terminal <strong>in the <code>ai-em-kit</code> folder</strong> and start your agent (Claude Code, Codex, Cursor's agent, or another).</li>
+        <li>Start your AI tool <strong>in your <code>ai-em-kit</code> folder</strong>.</li>
         <li>Copy the prompt below and paste it in. It interviews you one round at a time, starting from whatever you've filled in above, then writes the skill.</li>
       </ol>
       <p class="hint"><strong>This costs tokens</strong> on every round of the interview. The form and the script do the same job for free.</p>
     </div>
 
     <div class="actions">
-      <button type="button" id="primary">Download answers</button>
+      <button type="button" id="primary">Write to my vault</button>
       <button type="button" class="secondary" id="copy-skill">Copy SKILL.md</button>
+      <button type="button" class="secondary" id="choose-other" hidden>Use a different folder</button>
       <span class="status" id="status" role="status"></span>
     </div>
     <pre class="output" id="prompt-wrap" hidden><code id="prompt"></code></pre>
     <h3 id="preview-label">Preview: <code id="preview-path">.claude/skills/one-on-one-prep/SKILL.md</code></h3>
     <pre class="preview" aria-labelledby="preview-label"><code id="preview"></code></pre>
+  </section>
+
+  <section class="form-step">
+    <h2><span class="chip">7</span> Check my skills</h2>
+    <p>Once you've run the skill and added a rule, check it. The check reads your vault in this browser. It doesn't use an AI tool, and nothing is uploaded.</p>
+    <p class="hint" id="check-hint" hidden>Pick your <code>ai-em-kit</code> folder. Your browser will ask to "upload" it; the files only go into this page.</p>
+    <div class="actions">
+      <button type="button" id="check">Check my skills</button>
+      <button type="button" class="secondary" id="check-other" hidden>Check a different folder</button>
+      <span class="status" id="check-status" role="status"></span>
+    </div>
+    <input type="file" id="check-input" webkitdirectory multiple hidden>
+    <ul class="check-results" id="check-list"></ul>
   </section>
 
   <nav class="pager">
@@ -170,169 +200,11 @@
 </footer>
 
 <script src="ai-em-kit/scripts/skill-files.js"></script>
-<script>
-(function () {
-  "use strict";
-  var S = window.EMSkills;
-  var $ = function (id) { return document.getElementById(id); };
-  var mode = "script";
-  var STORE = "aiEmSkillAnswers";
-  var TEXT_KEYS = ["name", "description", "job", "inputs", "output", "audience", "stop", "target", "ask", "done", "summary", "ownRule", "otherSource"];
-
-  function el(tag, attrs, html) {
-    var e = document.createElement(tag);
-    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
-    if (html) e.innerHTML = html;
-    return e;
-  }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function code(s) { return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>"); }
-
-  // Build the type cards, rule checkboxes and source checkboxes from the shared module.
-  S.TYPES.forEach(function (t) {
-    var card = el("label", { "class": "type-card" + (t.available ? "" : " soon") });
-    card.innerHTML = '<input type="radio" name="type" value="' + t.id + '"' + (t.available ? "" : " disabled") + '>' +
-      "<strong>" + esc(t.label) + "</strong>" + (t.available ? "" : ' <span class="later">Coming later</span>') +
-      '<span class="hint">' + esc(t.what) + "</span>";
-    $("type").appendChild(card);
-  });
-  S.RULES.forEach(function (r) {
-    $("rules").appendChild(el("label", { "class": "check" },
-      '<input type="checkbox" name="rules" value="' + r.id + '"> <span>' + code(r.text) + "</span>"));
-  });
-  [["vault", "In your vault"], ["connector", "Connectors"]].forEach(function (g) {
-    $("sources").appendChild(el("div", { "class": "group-label" }, g[1]));
-    var box = el("div", { "class": "checks" });
-    S.SOURCES.filter(function (s) { return s.kind === g[0]; }).forEach(function (s) {
-      box.appendChild(el("label", { "class": "check" },
-        '<input type="checkbox" name="sources" value="' + s.id + '"> <span>' + (s.kind === "vault" ? "<code>" + esc(s.label) + "</code>" : esc(s.label)) +
-        (s.about ? ' <span class="hint">' + esc(s.about) + "</span>" : "") + "</span>"));
-    });
-    $("sources").appendChild(box);
-  });
-
-  function checked(name) {
-    return Array.prototype.slice.call(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function (i) { return i.value; });
-  }
-
-  function answers() {
-    var a = { type: (checked("type")[0] || "artifact"), starter: $("starter").value, disableModelInvocation: $("disableModelInvocation").checked };
-    TEXT_KEYS.forEach(function (k) { a[k] = $(k).value.trim(); });
-    a.rules = checked("rules");
-    a.sources = checked("sources");
-    return a;
-  }
-
-  function fill(a) {
-    document.querySelectorAll('input[name="type"]').forEach(function (i) { i.checked = i.value === a.type; });
-    fillStarters(a.type, a.starter);
-    TEXT_KEYS.forEach(function (k) { $(k).value = a[k] || ""; });
-    $("disableModelInvocation").checked = !!a.disableModelInvocation;
-    document.querySelectorAll('input[name="rules"]').forEach(function (i) { i.checked = (a.rules || []).indexOf(i.value) !== -1; });
-    document.querySelectorAll('input[name="sources"]').forEach(function (i) { i.checked = (a.sources || []).indexOf(i.value) !== -1; });
-  }
-
-  function fillStarters(type, selected) {
-    var sel = $("starter");
-    sel.innerHTML = "";
-    S.startersFor(type).forEach(function (id) {
-      var o = el("option", { value: id });
-      o.textContent = S.STARTERS[id].label;
-      sel.appendChild(o);
-    });
-    if (selected && S.STARTERS[selected] && S.STARTERS[selected].type === type) sel.value = selected;
-  }
-
-  function render() {
-    var a = answers();
-    var n = S.normalize(a);
-    var skill = S.buildSkill(a);
-    $("blanks-artifact").hidden = n.type !== "artifact";
-    $("blanks-interview").hidden = n.type !== "interview";
-
-    var v = $("desc-verdict");
-    if (!n.description) { v.textContent = "Write a description."; v.className = "verdict bad"; }
-    else if (S.saysWhen(n.description)) { v.textContent = "Says when to use it."; v.className = "verdict ok"; }
-    else { v.textContent = "Add a sentence that starts “Use when…”."; v.className = "verdict bad"; }
-
-    var ul = $("warnings");
-    ul.innerHTML = "";
-    S.lint(a).forEach(function (w) { ul.appendChild(el("li", {}, code(w))); });
-
-    var file = "skill-" + skill.name + ".json";
-    $("fname").textContent = file;
-    $("cmd-mac").textContent = "node scripts/new-skill.mjs --answers ~/Downloads/" + file;
-    $("cmd-win").textContent = "node scripts\\new-skill.mjs --answers $HOME\\Downloads\\" + file;
-    $("preview-path").textContent = ".claude/skills/" + skill.name + "/SKILL.md";
-    $("preview").textContent = skill.content;
-    $("prompt").textContent = mode === "agent" ? S.buildAgentPrompt(a) : "";
-    $("prompt-wrap").hidden = mode !== "agent";
-    try { localStorage.setItem(STORE, JSON.stringify(a)); } catch (e) {}
-  }
-
-  function setMode(m) {
-    mode = m;
-    $("tab-script").setAttribute("aria-selected", String(m === "script"));
-    $("tab-agent").setAttribute("aria-selected", String(m === "agent"));
-    $("pane-script").hidden = m !== "script";
-    $("pane-agent").hidden = m !== "agent";
-    $("primary").textContent = m === "script" ? "Download answers" : "Copy prompt";
-    $("status").textContent = "";
-    render();
-  }
-
-  function flash(msg) {
-    $("status").textContent = msg;
-    setTimeout(function () { $("status").textContent = ""; }, 2500);
-  }
-
-  function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { flash("Copied."); }, function () { fallback(text); });
-    } else fallback(text);
-  }
-  function fallback(text) {
-    var t = document.createElement("textarea");
-    t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
-    document.body.appendChild(t); t.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) {}
-    t.remove();
-    flash(ok ? "Copied." : "Couldn't copy. Select the text and copy it yourself.");
-  }
-
-  function download() {
-    var a = answers();
-    var data = {};
-    S.SKILL_KEYS.forEach(function (k) { data[k] = a[k]; });
-    var name = S.buildSkill(a).name;
-    var blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
-    var url = URL.createObjectURL(blob), link = document.createElement("a");
-    link.href = url; link.download = "skill-" + name + ".json";
-    document.body.appendChild(link); link.click(); link.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    flash("Downloaded. If your browser renamed it, change the path in the command.");
-  }
-
-  var saved = null;
-  try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) {}
-  fill(saved && saved.type ? S.normalize(saved) : S.starterAnswers("one-on-one-prep"));
-  if (saved && saved.starter) $("starter").value = saved.starter;
-
-  $("type").addEventListener("change", function () {
-    var type = checked("type")[0];
-    fill(S.starterAnswers(S.startersFor(type)[0]));
-    render();
-  });
-  $("starter").addEventListener("change", function () { fill(S.starterAnswers($("starter").value)); render(); });
-  $("f").addEventListener("input", render);
-  $("f").addEventListener("change", render);
-  $("tab-script").onclick = function () { setMode("script"); };
-  $("tab-agent").onclick = function () { setMode("agent"); };
-  $("primary").onclick = function () { if (mode === "script") download(); else copy($("prompt").textContent); };
-  $("copy-skill").onclick = function () { copy($("preview").textContent); };
-  render();
-})();
-</script>
+<script src="ai-em-kit/scripts/check-core.js"></script>
+<script src="js/vault-plan.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/folder.js"></script>
+<script src="js/vault-ui.js"></script>
+<script src="js/skill-page.js"></script>
 </body>
 </html>
