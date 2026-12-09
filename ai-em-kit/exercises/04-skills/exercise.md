@@ -14,6 +14,8 @@ You need the vault from Exercise 2, with at least one note in `People/`. A few l
 
 > A skill tells your AI tool which files to read. Before you point one at notes about people, check your company's policy on which AI tools may see them.
 
+**Shortcut:** open your AI tool in the workbook folder and type `build a skill`. It interviews you, writes the skill with `new-skill.mjs` and runs `check.mjs 04`. That covers Steps 1 and 4 to 5; you still run the skill and improve it yourself (Steps 2 and 3). This uses AI tokens.
+
 ## Step 1. Build the 1:1 prep starter
 
 Open `skill-builder.html` (in the workbook folder, next to `index.html`) in your browser. It opens on the **Artifact** type with the **1:1 prep** starter. Read the blanks and change anything that doesn't match how you prep a 1:1. Watch the preview of `SKILL.md` change as you type.

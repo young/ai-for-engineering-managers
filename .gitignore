@@ -27,3 +27,7 @@ ai-em-kit/.agents/skills/
 
 # Personal notes, not part of the workbook (contains employer-internal config).
 vault setup.md
+
+# Setup answers the agent writes before it runs setup.mjs or new-skill.mjs.
+# The agent deletes them afterwards; this line is the backstop. They name real people.
+.answers/

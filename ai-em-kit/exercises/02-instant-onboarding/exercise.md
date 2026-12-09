@@ -6,6 +6,13 @@ Every agent is a first-day junior engineer: capable, but with no context about y
 
 This file holds the full steps. Paths are relative to the `ai-em-kit` folder unless a step says otherwise.
 
+## Two ways to set up
+
+- **Let your AI tool do it.** Open your AI tool (Claude Code, Codex, Cursor or Pi) in the workbook folder, the one that contains `ai-em-kit`, and type `set me up`. It asks you four short rounds of questions, runs the setup script for you, then helps you fill in `Reference/` until the check passes. It covers Steps 1 to 5 below. This uses AI tokens, and your answers go to the AI model you chose, so check your company's AI policy before you give it names.
+- **Do it yourself,** with the browser and one command. Follow Steps 1 to 6 below. No AI tokens needed.
+
+Either way, finish with Step 6.
+
 ## Before you start
 
 You need the workbook folder (cloned or unzipped), Node, and optionally Obsidian. If you skipped the pre-work, see "Before the workshop" on the workbook's landing page (`index.html`).

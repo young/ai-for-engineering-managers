@@ -17,10 +17,14 @@ Pages carry only a short brief for each exercise. The steps live in `ai-em-kit/e
 
 - `ai-em-kit/`: the kit. Exercise 2 turns it into your vault (`setup.html` plus `ai-em-kit/scripts/setup.mjs`). Open it as a vault and run your AI tool in it.
 
+## Set up with your AI tool
+
+Open your AI tool in this folder and type `set me up` (Exercise 2) or `build a skill` (Exercise 4). The root `AGENTS.md` (read by Codex, Cursor, Pi and others; `CLAUDE.md` points Claude Code at it) routes those requests to the skills in `.agents/skills/` and `.claude/skills/` (identical copies). The agent interviews the attendee, then runs the same scripts as the manual path, so the files are identical. It writes its answers to `.answers/`, which is gitignored and deleted after each run.
+
 ## Tests
 
 ```text
 node --test tests/
 ```
 
-Uses Node's built-in test runner, so there's nothing to install. The tests cover the Exercise 2 setup (`vault-files.js`, `setup.mjs` and `check.mjs 02`), the Exercise 4 skill builder (`skill-files.js`, `new-skill.mjs` and `check.mjs 04`, in `tests/skills.test.mjs`), the playbook and kit exercises (`tests/kit.test.mjs`), and the site pages and links. `tests/site.test.mjs` checks the page list, the links between pages, and one brief per exercise.
+Uses Node's built-in test runner, so there's nothing to install. The tests cover the Exercise 2 setup (`vault-files.js`, `setup.mjs` and `check.mjs 02`), the Exercise 4 skill builder (`skill-files.js`, `new-skill.mjs` and `check.mjs 04`, in `tests/skills.test.mjs`), the playbook and kit exercises (`tests/kit.test.mjs`), the agent setup path (`tests/agent-setup.test.mjs`), and the site pages and links. `tests/site.test.mjs` checks the page list, the links between pages, and one brief per exercise.
